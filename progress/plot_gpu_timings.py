@@ -4,7 +4,7 @@
   python3 progress/plot_gpu_timings.py --from runs.jsonl    rebuild gpu-timings.csv from a benchmark log first
 
 A row is one warm prediction: a card, a model, a length and a setting, beside December 8 stock with its default settings on the same
-card. The newest row of each is kept."""
+card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
 import csv, json, math, os, re, sys
 from pathlib import Path
 
@@ -30,23 +30,25 @@ def with_table(text, block):
 with_table(readme.read_text(encoding="utf-8"), "")
 
 if "--from" in sys.argv:
-    card, new, base = dict(CARDS), {}, {}
+    card, new, base, rows = dict(CARDS), {}, {}, []
+    same = lambda r: (r["who"], r["recycles"], r["steps"], r["samples"])
     for l in open(sys.argv[sys.argv.index("--from") + 1]):
         r = json.loads(l)
         if r["gpu"] not in card or r["model"] not in MODELS or r["tokens"] not in LENGTHS or not r["warm"] or r.get("defines"): continue
-        k = (r["gpu"], r["model"], r["tokens"])
+        k = (r["gpu"], r["model"], r["tokens"], same(r))
         if r["commit"].startswith(STOCK):
             if not r["flags"] and (k not in base or r["ts"] >= base[k]["ts"]): base[k] = r
             continue
         eight = "--fp8" in r["flags"].split()       # (16-bit: the default on H100 and A100, --no-fp8 on the cards that take FP8 by themselves)
         if not eight and "--no-fp8" not in r["flags"] and not re.search("H100|A100|A10G|T4", r["gpu"]): continue
-        k += ("8-bit" if eight else "16-bit", "--approx" in r["flags"])
-        if k not in new or r["ts"] >= new[k]["ts"]: new[k] = r
+        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", "--approx" in r["flags"]), r))
+    for b, k, r in rows:
+        if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
     with open(at("gpu-timings.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow("card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit".split(","))
         for k in sorted(new, key=lambda k: ([c for c, _ in CARDS].index(k[0]), list(MODELS).index(k[1]), k[2:])):
-            r, b = new[k], base.get(k[:3])
-            if b: w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",
+            r = new[k]; b = base[k[:3] + (same(r),)]
+            w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",
                               f"{b['total_ms'] / r['total_ms']:.2f}", r["ts"][:10], r["commit"][:8]])
 
 rows = list(csv.DictReader(open(at("gpu-timings.csv"))))
