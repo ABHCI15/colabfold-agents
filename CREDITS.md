@@ -349,3 +349,67 @@ REXCELTECH contributed [faster 3D conformers for SMILES ligands](https://github.
 ```text
 Co-authored-by: g-rexceltech <347814009+g-rexceltech@users.noreply.github.com>
 ```
+
+### AKSHAY · [@an0308x](https://github.com/an0308x)
+
+AKSHAY contributed [a faster dictionary scan on ARM](https://github.com/sokrypton/colabfold-cpp/pull/297) and [a faster truth permutation for training](https://github.com/sokrypton/colabfold-cuda/pull/633). For work that uses them, include the following:
+
+```text
+Co-authored-by: Akshay Nuthanapati <166951154+an0308x@users.noreply.github.com>
+```
+
+### Nabajit · [@nabajitb](https://github.com/nabajitb)
+
+Nabajit contributed [a gradient test whose build counts as made only if the compiler said so](https://github.com/sokrypton/colabfold-cuda/pull/644). For work that uses it, include the following:
+
+```text
+Co-authored-by: Nabajit <55345211+nabajitb@users.noreply.github.com>
+```
+
+### Arthur Zalevsky · [@aozalevsky](https://github.com/aozalevsky)
+
+Arthur Zalevsky contributed [a faster dictionary scan](https://github.com/sokrypton/colabfold-cpp/pull/296), [Boltz-2's alignment read in one pass](https://github.com/sokrypton/colabfold-cpp/pull/298), [the guard for CUDA before 12.8](https://github.com/sokrypton/colabfold-cuda/pull/607) and [kernels for RTX 30 cards](https://github.com/sokrypton/colabfold-cuda/pull/630). For work that uses them, include the following:
+
+```text
+Co-authored-by: Arthur Zalevsky <578484+aozalevsky@users.noreply.github.com>
+```
+
+### DAYLIT · [@daylight-00](https://github.com/daylight-00)
+
+DAYLIT contributed [embedding export](https://github.com/sokrypton/colabfold-cuda/pull/23), [scoring of supplied structures](https://github.com/sokrypton/colabfold-cuda/pull/560), [memory planning on small cards](https://github.com/sokrypton/colabfold-cuda/pull/586) and [repeated jobs near a card's limit](https://github.com/sokrypton/colabfold-cuda/pull/639). For work that uses them, include the following:
+
+```text
+Co-authored-by: David Hyunyoo Jang <81155627+daylight-00@users.noreply.github.com>
+```
+
+### Ink-33 · [@Ink-33](https://github.com/Ink-33)
+
+Ink-33 contributed [AlphaFold 2 on a V100's tensor cores](https://github.com/sokrypton/colabfold-cuda/pull/86). For work that uses it, include the following:
+
+```text
+Co-authored-by: Ink-33 <51873347+Ink-33@users.noreply.github.com>
+```
+
+### KeaunAmani · [@KeaunAmani](https://github.com/KeaunAmani)
+
+KeaunAmani contributed [Chai-1's cyclic chains](https://github.com/sokrypton/colabfold-cuda/pull/22) and [their input features](https://github.com/sokrypton/colabfold-cpp/pull/92). For work that uses them, include the following:
+
+```text
+Co-authored-by: Keaun Amani <108769308+KeaunAmani@users.noreply.github.com>
+```
+
+### Lifeng Qiao · [@qiaoqiaoLF](https://github.com/qiaoqiaoLF)
+
+Lifeng Qiao contributed [the native sampler option](https://github.com/sokrypton/colabfold-cuda/pull/48) and [pairing of unequal alignments by species](https://github.com/sokrypton/colabfold-cpp/pull/25). For work that uses them, include the following:
+
+```text
+Co-authored-by: Lifeng Qiao <57006825+qiaoqiaoLF@users.noreply.github.com>
+```
+
+### Kieran Didi · [@kierandidi](https://github.com/kierandidi)
+
+Kieran Didi contributed [isolation of failed jobs in a server](https://github.com/sokrypton/colabfold-cuda/pull/196), [trunk-bypass embeddings](https://github.com/sokrypton/colabfold-cuda/pull/285) and many checks of inputs and options in the readers and programs. For work that uses them, include the following:
+
+```text
+Co-authored-by: Kieran Didi <58345129+kierandidi@users.noreply.github.com>
+```
