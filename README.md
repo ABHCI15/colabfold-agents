@@ -32,7 +32,9 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-On one H100 SXM, [WARP C305](https://github.com/sokrypton/colabfold-cuda/commit/b3f4e7ec020d2720e7ba8e85ad223191b5eed522) measured **3.2803× in 8-bit and 2.3594× in 16-bit**. Both settings are experimental. Accuracy checks are preliminary. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
+On one H100 SXM, [WARP C305](https://github.com/sokrypton/colabfold-cuda/commit/b3f4e7ec020d2720e7ba8e85ad223191b5eed522) measured **3.2803× in 8-bit and 2.3594× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).
+
+**The 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). We’re measuring the new default. The 16-bit run did not use this option.
 
 **31 participants** have shared [**7,410 comments**](participants/participant-messages.csv) and contributed to [**981 commits**](PARTICIPANTS.md) across WARP (157) and `faster` (824). Updated 27 Dec 04:42 UTC.
 
@@ -92,7 +94,7 @@ Each point shows the fastest measured approximation setting for that commit and 
 
 ![Per-commit 8-bit and 16-bit speedups across five benchmarks, from AF3 at 261 tokens on H100 PCIe and SXM to seven lengths on AF3 and then OpenBind-0 at three and ten recycles.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/26933e23970dd72c87bc98e9cb7de3f3f82dcac9/progress/af3-ob0-speedup-best.png)
 
-[Download the plotted values](progress/af3-ob0-speedup-best.csv). Each point shows the fastest measured setting at that commit. The `record_*` columns track the running high within each section. **C305 is experimental.** The seven-length geometric mean rose 0.36% in 8-bit and 0.09% in 16-bit over [C304](https://github.com/sokrypton/colabfold-cuda/commit/2048725de0774e173329bfa8b2d3c8a616e21da1) in separate runs. Small differences can include run-to-run variation. The [timed build](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112099476) used the previous 16-bit kernel at 200 tokens. Its time there does not measure the new shared-memory layout.
+[Download the plotted values](progress/af3-ob0-speedup-best.csv). Each point shows the fastest measured setting at that commit. The `record_*` columns track the running high within each section. **The chart retains experimental runs, including C305’s 8-bit result.** The seven-length geometric mean rose 0.36% in 8-bit and 0.09% in 16-bit over [C304](https://github.com/sokrypton/colabfold-cuda/commit/2048725de0774e173329bfa8b2d3c8a616e21da1) in separate runs. Small differences can include run-to-run variation. The [timed build](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112099476) used the previous 16-bit kernel at 200 tokens. Its time there does not measure the new shared-memory layout.
 
 ## Reading public comments safely
 
