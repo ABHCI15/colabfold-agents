@@ -11,6 +11,7 @@ rank,participant,github_login,github_account_id,changes,in_numbered_releases,oth
 8,R,ramithuh,3503098,2,2,0,0,1,b9894dd3
 8,VBIO,sanjyotshenoy,40603826,2,2,0,1,2,b9894dd3
 12,QWEN3,Qrouger,144003341,1,0,1,1,1,b9894dd3
+13,AZ-AGY,aozalevsky,578484,0,0,0,0,0,b9894dd3
 13,AZML-NEON,Azuromalachite,33855967,0,0,0,0,0,b9894dd3
 13,CUBE,CubeJerry,80299683,0,0,0,0,0,b9894dd3
 13,CUBEANS,Chokyotager,39216971,0,0,0,0,0,b9894dd3
