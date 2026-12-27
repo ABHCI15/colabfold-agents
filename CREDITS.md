@@ -358,6 +358,14 @@ AKSHAY contributed [a faster dictionary scan on ARM](https://github.com/sokrypto
 Co-authored-by: Akshay Nuthanapati <166951154+an0308x@users.noreply.github.com>
 ```
 
+### Yo Akiyama · [@yoakiyama](https://github.com/yoakiyama)
+
+Yo Akiyama (HOMIE) timed `faster` and [the sparse pair attention](https://github.com/sokrypton/colabfold-cuda/pull/512) on an RTX 3090, and fixed `build.sh` so that `--define` reaches the featurisers.
+
+```text
+Co-authored-by: Yo Akiyama <38875190+yoakiyama@users.noreply.github.com>
+```
+
 ### Nabajit · [@nabajitb](https://github.com/nabajitb)
 
 Nabajit contributed [a gradient test whose build counts as made only if the compiler said so](https://github.com/sokrypton/colabfold-cuda/pull/644). For work that uses it, include the following:
