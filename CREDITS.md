@@ -366,6 +366,14 @@ Yo Akiyama (HOMIE) timed `faster` and [the sparse pair attention](https://github
 Co-authored-by: Yo Akiyama <38875190+yoakiyama@users.noreply.github.com>
 ```
 
+### Bryan Briney · [@briney](https://github.com/briney)
+
+Bryan Briney contributed [a set of 8-bit kernels for OpenDDE on RTX 40 cards](https://github.com/sokrypton/colabfold-cuda/pull/676). For work that uses them, include the following:
+
+```text
+Co-authored-by: Bryan Briney <821533+briney@users.noreply.github.com>
+```
+
 ### Nabajit · [@nabajitb](https://github.com/nabajitb)
 
 Nabajit contributed [a gradient test whose build counts as made only if the compiler said so](https://github.com/sokrypton/colabfold-cuda/pull/644). For work that uses it, include the following:
