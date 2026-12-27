@@ -9,9 +9,9 @@ import csv, json, math, os, re, sys
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
-CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
+CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
          ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"), ("NVIDIA L40", "L40"),
-         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA GeForce RTX 4070 Ti", "RTX 4070 Ti"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
+         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA GeForce RTX 4070 Ti", "RTX 4070 Ti"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA RTX 5000 Ada Generation", "RTX 5000 Ada"), ("NVIDIA A40", "A40"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "RosettaFold3", "chai1": "Chai-1", "protenix2": "Protenix-2",
           "opendde": "OpenDDE", "mol1": "Mol-1"}
 LENGTHS, STOCK = (400, 1000), "28175e1d"
@@ -42,7 +42,7 @@ if "--from" in sys.argv:
             if not r["flags"] and (k not in base or r["ts"] >= base[k]["ts"]): base[k] = r
             continue
         eight = "--fp8" in r["flags"].split()       # (16-bit: the default on H100 and A100, --no-fp8 on the cards that take FP8 by themselves)
-        if not eight and "--no-fp8" not in r["flags"] and not re.search("H100|A100|A10G|T4", r["gpu"]): continue
+        if not eight and "--no-fp8" not in r["flags"] and not re.search("H[12]00|A100|A10G|A40|T4", r["gpu"]): continue
         rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", "--approx" in r["flags"]), r))
     for b, k, r in rows:
         if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
@@ -69,7 +69,7 @@ from matplotlib.patches import Patch
 INK, SOFT, GRID, HUE = "#10263f", "#4a5b70", "#e3e9ef", {"16-bit": "#007085", "8-bit": "#b3224f"}
 names = list(MODELS.values())[::-1]
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
-drawn = [c for c in cards if sum(best(c, m, LENGTHS[-1]) is not None for m in names) > 1]   # (a card with one model timed is in the table only)
+drawn = [c for c in cards if sum(best(c, m, LENGTHS[-1]) is not None for m in names) > 2]   # (a card with one or two models timed is in the table only)
 wide = min(len(drawn), 4); high = math.ceil(len(drawn) / wide)
 fig, axes = plt.subplots(high, wide, figsize=(13, 1.7 + 4.6 * high), sharey=True, sharex=True, dpi=200, squeeze=False)
 H = 1.7 + 4.6 * high
