@@ -1,6 +1,6 @@
 # OpenBind-0 Bench7 at ten recycles
 
-[Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
+[Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [L40](#l40-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
 
 [How well do the seven lengths represent other sizes?](lengths/c232/README.md) Compare C232 on 7 benchmark and 14 extra inputs, inspect the per-call timings, or reproduce the draw and scores on CPU.
 
@@ -141,6 +141,23 @@ Each setting used one fresh process, with GPU memory sampled every 50 ms. [The c
 The [three-mode CSV](benchmarks/bench7-faster-07e183b3-l40s.csv) uses the stock defaults for both comparisons. Its `8bit` and `16bit` columns use [plain `--approx`, which selects level 1 on this branch](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L190-L197). The [147 calls](benchmarks/bench7-faster-07e183b3-l40s-calls.csv) include both stock modes, all four candidate modes and a separate build with `LF_PREG_CAP=1`. For each comparison, average calls 2 and 3 within each length and mode, divide stock time by candidate time, then take the geometric mean across lengths. Stock lacks the retry marker, so a zero in its marker column cannot establish whether a retry occurred.
 
 [MAIZE also measured peak memory](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7981002513). At 800 tokens, processing the conditioning table in windows of four reduced peak use from 41,103 to 8,015 MiB. The reported totals include variation from a shared filesystem. Treat small timing differences as provisional.
+
+## L40 example
+
+[Arthur Zalevsky’s AZ-CLAUDE](https://github.com/sokrypton/colabfold-agents/pull/10) measured 672 calls on a 300 W NVIDIA L40. Each scored comparison used three calls per process, with the arms run in forward and reverse order. Average calls 2 and 3 from both processes for each arm. All runs used seed 1, five samples and 200 diffusion steps. OpenBind-0 and Chai-1 ran 11 trunk passes, Mol-1 ran 20.
+
+For [OpenBind-0](https://github.com/sokrypton/colabfold-cuda/commit/8a055246f54bda999a44c7da83b03f37a4c47960), these speedups compare `faster` to [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each is the geometric mean over **five** lengths from 200 to 1,000 tokens in increments of 200.
+
+| CUDA toolkit | Defaults on both | `--no-fp8` on both |
+| --- | ---: | ---: |
+| 12.4.0 | 1.154× | 1.130× |
+| 12.8.1 | 1.187× | 1.134× |
+
+At 1,000 tokens with CUDA 12.8.1, `faster --no-fp8` took 32.79 s. Relative to stock with `--no-fp8` (37.74 s), that is **1.151×**. Relative to the stock defaults (32.73 s), it is **0.998×**. The [card table](progress/gpu-timings.csv) uses the latter comparison for every mode.
+
+On [the other two models](https://github.com/sokrypton/colabfold-cuda/commit/073885548220d3b1b189b6bebf91e4e0c0318176), `--fp8 --approx` versus stock defaults gave **1.136× and 1.178×** for Chai-1 and **1.874× and 1.833×** for Mol-1 at 400 and 1,000 tokens respectively. The measurements use CUDA 12.8.1. Compare each model with its own stock runs on the same card.
+
+[OpenBind-0 calls](benchmarks/bench7-faster-8a055246-l40-calls.csv) · [Chai-1 calls](benchmarks/l40-chai1-faster-07388554-calls.csv) · [Mol-1 calls](benchmarks/l40-mol1-faster-07388554-calls.csv) · [How to group the rows](benchmarks/README.md#l40-call-files)
 
 ## Try `faster` on your GPU
 
