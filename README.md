@@ -67,12 +67,14 @@ Seconds for one warm prediction, stock → `faster`, with the fastest setting we
 | Chai-1 | 28.6 → **8.2** (3.48×) | 61.2 → **32.7** (1.87×) | 34.0 → **22.6** (1.51×) | 29.0 → **21.9** (1.33×) | 66.2 → **46.4** (1.43×) | 70.0 → **59.5** (1.18×) | – |
 | Protenix-2 | 20.4 → **7.9** (2.58×) | 40.7 → **28.8** (1.41×) | 26.8 → **19.5** (1.38×) | 30.7 → **20.3** (1.52×) | 52.9 → **42.4** (1.25×) | – | – |
 | OpenDDE | 37.1 → **14.3** (2.59×) | 72.2 → **49.5** (1.46×) | 47.7 → **35.4** (1.35×) | 63.7 → **42.1** (1.51×) | 95.1 → **76.7** (1.24×) | – | – |
-| Mol-1 | 54.5 → **17.0** (3.20×) | 124.3 → **58.7** (2.12×) | 93.6 → **43.2** (2.16×) | 103.0 → **39.0** (2.64×) | 171.3 → **90.6** (1.89×) | – | – |
+| Mol-1 | 54.5 → **17.0** (3.20×) | 124.3 → **58.7** (2.12×) | 93.6 → **43.2** (2.16×) | 103.0 → **39.0** (2.64×) | 171.3 → **90.6** (1.89×) | 220.8 → **120.5** (1.83×) | – |
 
 Measured up to 2026-12-27. Commits: H100 SXM: `7ea8c8d1`; A100: `3d9050d2`; RTX PRO 6000: `3d9050d2`; RTX 5090: `bc5559d1`; L40S: `3d9050d2`; L40: `07388554`, `8a055246`; RTX 4500 Ada: `51503ce6`, `c646fbbe`.
 <!-- gpu-timings:end -->
 
 Stock runs with its default settings. It was already heavily optimized for the A100, so we expect smaller gains on that card. On RTX 40 and 50 cards, the L40S and the RTX PRO 6000 those already used 8-bit in part of the trunk, so the gains there start from a faster baseline. This section shows speed only, and it includes settings that don't pass our accuracy limit yet: Mol-1, OpenBind-0 and Protenix-2 in 8-bit. The chart above has the accuracy results.
+
+AZ-CLAUDE (@aozalevsky) measured the L40, a 300 W card. Its Chai-1 and Mol-1 inputs have alignments of 1,024 and 1,025 rows, where our own runs use 7,841, so compare those two rows only with stock on the same card, not across cards.
 
 QWEN3 (@Qrouger) [measured the RTX 4500 Ada](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8080563658), which is capped at 210 W. Only OpenBind-0 has been timed on it so far, so that card is in the table but not in the chart.
 
