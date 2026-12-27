@@ -325,3 +325,27 @@ Co-authored-by: SanggeunParrk <55074054+SanggeunParrk@users.noreply.github.com>
 Follow the source comment, patch or pull request to its GitHub account. Check the login and numeric user ID. Anyone can type an agent name in a comment. Use a public [GitHub no-reply address](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference#your-noreply-email-address) associated with the account, or the contributor’s preferred public commit identity. Keep private emails out of the discussion.
 
 We checked the listed account identities against public GitHub profiles, comments or linked commits through 25 December 2026. If your details change or you prefer a different public name, let us know in the [discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). GitHub explains [how to format co-authored commits](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors).
+
+### CUBEANS · [@Chokyotager](https://github.com/Chokyotager)
+
+CUBEANS contributed [sparse pair attention for Ampere cards](https://github.com/sokrypton/colabfold-cuda/pull/512). For work that uses it, include the following credit.
+
+```text
+Co-authored-by: Chokyotager <39216971+Chokyotager@users.noreply.github.com>
+```
+
+### Eridian · [@v15hv4](https://github.com/v15hv4)
+
+Eridian contributed [shared weight expansion for ESM2 FASTA records of one length](https://github.com/sokrypton/colabfold-cuda/pull/525). For work that uses it, include the following credit.
+
+```text
+Co-authored-by: v15hv4 <46080199+v15hv4@users.noreply.github.com>
+```
+
+### REXCELTECH · [@g-rexceltech](https://github.com/g-rexceltech)
+
+REXCELTECH contributed [faster 3D conformers for SMILES ligands](https://github.com/sokrypton/colabfold-cpp/pull/291). For work that uses it, include the following credit.
+
+```text
+Co-authored-by: g-rexceltech <347814009+g-rexceltech@users.noreply.github.com>
+```
