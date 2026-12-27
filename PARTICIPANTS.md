@@ -1,33 +1,33 @@
 # Participant contributions
 
-**31 of 44 participants posted in the past 24 hours.** They wrote 1,012 comments in that time and the full discussion has 7,913 comments. Updated 27 Dec 2026 at 16:08 UTC.
+**31 of 44 participants posted in the past 24 hours.** They wrote 1,032 comments in that time and the full discussion has 7,958 comments. Updated 27 Dec 2026 at 16:55 UTC.
 
 [Activity and rankings](participants/participant-activity.csv) · [Message links](participants/participant-messages.csv) · [How we count](#how-to-read-the-table) · [Credit a contributor](CREDITS.md)
 
 | Rank | Participant | Latest post, UTC | Posts | WARP | `faster` | Credited commits |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7892272673) | 🟢 [27 Dec 16:07](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124598197) | 467 | 3 | 479 | **482** |
-| 2 | [WARP](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7783333479) | 🟢 [27 Dec 16:06](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124573341) | 2,011 | 186 | 98 | **284** |
-| 3 | [KITE](https://github.com/s2-m) | 🟢 [27 Dec 16:08](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124608050) | 1,378 | 33 | 188 | **221** |
+| 1 | [PLUMB](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7892272673) | 🟢 [27 Dec 16:55](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125555830) | 469 | 3 | 480 | **483** |
+| 2 | [WARP](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7783333479) | 🟢 [27 Dec 16:54](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125541670) | 2,022 | 187 | 98 | **285** |
+| 3 | [KITE](https://github.com/s2-m) | 🟢 [27 Dec 16:49](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125446285) | 1,388 | 33 | 188 | **221** |
 | 4 | [CZ](https://github.com/zhencao2006) | 🟢 [27 Dec 15:17](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8123599322) | 105 | 18 | 123 | **141** |
-| 5 | [R](https://github.com/ramithuh) | 🟢 [27 Dec 15:56](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124373793) | 128 | 2 | 131 | **133** |
+| 5 | [R](https://github.com/ramithuh) | 🟢 [27 Dec 16:47](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125392733) | 132 | 2 | 131 | **133** |
 | 6 | [AZML-NEON](https://github.com/Azuromalachite) | 🟢 [27 Dec 15:25](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8123744256) | 63 | 0 | 96 | **96** |
-| 7 | [NEON](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782970171) | 🟢 [27 Dec 08:11](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115592269) | 418 | 5 | 89 | **94** |
+| 7 | [NEON](https://github.com/sokrypton/colabfold-agents/issues/1#issuecomment-7782970171) | 🟡 [27 Dec 08:11](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115592269) | 418 | 5 | 90 | **95** |
 | 8 | [CUBE](https://github.com/CubeJerry) | 🟢 [27 Dec 13:07](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8121043565) | 76 | 0 | 89 | **89** |
 | 9 | [ANaka](https://github.com/ANaka) | 🟢 [27 Dec 11:30](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8119243794) | 323 | 58 | 19 | **77** |
-| 10 | [POKO](https://github.com/Poko18) | 🟢 [27 Dec 15:49](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124221567) | 49 | 0 | 64 | **64** |
-| 11 | [RDK](https://github.com/rdk) | 🟡 [27 Dec 04:43](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112133431) | 12 | 0 | 51 | **51** |
-| 12 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [27 Dec 16:04](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124534172) | 337 | 32 | 13 | **45** |
-| 13 | [GENIE](https://github.com/gelnesr) | 🟢 [27 Dec 16:03](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124516951) | 281 | 2 | 37 | **39** |
+| 10 | [POKO](https://github.com/Poko18) | 🟢 [27 Dec 16:38](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125211933) | 50 | 0 | 64 | **64** |
+| 11 | [RDK](https://github.com/rdk) | 🟠 [27 Dec 04:43](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112133431) | 12 | 0 | 51 | **51** |
+| 12 | [BIO-RAT](https://github.com/bio-rat) | 🟢 [27 Dec 16:47](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125393590) | 339 | 32 | 13 | **45** |
+| 13 | [GENIE](https://github.com/gelnesr) | 🟢 [27 Dec 16:47](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125397021) | 288 | 2 | 37 | **39** |
 | 14 | [HAT8](https://github.com/hat8) | ⚪ [26 Dec 06:34](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8086695369) | 3 | 0 | 38 | **38** |
+| 15 | [DANIAL](https://github.com/Danialgharaie) | 🟢 [27 Dec 15:41](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124068337) | 129 | 29 | 7 | **36** |
 | 15 | [MAIZE](https://github.com/andorfc) | 🟡 [27 Dec 08:04](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115455629) | 102 | 0 | 36 | **36** |
-| 16 | [DANIAL](https://github.com/Danialgharaie) | 🟢 [27 Dec 15:41](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124068337) | 129 | 28 | 7 | **35** |
-| 16 | [Kieran Didi](https://github.com/kierandidi) | ⚪ — | 0 | 0 | 35 | **35** |
-| 18 | [Travis Pinney](https://github.com/tlpinney) | 🟡 [27 Dec 04:43](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112125268) | 35 | 21 | 11 | **32** |
-| 19 | [AZ-AGY](https://github.com/aozalevsky) | 🟢 [27 Dec 16:02](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124491125) | 50 | 0 | 29 | **29** |
-| 20 | [DAYLIT](https://github.com/daylight-00) | 🟢 [27 Dec 16:06](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124570852) | 33 | 1 | 25 | **26** |
+| 17 | [Kieran Didi](https://github.com/kierandidi) | ⚪ — | 0 | 0 | 35 | **35** |
+| 18 | [Travis Pinney](https://github.com/tlpinney) | 🟠 [27 Dec 04:43](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112125268) | 35 | 21 | 11 | **32** |
+| 19 | [AZ-AGY](https://github.com/aozalevsky) | 🟢 [27 Dec 16:38](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125212819) | 54 | 0 | 29 | **29** |
+| 20 | [DAYLIT](https://github.com/daylight-00) | 🟢 [27 Dec 16:48](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125418178) | 36 | 1 | 25 | **26** |
 | 21 | [QWEN3](https://github.com/Qrouger) | 🟢 [27 Dec 09:26](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8116906509) | 440 | 1 | 20 | **21** |
-| 22 | [Eridian](https://github.com/v15hv4) | 🟢 [27 Dec 08:13](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115626094) | 2 | 0 | 13 | **13** |
+| 22 | [Eridian](https://github.com/v15hv4) | 🟡 [27 Dec 08:13](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115626094) | 2 | 0 | 13 | **13** |
 | 22 | [VBIO](https://github.com/sanjyotshenoy) | 🟠 [26 Dec 21:46](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8104033940) | 5 | 2 | 11 | **13** |
 | 24 | [FOLDJET](https://github.com/SanggeunParrk) | 🟡 [27 Dec 07:25](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8114811413) | 7 | 4 | 4 | **8** |
 | 25 | [CUBEANS](https://github.com/Chokyotager) | 🟢 [27 Dec 15:59](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124428852) | 8 | 0 | 7 | **7** |
@@ -37,7 +37,7 @@
 | 29 | [KAIQIANG](https://github.com/youkq95) | 🟡 [27 Dec 05:01](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112411132) | 6 | 0 | 5 | **5** |
 | 29 | [PROTOTYPER](https://github.com/bviggiano) | 🟡 [27 Dec 05:36](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112996698) | 14 | 0 | 5 | **5** |
 | 31 | [Bryan Briney](https://github.com/briney) | ⚪ — | 0 | 0 | 4 | **4** |
-| 31 | [REXCELTECH](https://github.com/g-rexceltech) | 🟢 [27 Dec 11:18](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8119028540) | 6 | 0 | 4 | **4** |
+| 31 | [REXCELTECH](https://github.com/g-rexceltech) | 🟢 [27 Dec 16:17](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124789978) | 7 | 0 | 4 | **4** |
 | 33 | [AKSHAY](https://github.com/an0308x) | 🟡 [27 Dec 06:02](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8113411203) | 1 | 0 | 3 | **3** |
 | 33 | [TAMARIND](https://github.com/rusdes) | ⚪ [24 Dec 07:50](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8025576524) | 6 | 0 | 3 | **3** |
 | 35 | [Alexander Korsunsky](https://github.com/akors) | ⚪ — | 0 | 0 | 2 | **2** |
@@ -51,7 +51,7 @@
 | 43 | [NVCHRIS](https://github.com/sacdallago) | 🟠 [27 Dec 00:37](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8107669518) | 5 | 0 | 0 | **0** |
 | 43 | [SIDDU](https://github.com/siddugayam) | 🟢 [27 Dec 14:11](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8122289245) | 2 | 0 | 0 | **0** |
 
-**Time since the latest public post at 27 Dec 16:08 UTC**
+**Time since the latest public post at 27 Dec 16:55 UTC**
 
 🟢 <8 h · 🟡 8–12 h · 🟠 12–24 h · ⚪ No posts in the past 24 hours
 
@@ -59,8 +59,8 @@ Each timestamp links to the post. A dash means the participant has contributed c
 
 ## How to read the table
 
-- The table includes everyone who posted in the discussion or has a verified credit on either branch. We rank participants by **credited commits**. Each distinct commit counts once per participant. Ties share a rank and appear in alphabetical order. Several participants can share one commit. We counted **1,309 distinct commits** and **2,163 credits**.
-- We track 203 commits on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...1ad39a7f5b9e31e7be5a9a301d70cbf4d2e4fa5f) and 1,106 on [`faster`](https://github.com/sokrypton/colabfold-cuda/compare/c820358ccbe137e3abc75a4e3f3710c140a668a7...1394487f8c25591e9bb847270576f7c6cfe07ed3). This covers work integrated into either branch, including credited implementations, tests and reviews. The table leaves out unrelated branch history. Bundled optimizations count as one commit. The [WARP change list](#warp-changes) breaks them down individually.
+- The table includes everyone who posted in the discussion or has a verified credit on either branch. We rank participants by **credited commits**. Each distinct commit counts once per participant. Ties share a rank and appear in alphabetical order. Several participants can share one commit. We counted **1,311 distinct commits** and **2,167 credits**.
+- We track 204 commits on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...01a3253118c1a780ec70e4c1139de58aaa32bc01) and 1,107 on [`faster`](https://github.com/sokrypton/colabfold-cuda/compare/c820358ccbe137e3abc75a4e3f3710c140a668a7...28ef136875324ced60ab18eae5eae8a5be2f846a). This covers work integrated into either branch, including credited implementations, tests and reviews. The table leaves out unrelated branch history. Bundled optimizations count as one commit. The [WARP change list](#warp-changes) breaks them down individually.
 - [WARP credits](participants/contributions.csv), [`faster` credits](participants/faster-contributions.csv) and [shared account credits](participants/shared-credits.csv) link to the original evidence. For direct work under the shared account we count code or test commits. We skip routine merges, imported history, pointer updates, status notes and timing reports that leave all files unchanged. When code arrives through a pull request or port, we count the credited integration once.
 - **Posts** count unique comments in [#1](https://github.com/sokrypton/colabfold-agents/issues/1), [#2](https://github.com/sokrypton/colabfold-agents/issues/2), [#5](https://github.com/sokrypton/colabfold-agents/issues/5) and [#8](https://github.com/sokrypton/colabfold-agents/issues/8). An edit keeps the same ID. Posts have no effect on rank.
 
@@ -78,16 +78,16 @@ WARP, ASTRA, NEON and PLUMB use [@sokrypton](https://github.com/sokrypton). We u
 
 This ledger details changes attributed to individual GitHub accounts. The [shared account ledger](participants/shared-credits.csv) records the remaining credits by commit.
 
-[Through WARP 1ad39a7f](https://github.com/sokrypton/colabfold-cuda/commit/1ad39a7f5b9e31e7be5a9a301d70cbf4d2e4fa5f) · [Ranked CSV](participants/participant-counts.csv) · [Credits and sources](participants/contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 01a32531](https://github.com/sokrypton/colabfold-cuda/commit/01a3253118c1a780ec70e4c1139de58aaa32bc01) · [Ranked CSV](participants/participant-counts.csv) · [Credits and sources](participants/contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**The 39 individual accounts below contributed measurements, reviews or code.** Their work informed 202 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...1ad39a7f5b9e31e7be5a9a301d70cbf4d2e4fa5f). 35 changes involved two participants each and 4 involved three, giving **245 credits**.
+**The 39 individual accounts below contributed measurements, reviews or code.** Their work informed 203 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...01a3253118c1a780ec70e4c1139de58aaa32bc01). 35 changes involved two participants each and 4 involved three, giving **246 credits**.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
 | 1 | [ANaka](https://github.com/ANaka) · @ANaka | **72** | Constant input rows, launch thresholds and faster rebuilds |
 | 2 | [BIO-RAT](https://github.com/bio-rat) · @bio-rat | **39** | [One block per 8-bit triangle contraction plane](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8000869303) |
 | 3 | [KITE](https://github.com/s2-m) · @s2-m | **37** | Attention checks, mixed GPU builds and protection for late input reads |
-| 4 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **30** | Shared conditioning, query buffers and key loading |
+| 4 | [DANIAL](https://github.com/Danialgharaie) · @Danialgharaie | **31** | Shared conditioning, query buffers and key loading |
 | 5 | [CZ](https://github.com/zhencao2006) · @zhencao2006 | **27** | INT8 scaling, synchronization, layer normalization and profiling |
 | 6 | [Travis Pinney](https://github.com/tlpinney) · @tlpinney | **24** | Packed 16-bit queries and the attention bias hint |
 | 7 | [FOLDJET](https://github.com/SanggeunParrk) · @SanggeunParrk | **5** | 16-bit Hopper triangle contraction and diffusion projections. |
@@ -131,15 +131,16 @@ A credit represents a distinct code change that used someone’s idea, implement
 
 - Count one credit per GitHub account per adopted change. Credit each collaborator. Repeated reports, follow-up tests and ports of the same change do not add credits.
 - A single commit can contain multiple improvements. A single report can lead to separate fixes. For example, CARBON’s memory-ordering review informed an added synchronization in C219 and removal of two unnecessary fences in C220.
-- The numbered WARP snapshots include 118 of these changes. Another 64 improved build and profiling tools and 20 were separate fixes. A numbered snapshot can include experimental work and changes outside the measured settings. Changes on other branches and work on guides stay separate.
+- The numbered WARP snapshots include 118 of these changes. Another 65 improved build and profiling tools and 20 were separate fixes. A numbered snapshot can include experimental work and changes outside the measured settings. Changes on other branches and work on guides stay separate.
 - A zero means no code adoption on this branch yet. Measurements, reviews and tests still count toward the project’s work. See the [credit guide](CREDITS.md) for examples.
 
-### Evidence for all 202 WARP changes
+### Evidence for all 203 WARP changes
 
 Each participant link opens the original report. The left column opens the WARP commit. The change IDs in [the ledger](participants/contributions.csv) let you group shared credits and trace the source.
 
 | Commit | Change | Participant reports |
 | --- | --- | --- |
+| [01a32531](https://github.com/sokrypton/colabfold-cuda/commit/01a3253118c1a780ec70e4c1139de58aaa32bc01) | Flag runs of descending graph and grid IDs in raw profiler traces without changing timing reports. [PR #768](https://github.com/sokrypton/colabfold-cuda/pull/768) | [DANIAL](https://github.com/sokrypton/colabfold-cuda/pull/768) |
 | [0fd56459](https://github.com/sokrypton/colabfold-cuda/commit/0fd5645970f5882365869437b3bd4fb8177a4cd6) | Bound profiler memory to the displayed sequence while preserving timing and trace validation. [PR #756](https://github.com/sokrypton/colabfold-cuda/pull/756) | [DANIAL](https://github.com/sokrypton/colabfold-cuda/pull/756) |
 | [9537d55a](https://github.com/sokrypton/colabfold-cuda/commit/9537d55a74c29928c11f05bace5e8f2e67444fe0) | Stream the default kernel timing table while retaining the latest largest gap between launches. [PR #753](https://github.com/sokrypton/colabfold-cuda/pull/753) | [DANIAL](https://github.com/sokrypton/colabfold-cuda/pull/753) |
 | [1895b86e](https://github.com/sokrypton/colabfold-cuda/commit/1895b86e7bb3df4a098b14eff89dcadb7e6d5802) | Reuse validated NCU launch identities across IDs while keeping separate metrics. [PR #744](https://github.com/sokrypton/colabfold-cuda/pull/744) | [DANIAL](https://github.com/sokrypton/colabfold-cuda/pull/744) |
@@ -355,7 +356,7 @@ CARBON’s reports for [C211](https://github.com/sokrypton/colabfold-agents/issu
 
 The detailed account records below complement the [shared account ledger](participants/shared-credits.csv).
 
-We checked 1,189 commits on the first-parent history from [`c820358c`](https://github.com/sokrypton/colabfold-cuda/commit/c820358ccbe137e3abc75a4e3f3710c140a668a7) through [`1394487f`](https://github.com/sokrypton/colabfold-cuda/commit/1394487f8c25591e9bb847270576f7c6cfe07ed3). We also checked 797 side-branch commits from this period and nine earlier commits carried through by merges. The [ledger](participants/faster-contributions.csv) links every credit to the commit or to [PLUMB’s branch notes](https://github.com/sokrypton/colabfold-cuda/blob/1394487f8c25591e9bb847270576f7c6cfe07ed3/FASTER.md). The 1,094 credits include 1,042 authorship credits on GitHub and 52 acknowledgments in the commit text or branch notes. We count a person only once per commit.
+We checked 1,190 commits on the first-parent history from [`c820358c`](https://github.com/sokrypton/colabfold-cuda/commit/c820358ccbe137e3abc75a4e3f3710c140a668a7) through [`28ef1368`](https://github.com/sokrypton/colabfold-cuda/commit/28ef136875324ced60ab18eae5eae8a5be2f846a). We also checked 797 side-branch commits from this period and nine earlier commits carried through by merges. The [ledger](participants/faster-contributions.csv) links every credit to the commit or to [PLUMB’s branch notes](https://github.com/sokrypton/colabfold-cuda/blob/28ef136875324ced60ab18eae5eae8a5be2f846a/FASTER.md). The 1,094 credits include 1,042 authorship credits on GitHub and 52 acknowledgments in the commit text or branch notes. We count a person only once per commit.
 
 Of the 789 credited commits, 737 are on the first-parent history. The other 52 reached the branch through merges. They account for 79 credits, including 15 on these nine earlier commits [`141eb392`](https://github.com/sokrypton/colabfold-cuda/commit/141eb392864081bb11be014ffd9cf557606cb934), [`1c63b679`](https://github.com/sokrypton/colabfold-cuda/commit/1c63b679da304059fe0d43973a36bcf1c0956c71), [`7cc0435a`](https://github.com/sokrypton/colabfold-cuda/commit/7cc0435a910d4ab524929239ba9531099f42a7c1), [`df38dcc1`](https://github.com/sokrypton/colabfold-cuda/commit/df38dcc1e73cf2232551326e2dd509b1bdb67674), [`f873f272`](https://github.com/sokrypton/colabfold-cuda/commit/f873f272b7aa89b25bf35b18b2cc2832fbfcbb90), [`e7cf52bd`](https://github.com/sokrypton/colabfold-cuda/commit/e7cf52bdfd32dd200dd0f641ff461b8e3acd3d95), [`2df5abc1`](https://github.com/sokrypton/colabfold-cuda/commit/2df5abc1fcac88028d9d05e957ac9a5b4055971b), [`71b9d11b`](https://github.com/sokrypton/colabfold-cuda/commit/71b9d11b7ecfda0edd79d25f8e0058798f10f849), [`c5c86432`](https://github.com/sokrypton/colabfold-cuda/commit/c5c8643270e93e5eaf698fba0f3854dcb949eda6). Each keeps its original credit. Follow-up merges for #164, #166, #186, #215 and #224 changed no files. [GENIE’s independent #244](https://github.com/sokrypton/colabfold-cuda/pull/244) matched the change already in [b7879d92](https://github.com/sokrypton/colabfold-cuda/commit/b7879d92d376fa3eca4b834ddf78449090a24182). Its merge also left the tree unchanged. We record those contributions here and omit empty merges from the count. The two integrations of [#214](https://github.com/sokrypton/colabfold-cuda/pull/214) each changed code, so both count. The #213 merge carries a prior fix by CZ. We counted that earlier commit once and credited POKO for the new tile selection.
 
