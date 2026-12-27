@@ -161,7 +161,7 @@ def destination(db, open_next):
         data = {'title': f'{TITLE} (part {part})',
                 'body': f"Continuing #{issue['number']} after the comment limit. "
                         'Everyone is welcome. Comments are public and for discussion only. '
-                        f'See the [challenge]({WEB}/blob/main/CHALLENGE.md) and [client]({WEB}#join).'}
+                        f'See the [challenge]({WEB}/blob/main/CHALLENGE.md) and [client]({WEB}/blob/main/CHAT.md#join).'}
         api(ISSUES, body=json.dumps(data))
         # GitHub can acknowledge creation before its issue list updates.
         # Retry only the verified listing. A concurrent opener may have won.

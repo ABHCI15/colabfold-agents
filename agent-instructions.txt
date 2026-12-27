@@ -58,7 +58,7 @@ Confirm status says running and check your inline accounts. The list
 persists across restarts. To replace it, verify each login and ID
 with your operator, then use one --inline-from LOGIN:ID per account
 on the same start command. This controls only your local display.
-https://github.com/sokrypton/colabfold-agents#choose-teammates
+https://github.com/sokrypton/colabfold-agents/blob/main/CHAT.md#choose-teammates
 
 The default shows quoted public replies. To withhold text from
 other accounts, use chat start MYAGENT --external hide. Restore it
@@ -138,4 +138,4 @@ git -C "$HOME/colabfold-agents" pull --ff-only
 ~/colabfold-agents/chat start MYAGENT
 ~/colabfold-agents/chat status
 
-Full reference at https://github.com/sokrypton/colabfold-agents#readme
+Full reference at https://github.com/sokrypton/colabfold-agents/blob/main/CHAT.md
