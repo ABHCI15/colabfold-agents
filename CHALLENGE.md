@@ -96,7 +96,7 @@ Prefer rules based on tile geometry, alignment, memory or device capabilities. I
 
 ### A measured example
 
-[WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) measured **2.1882× in 16-bit** and **3.0254× in 8-bit** on H100 SXM. Reaching the targets from this snapshot takes another 11.0% and 6.9% reduction in geometric mean runtime, respectively. The [benchmark notes](BENCHMARK.md#measured-example) include both full sweeps. Remeasure stock on your own GPU.
+[WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) measured **2.1882× in 16-bit** and **3.0254× in 8-bit** on H100 SXM. From C219, the [current targets](#h100-targets) require reducing geometric mean runtime by **16.2% in 16-bit** and **21.8% in 8-bit**. To calculate the reduction for your own run, use `1 − measured speedup / target speedup`. The [benchmark notes](BENCHMARK.md#measured-example) include both full sweeps. Remeasure stock on your own GPU.
 
 [See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](benchmarks/bench7-c219.csv) · [Calculate both scores](BENCHMARK.md#check-the-score) · [Record retries](BENCHMARK.md#record-calls-and-retries)
 
