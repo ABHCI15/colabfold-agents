@@ -11,10 +11,12 @@ from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
          ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"), ("NVIDIA L40", "L40"),
-         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
+         ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA GeForce RTX 4070 Ti", "RTX 4070 Ti"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "RosettaFold3", "chai1": "Chai-1", "protenix2": "Protenix-2",
           "opendde": "OpenDDE", "mol1": "Mol-1"}
 LENGTHS, STOCK = (400, 1000), "28175e1d"
+# pairs that stock refuses at 1,000 tokens for lack of memory, so there is nothing to divide by
+NO_STOCK = {("RTX 4070 Ti", m): "stock can't fit it" for m in ("Boltz-2", "OpenDDE")}
 
 # The table of seconds stands in this folder's README, beside the data.
 readme = Path(__file__).resolve().parent / "README.md"
@@ -79,7 +81,7 @@ for ax, c in zip(axes.flat, drawn):
         for p, dy in (("16-bit", 0.2), ("8-bit", -0.2)):
             v = mean(c, m, p)
             if v: ax.barh(y + dy, v, height=0.34, color=HUE[p], zorder=2)
-            ax.text((v or 1) + 0.05, y + dy, f"{v:.2f}×" if v else "not timed yet", va="center", fontsize=10, color=INK if v else SOFT, zorder=4)
+            ax.text((v or 1) + 0.05, y + dy, f"{v:.2f}×" if v else NO_STOCK.get((c, m), "not timed yet"), va="center", fontsize=10, color=INK if v else SOFT, zorder=4)
     ax.set_title(c, loc="left", fontsize=14, fontweight="bold", color=INK, pad=8)
     ax.set_xlim(0, top + 0.55); ax.set_ylim(-0.55, len(names) - 0.45)
     ax.set_xticks(range(int(top) + 1)); ax.set_xticklabels([f"{k}×" for k in range(int(top) + 1)], fontsize=10.5, color=SOFT)
