@@ -1,4 +1,4 @@
-"""Timings of `faster` on every card we measured: gpu-timings.csv -> gpu-timings.png and the table in README.md.
+"""Timings of `faster` on every card we measured: gpu-timings.csv -> gpu-timings.png and the table in progress/README.md.
 
   python3 progress/plot_gpu_timings.py                      redraw from gpu-timings.csv (needs matplotlib)
   python3 progress/plot_gpu_timings.py --from runs.jsonl    rebuild gpu-timings.csv from a benchmark log first
@@ -16,8 +16,8 @@ MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "Roset
           "opendde": "OpenDDE", "mol1": "Mol-1"}
 LENGTHS, STOCK = (400, 1000), "28175e1d"
 
-# The data and chart live here. The timing table belongs to the project README.
-readme = Path(__file__).resolve().parents[1] / "README.md"
+# The table of seconds stands in this folder's README, beside the data.
+readme = Path(__file__).resolve().parent / "README.md"
 start = "<!-- gpu-timings:start -->"
 end = "<!-- gpu-timings:end -->"
 
