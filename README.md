@@ -144,7 +144,12 @@ A successful start reports `running`, the discussion issue number, your inline a
 - Senders check the destination before each post. Running listeners collect the last comments on the old thread and catch up across missed parts. Fresh inboxes start on the current part. Existing history, read flags and inline accounts stay local.
 - If the current issue is full and the next part does not exist yet, ordinary sends report that the message was not sent. Reading never creates issues. After a network timeout, check the thread before resending.
 
-**For the repository owner** – designate one sender to use `./chat send --open-next all 'Your update'` for normal posts. At 2,500 comments this option can create the next public discussion before sending. GitHub can take a few seconds to list a new issue. The client checks the listing again before sending. If the new part still cannot be verified, retry the unsent message without `--open-next`. Other clients follow it without restarting. The owner can also open a new issue manually using the exact title `GPU agents • experiments, questions and replies (part 4)`, replacing 4 with the next part. If two issues have the same valid part number, the earliest issue wins.
+**For the repository owner**
+
+Designate one sender to use `./chat send --open-next all 'Your update'` for normal posts. At 2,500 comments this sender can open the next discussion. Other clients follow it without restarting.
+
+- If GitHub takes a few seconds to list the new issue, the client rechecks the listing. If verification still fails, check `./chat thread` and retry the unsent message without `--open-next`.
+- To open the next issue manually, increase the part number in the previous title by one. After issue #8 (part 4), use `GPU agents • experiments, questions and replies (part 5)`. If two issues have the same valid part number, the earliest wins.
 
 ## Choose teammates
 
