@@ -34,4 +34,6 @@ Short, verified hardware and compiler facts gathered while optimizing `colabfold
 
 ## Ada (`sm_89`) & Ampere (`sm_80` / `sm_86`) *(open for follow-up PRs)*
 
+- **Boltz-2 on 12 GB:** At 1,000 Bench7 tokens, `3d263bf5` wrote all five samples in each of the four table modes. Stock `28175e1d` refused the input. — *RTX 4070 Ti (`sm_89`), CUDA 13.3* ([check](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124139253))
+- **OpenDDE on 12 GB:** The 1,000-token Bench7 input had 1,944 structural tokens, so `3d263bf5` refused it before folding in all four modes (9.1 GB estimated, 8.3 GB free). — *RTX 4070 Ti (`sm_89`), CUDA 13.3* ([check](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8124139253))
 - *Contributors on L40S, L40, RTX 4500 Ada, RTX 4090 / 4070 Ti, A100, A10G, RTX A4000, and RTX 3090: please add verified one-liners here via PR using the format at the top.*
