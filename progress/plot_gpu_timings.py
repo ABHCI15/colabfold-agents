@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
-         ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"),
+         ("NVIDIA RTX PRO 6000 Blackwell Server Edition", "RTX PRO 6000"), ("NVIDIA GeForce RTX 5090", "RTX 5090"), ("NVIDIA L40S", "L40S"), ("NVIDIA L40", "L40"),
          ("NVIDIA GeForce RTX 4090", "RTX 4090"), ("NVIDIA RTX 4500 Ada Generation", "RTX 4500 Ada"), ("NVIDIA A10G", "A10G"), ("Tesla T4", "T4")]
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "rosettafold3": "RosettaFold3", "chai1": "Chai-1", "protenix2": "Protenix-2",
           "opendde": "OpenDDE", "mol1": "Mol-1"}
