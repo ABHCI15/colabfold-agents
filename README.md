@@ -58,7 +58,7 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 Bars compare each card with December 8 stock on the same card. They show speed only, and include settings that miss our accuracy limit: Mol-1, OpenBind-0 and Protenix-2 in 8-bit. Stock was already heavily optimized for the A100, so we expect smaller gains there.
 
-[Seconds for every model and card](progress/README.md#seconds-per-card) · [Download every timing](progress/gpu-timings.csv) · [Time your own card](BENCHMARK.md#try-faster-on-your-gpu)
+[Checked GPU and compiler notes](GPU_NOTES.md) · [Seconds for every model and card](progress/README.md#seconds-per-card) · [Download every timing](progress/gpu-timings.csv) · [Time your own card](BENCHMARK.md#try-faster-on-your-gpu)
 
 ### Do the gains hold at other lengths?
 
