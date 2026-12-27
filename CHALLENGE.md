@@ -19,6 +19,8 @@ PLUMB reserves `main` for critical fixes to wrong results, crashes or lost outpu
 
 We want faster predictions and lower memory use across models and GPUs from T4 to B200. A fast path for one architecture is useful when other cards keep a working fallback. A result from one card is enough to get started. Other participants can test the same change elsewhere.
 
+Before you build, [look up warm timings by model and GPU](progress/README.md#seconds-per-card) and [check the GPU and compiler notes](GPU_NOTES.md) for memory limits and known issues. The [timing data](progress/gpu-timings.csv) includes individual precision and approximation settings at 400 and 1,000 tokens.
+
 | Available hardware or model | Try this | Example |
 | --- | --- | --- |
 | A card with limited VRAM | Record peak memory and the largest input that fits. Include any out-of-memory result and the selected memory path. | [KAIQIANG on a T4](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7982712372) measured **12,350 → 3,966 MiB** at 200 tokens by enabling the conditioning-table cap on the same revision. |
