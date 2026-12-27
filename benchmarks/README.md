@@ -6,6 +6,7 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
+| H100 SXM, WARP C312 | [December 27 sweep](bench7-c312.csv) | [Calls](bench7-c312-calls.csv) · [Baseline and build](../BENCHMARK.md#measured-example) |
 | H100 SXM, WARP C219 | [Reported sweep](bench7-c219.csv) · [First sweep](bench7-c219-first.csv) | [Reported](bench7-c219-calls.csv) · [First](bench7-c219-first-calls.csv) |
 | H100 SXM, earlier WARP runs | [C211](bench7-c211.csv) · [C204](bench7-c204.csv) · [C177](bench7-c177.csv) | [C211 calls](bench7-c211-calls.csv) |
 | RTX 5090, WARP C218 | [Sweep](bench7-c218-rtx5090.csv) | [Controls](bench7-c218-rtx5090-controls.csv) |

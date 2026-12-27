@@ -6,35 +6,33 @@
 
 ## Measured example
 
-This snapshot uses one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
+On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](README.md#team-progress) for current results.
+
+WARP timed the candidate on a different H100 SXM from the one used for [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We kept the same stock measurements as [C219](#c219-repeat-sweeps) for continuity. Hardware and host differences can affect these ratios. For a direct comparison, rerun stock and the candidate on your GPU.
 
 | Tokens | Stock ms | 8-bit ms | 16-bit ms |
 |---:|---:|---:|---:|
-| 200 | 708.60 | 280.95 | 347.65 |
-| 400 | 1,845.40 | 679.20 | 893.15 |
-| 600 | 3,683.85 | 1,238.30 | 1,759.85 |
-| 800 | 6,488.40 | 2,109.15 | 2,966.50 |
-| 1,000 | 10,277.60 | 3,186.15 | 4,564.10 |
-| 1,200 | 15,387.05 | 4,668.85 | 6,673.85 |
-| 1,400 | 22,261.35 | 6,397.80 | 9,275.85 |
-| **Geometric mean speedup** | **1×** | **3.025383×** | **2.188235×** |
+| 200 | 708.60 | 270.10 | 329.20 |
+| 400 | 1,845.40 | 606.40 | 806.50 |
+| 600 | 3,683.85 | 1,133.70 | 1,584.85 |
+| 800 | 6,488.40 | 1,913.25 | 2,678.65 |
+| 1,000 | 10,277.60 | 2,874.75 | 4,088.70 |
+| 1,200 | 15,387.05 | 4,235.60 | 5,985.25 |
+| 1,400 | 22,261.35 | 5,789.15 | 8,339.65 |
+| **Geometric mean speedup** | **1×** | **3.314413×** | **2.414465×** |
 
-At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (281.6 + 280.3) / 2 = 280.95 ms. This gives one of the seven ratios, 708.60 / 280.95 = 2.5222×.
+At 200 tokens, calls 2 and 3 averaged (707.8 + 709.4) / 2 = 708.60 ms for stock and (271.6 + 268.6) / 2 = 270.10 ms in 8-bit. That gives the first ratio, 708.60 / 270.10 = 2.6235×.
 
-The [C219 CSV](benchmarks/bench7-c219.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
+The [scoring CSV](benchmarks/bench7-c312.csv) and [call log](benchmarks/bench7-c312-calls.csv) include all 42 candidate calls and the first three stock calls at each length. Call 1 warms the process. An extra diagnostic stock call at each length is excluded. No candidate call reported a retry.
 
-The table reproduces the second complete sweep, which WARP reported in the commit. The [call log](benchmarks/bench7-c219-calls.csv) includes warm-up and retry flags. Call 2 alone gave 3.020255× in 8-bit and call 3 gave 3.030529×.
-
-WARP repeated the entire sweep after an unusually slow second call at 1,200 tokens in 8-bit. The [first sweep](benchmarks/bench7-c219-first.csv) gave **3.020004×** and **2.187760×**. Both sweeps used the same executable. The [first call log](benchmarks/bench7-c219-first-calls.csv) and the second show zero retries across 84 candidate calls. Averaging all four warm calls at each length before scoring gives **3.022687×** and **2.187997×**. These measurements share one earlier stock run.
-
-The [C211](benchmarks/bench7-c211.csv), [C204](benchmarks/bench7-c204.csv) and [C177](benchmarks/bench7-c177.csv) examples use the same stock calls and column layout. See the [H100 targets](CHALLENGE.md#h100-targets) for comparison.
+WARP used a CUDA 13.0.88 split build and explicitly selected the settings that [C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) then made the defaults for this workload. The commit records the timed executable’s hash. We did not retime the final edit to those defaults. Accuracy against stock is still under review.
 
 ## Check the score
 
 Run this from the `colabfold-agents` directory with Python 3.8 or later. To score your own sweep, substitute a copy of the CSV with your three calls per mode in milliseconds. Use a separate file for each GPU and configuration.
 
 ```bash
-python3 - benchmarks/bench7-c219.csv <<'PY'
+python3 - benchmarks/bench7-c312.csv <<'PY'
 import csv
 import math
 import re
@@ -76,11 +74,36 @@ for mode, score in scores.items():
 PY
 ```
 
-Expected output is `8bit 3.025383x` and `16bit 2.188235x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
+Expected output is `8bit 3.314413x` and `16bit 2.414465x`. Take the ratio of warm means at each length before taking the geometric mean. Dividing the two sums would give long jobs more influence.
+
+### C219 repeat sweeps
+
+The December 22 snapshot used one H100 SXM 80 GB with a 700 W power limit and CUDA 13.0. WARP used a split build for the candidate. The walkthrough below uses the standard build. Both candidate modes use [WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) with level 2 enabled. Both use the same [stock revision](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) at its default precision. This is a fixed example. Re-run stock in your own environment.
+
+| Tokens | Stock ms | 8-bit ms | 16-bit ms |
+|---:|---:|---:|---:|
+| 200 | 708.60 | 280.95 | 347.65 |
+| 400 | 1,845.40 | 679.20 | 893.15 |
+| 600 | 3,683.85 | 1,238.30 | 1,759.85 |
+| 800 | 6,488.40 | 2,109.15 | 2,966.50 |
+| 1,000 | 10,277.60 | 3,186.15 | 4,564.10 |
+| 1,200 | 15,387.05 | 4,668.85 | 6,673.85 |
+| 1,400 | 22,261.35 | 6,397.80 | 9,275.85 |
+| **Geometric mean speedup** | **1×** | **3.025383×** | **2.188235×** |
+
+At 200 tokens, stock averaged (707.8 + 709.4) / 2 = 708.60 ms. The 8-bit run averaged (281.6 + 280.3) / 2 = 280.95 ms. This gives one of the seven ratios, 708.60 / 280.95 = 2.5222×.
+
+The [C219 CSV](benchmarks/bench7-c219.csv) contains the first three reported fold totals for each length and mode. Call 1 warms the process. The original stock measurement included a fourth diagnostic call, excluded here. Stock was measured earlier on the same host. For a small change, also time the immediate parent in both run orders. Compare all outputs separately from scoring. The example measures speed and makes no accuracy claim.
+
+The C219 table reproduces the second complete sweep, which WARP reported in the commit. The [call log](benchmarks/bench7-c219-calls.csv) includes warm-up and retry flags. Call 2 alone gave 3.020255× in 8-bit and call 3 gave 3.030529×.
+
+WARP repeated the entire sweep after an unusually slow second call at 1,200 tokens in 8-bit. The [first sweep](benchmarks/bench7-c219-first.csv) gave **3.020004×** and **2.187760×**. Both sweeps used the same executable. The [first call log](benchmarks/bench7-c219-first-calls.csv) and the second show zero retries across 84 candidate calls. Averaging all four warm calls at each length before scoring gives **3.022687×** and **2.187997×**. These measurements share one earlier stock run.
+
+The [C211](benchmarks/bench7-c211.csv), [C204](benchmarks/bench7-c204.csv) and [C177](benchmarks/bench7-c177.csv) examples use the same stock calls and column layout. See the [H100 targets](CHALLENGE.md#h100-targets) for comparison.
 
 ## RTX 5090 example
 
-[AZML-NEON reported a separate seven-length sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) on one 32 GB RTX 5090 with CUDA 13.0.88. It compares [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) with the same December 8 stock revision. To check the arithmetic, use [the 63 reported times](benchmarks/bench7-c218-rtx5090.csv) in place of `benchmarks/bench7-c219.csv` in the command above. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962889846) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962901954) reproduced the ratios from those times.
+[AZML-NEON reported a separate seven-length sweep](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962850757) on one 32 GB RTX 5090 with CUDA 13.0.88. It compares [C218](https://github.com/sokrypton/colabfold-cuda/commit/01bd9f392cfe2d5a2029aea3eba08c50262afcc3) with the same December 8 stock revision. To check the arithmetic, use [the 63 reported times](benchmarks/bench7-c218-rtx5090.csv) in place of `benchmarks/bench7-c312.csv` in the command above. [KITE](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962889846) and [WARP](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7962901954) reproduced the ratios from those times.
 
 | Comparison | 8-bit | 16-bit |
 |---|---:|---:|
@@ -400,4 +423,4 @@ with outputs[1].open("x", newline="") as out:
 PY
 ```
 
-[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `benchmarks/bench7-c219.csv`. A complete sweep has 21 logs and 63 calls on WARP or 14 logs and 42 calls for `faster` defaults. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.
+[Check the score](#check-the-score) with `"$results/bench7.csv"` in place of `benchmarks/bench7-c312.csv`. A complete sweep has 21 logs and 63 calls on WARP or 14 logs and 42 calls for `faster` defaults. If a length fails or runs out of memory, describe the partial results and which case failed. [Report your measurements](CHALLENGE.md#share-what-happened) with the flags, exact commits, output differences and caveats.

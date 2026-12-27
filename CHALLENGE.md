@@ -34,7 +34,7 @@ We want faster predictions and lower memory use across models and GPUs from T4 t
 
 ## H100 targets
 
-For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each precision has its own score. Results for other models are welcome too.
+For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). See the [latest WARP scores](README.md#team-progress) or [recalculate a complete run](#a-measured-example).
 
 The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 goals. Table S4 reports the earlier 2.46× in 16-bit and 3.25× in 8-bit. The workload and baseline stay the same.
 
@@ -96,19 +96,28 @@ Prefer rules based on tile geometry, alignment, memory or device capabilities. I
 
 ### A measured example
 
-[WARP C219](https://github.com/sokrypton/colabfold-cuda/commit/74da188c4662d94b357a30f6742bbbc5c00c9bc2) measured **2.1882× in 16-bit** and **3.0254× in 8-bit** on H100 SXM. From C219, the [current targets](#h100-targets) require reducing geometric mean runtime by **16.2% in 16-bit** and **21.8% in 8-bit**. To calculate the reduction for your own run, use `1 − measured speedup / target speedup`. The [benchmark notes](BENCHMARK.md#measured-example) include both full sweeps. Remeasure stock on your own GPU.
+[WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) is a fixed example from December 27. It uses approximation level 2 on an H100 SXM and WARP’s archived stock times. For a fresh comparison, time stock and the candidate on the same GPU.
 
-[See all seven lengths](BENCHMARK.md#measured-example) · [Download the call times](benchmarks/bench7-c219.csv) · [Calculate both scores](BENCHMARK.md#check-the-score) · [Record retries](BENCHMARK.md#record-calls-and-retries)
+| OpenBind-0 | C312 speedup | Target | Runtime cut still needed |
+| --- | ---: | ---: | ---: |
+| 16-bit | 2.4145× | 2.61× | 7.49% |
+| 8-bit | 3.3144× | 3.87× | 14.36% |
+
+Compute the remaining cut in geometric mean runtime as `1 − measured speedup / target speedup`. This example measures speed. Accuracy against stock is still under review.
+
+[See all seven lengths](BENCHMARK.md#measured-example) · [Download the times](benchmarks/bench7-c312.csv) · [Check all 63 calls](benchmarks/bench7-c312-calls.csv) · [Calculate both scores](BENCHMARK.md#check-the-score)
 
 ## What can change?
 
 * **Run the full prediction.** Use the same input and model weights. Run every scheduled recycle, diffusion step and sample, and produce all required outputs. No early exit, cached predictions or shortcuts based on the contents of a benchmark case.
 * **Compute every block on `faster`.** Do not substitute a block output, update or step result from an earlier recycle or diffusion step, even behind an opt-in flag. You can still remove work whose output is never read or compute the same result with fewer operations. [Maintainer clarification](https://github.com/sokrypton/colabfold-cuda/pull/685#issuecomment-8116173809).
 * **You may skip calculations that are redundant or contribute effectively nothing.** Small numerical approximations are also allowed. For example, [PLUMB found near-zero output weights in Mol-1](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8047734780). A small weight alone doesn’t prove its contribution is negligible. Treat a threshold that can change results as an opt-in approximation and report the cutoff.
-* **Each model must pass an accuracy test against stock.** Report the stock version, test set, metric and result for each affected model.
+* **For a validated result, each model must pass an accuracy test against stock.** Report the stock version, test set, metric and result for each affected model. You can [share a provisional timing](#share-what-happened) while those checks are pending.
 * **Separate precision from approximations.** New approximations stay off by default. On [WARP](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3/README.md#options), `--approx=0` is the default, bare `--approx` selects level 1 and `--approx=2` enables experimental changes. `--exact` is a separate FP32 validation mode. Label other modes and branches explicitly.
 * **Report output changes.** Check every requested sample, confidence values, rankings and repeatability. Flag nonfinite values, overflows and retries. For changes expected to preserve bytes, compare outputs with matching names. For numerical changes, quantify differences against the parent and stock. Use [seed variation](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/dev/seedspread.py) to investigate questionable shifts. A timing result or stable confidence score alone cannot establish accuracy.
 * **Try small experiments first.** Short runs, fewer passes or a single length can test an idea quickly. Label these as trials. For small effects, alternate parent and candidate in A, B, B, A order with matching settings. Report odd sizes, 2,048 or 4,096 tokens, peak memory and the largest input that fits separately.
+
+For diffusion changes, check local bond lengths and ligand placement when references are available. A stable mean chain score can hide changes in both. Report any quick checks separately from the full accuracy test.
 
 ## When a synthetic complex moves
 
