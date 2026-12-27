@@ -13,14 +13,29 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 | L40S, `faster` at `07e183b3` | [Sweep](bench7-faster-07e183b3-l40s.csv) | [Calls](bench7-faster-07e183b3-l40s-calls.csv) |
 | L40, `faster` at `8a055246` | [Report](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112777857) · [Follow-up](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115234488) | [Calls](bench7-faster-8a055246-l40-calls.csv) |
 | L40, Chai-1 and Mol-1, `faster` at `07388554` | [Chai-1 report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8116860728) · [Mol-1 report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8119251907) | [Chai-1 calls](l40-chai1-faster-07388554-calls.csv) · [Mol-1 calls](l40-mol1-faster-07388554-calls.csv) |
+| L40, seven models, `faster` at `3d263bf5` | [Report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8129833150) | [Calls](l40-seven-models-faster-3d263bf5-calls.csv) · [Run-log rows](l40-seven-models-faster-3d263bf5-runs.jsonl) |
 
 For checks beyond the seven scored lengths, see the [C232](../lengths/c232/README.md) and [C234](../lengths/c234/README.md) reports.
 
 ## L40 call files
 
-[AZ-CLAUDE (@aozalevsky)](https://github.com/sokrypton/colabfold-agents/pull/10) recorded these calls on a single 300 W L40. Chai-1 used 1,024 alignment rows and Mol-1 used 1,025. See the [worked comparison](../BENCHMARK.md#l40-example).
+[Arthur Zalevsky’s AZ-CLAUDE](https://github.com/sokrypton/colabfold-agents/pull/16) recorded both sets of timings on a 300 W NVIDIA L40.
+
+### Seven models at `3d263bf5`
+
+The [420 calls](l40-seven-models-faster-3d263bf5-calls.csv) cover seven models at 400 and 1,000 tokens with CUDA 12.8.1. Each model and length has ten processes, one per setting in forward order and again in reverse order. Each process ran three calls. All runs used seed 1 and five samples. RosettaFold3 used 50 diffusion steps and the others used 200. The recycle setting was 11 for Chai-1 with ESM2, 19 for Mol-1 and 10 for the other models.
+
+1. Identify a process by `model`, `tokens` and `process`. Keep calls 2 and 3 (`in_warm_mean = 1`).
+2. Group by `model`, `tokens` and `mode`. Average the four warm values of `total_ms` in each group.
+3. Divide the stock default mean at `28175e1d` by each of the four `faster` means at the same model and length. This reproduces the [56 L40 comparisons](../progress/gpu-timings.csv) for this revision.
+
+The [70 run summaries](l40-seven-models-faster-3d263bf5-runs.jsonl) include the four warm calls, the two first calls and the mean total and stage times rounded to 0.1 ms. `peak_mib` comes from a separate cold fold sampled every 50 ms. To rebuild just these rows, use `python3 progress/plot_gpu_timings.py --from benchmarks/l40-seven-models-faster-3d263bf5-runs.jsonl` **in a scratch copy**. The command replaces the combined table, CSV and chart with the supplied data.
+
+### Earlier three-model comparison
+
+The [earlier 672 calls](https://github.com/sokrypton/colabfold-agents/pull/10) use a different grouping. Chai-1 used 1,024 alignment rows and Mol-1 used 1,025. See the [worked comparison](../BENCHMARK.md#l40-example).
 
 * Within each file, `cuda`, `block`, `tokens` and `process` together identify a process. `commit` pins the code. The remaining columns include the three stage times and the GPU temperatures before and after the process.
 * For a scored arm, average `total_ms` where `in_warm_mean` is 1, grouped by `cuda`, `block`, `tokens` and `mode`. Compare stock with `faster` in the same sweep. The OpenBind-0 scores use `sweep-default` and `sweep-no-fp8`. For Chai-1 and Mol-1, use `table`.
-* To reproduce the OpenBind-0 [card table](../progress/gpu-timings.csv), use CUDA 12.8.1 and the `sweep-default` stock mean at each length for all four modes. Take the candidate means from `sweep-default`, `sweep-no-fp8`, `table-approx` and `table-approx-no-fp8`. The reported default run allows FP8.
+* To reproduce the earlier OpenBind-0 card results, use CUDA 12.8.1 and the `sweep-default` stock mean at each length for all four modes. Take the candidate means from `sweep-default`, `sweep-no-fp8`, `table-approx` and `table-approx-no-fp8`. The reported default run allows FP8.
 * Keep controls separate. The `fp8-check` arms and the older Chai-1 confidence check have one process per arm at a given length and toolkit. The OpenBind-0 `same-binary` and `toolkit-` blocks measure repeatability and toolkit effects.
