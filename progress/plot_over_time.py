@@ -42,7 +42,7 @@ for ax, m in zip(axes.flat, models):
     ax.set_title(m, loc="left", fontsize=13, fontweight="bold", color=INK, pad=8)
     ax.set_xlim(t0 - span * 0.06, t1 + span * 0.34); ax.set_ylim(1, top)
     ax.set_yticks(range(1, int(top) + 1)); ax.set_yticklabels([f"{k}×" for k in range(1, int(top) + 1)], fontsize=11, color=SOFT)
-    ax.xaxis.set_major_locator(md.DayLocator()); ax.xaxis.set_major_formatter(md.DateFormatter("%-d %b"))
+    ax.xaxis.set_major_locator(md.AutoDateLocator(minticks=2, maxticks=4)); ax.xaxis.set_major_formatter(md.DateFormatter("%-d %b"))
     ax.tick_params(axis="x", labelsize=10.5, colors=SOFT, length=3); ax.tick_params(axis="y", length=0)
     ax.grid(axis="y", color=GRID, lw=1, zorder=0); ax.set_axisbelow(True)
     for k, sp in ax.spines.items(): sp.set_visible(k == "bottom"); sp.set_color("#b7c3cf")
