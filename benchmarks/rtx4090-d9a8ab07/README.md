@@ -73,8 +73,12 @@ call differs from its warm calls. Calls 2 and 3 match exactly, and sample 1 wins
 all three rankings. Cold versus warm, the five samples' aligned CA RMSDs range
 from 0.019 to 0.041 Å; unaligned all-atom RMS ranges from 0.034 to 0.124 Å,
 with a maximum atom displacement of 0.270 Å and maximum pLDDT change of 0.12.
-The cause is not established. [Per-sample values](opendde-repeat-check.json)
-and [the complete audit](output-audits.json) preserve this exception.
+[A follow-up investigation](opendde-repeatability/README.md) reproduces the
+exception and isolates it to memory-dependent row batching in the final
+structural-refiner attention step. It includes a diagnostic intervention and
+reproduction tools; it does not establish a general production fix or accuracy.
+[Per-sample values](opendde-repeat-check.json) and
+[the complete audit](output-audits.json) preserve the original exception.
 
 ## Environment and workload
 

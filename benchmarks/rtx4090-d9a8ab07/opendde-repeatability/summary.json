@@ -1,0 +1,352 @@
+{
+  "baseline-repeat": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      13,
+      13
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.26985366404775596
+  },
+  "recycle0-mem": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      15,
+      15
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 2.8662773766682106
+  },
+  "recycle0-budget24": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      0,
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0
+  },
+  "recycle0-budget2480": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      0,
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0
+  },
+  "full-budget2480": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      0,
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0
+  },
+  "full-embeddings-mem": {
+    "calls": 2,
+    "cold_vs_warm_changed_files": [
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0
+  },
+  "diag-recycle0-trace": {
+    "calls": 2,
+    "cold_vs_warm_changed_files": [
+      15
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 2.8662773766682106,
+    "stage_hashes": [
+      {
+        "trunk.pair": {
+          "bytes": 768000000,
+          "fnv1a64": "9c79bb7d0032f748"
+        },
+        "trunk.single": {
+          "bytes": 1536000,
+          "fnv1a64": "fedbb7ee1d7061f9"
+        },
+        "expanded.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "303cbbde11487280"
+        },
+        "expanded.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d0b2cc6c70b4aa2d"
+        },
+        "refiner.blocks.0.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "b68ddc770b22ab95"
+        },
+        "refiner.blocks.0.single": {
+          "bytes": 2985984,
+          "fnv1a64": "df719cb283a54501"
+        },
+        "refiner.blocks.1.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "183028836d4620fe"
+        },
+        "refiner.blocks.1.single": {
+          "bytes": 2985984,
+          "fnv1a64": "6c1ca99f861819e3"
+        },
+        "refiner.blocks.2.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "8b80ccf21a064185"
+        },
+        "refiner.blocks.2.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d5cba23dc0e1f1aa"
+        },
+        "refiner.blocks.3.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "a0b8b2e57205dcb2"
+        },
+        "refiner.blocks.3.single": {
+          "bytes": 2985984,
+          "fnv1a64": "b366bf741561d204"
+        }
+      },
+      {
+        "trunk.pair": {
+          "bytes": 768000000,
+          "fnv1a64": "9c79bb7d0032f748"
+        },
+        "trunk.single": {
+          "bytes": 1536000,
+          "fnv1a64": "fedbb7ee1d7061f9"
+        },
+        "expanded.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "303cbbde11487280"
+        },
+        "expanded.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d0b2cc6c70b4aa2d"
+        },
+        "refiner.blocks.0.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "b68ddc770b22ab95"
+        },
+        "refiner.blocks.0.single": {
+          "bytes": 2985984,
+          "fnv1a64": "df719cb283a54501"
+        },
+        "refiner.blocks.1.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "183028836d4620fe"
+        },
+        "refiner.blocks.1.single": {
+          "bytes": 2985984,
+          "fnv1a64": "6c1ca99f861819e3"
+        },
+        "refiner.blocks.2.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "8b80ccf21a064185"
+        },
+        "refiner.blocks.2.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d5cba23dc0e1f1aa"
+        },
+        "refiner.blocks.3.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "9ed562281459dc2f"
+        },
+        "refiner.blocks.3.single": {
+          "bytes": 2985984,
+          "fnv1a64": "9f72518d7ba57163"
+        }
+      }
+    ],
+    "grid_trace": [
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29"
+      ],
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=28 chosen=28"
+      ]
+    ]
+  },
+  "diag-recycle0-cap28": {
+    "calls": 2,
+    "cold_vs_warm_changed_files": [
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0,
+    "stage_hashes": [
+      {
+        "trunk.pair": {
+          "bytes": 768000000,
+          "fnv1a64": "9c79bb7d0032f748"
+        },
+        "trunk.single": {
+          "bytes": 1536000,
+          "fnv1a64": "fedbb7ee1d7061f9"
+        },
+        "expanded.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "303cbbde11487280"
+        },
+        "expanded.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d0b2cc6c70b4aa2d"
+        },
+        "refiner.blocks.0.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "b68ddc770b22ab95"
+        },
+        "refiner.blocks.0.single": {
+          "bytes": 2985984,
+          "fnv1a64": "df719cb283a54501"
+        },
+        "refiner.blocks.1.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "183028836d4620fe"
+        },
+        "refiner.blocks.1.single": {
+          "bytes": 2985984,
+          "fnv1a64": "6c1ca99f861819e3"
+        },
+        "refiner.blocks.2.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "8b80ccf21a064185"
+        },
+        "refiner.blocks.2.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d5cba23dc0e1f1aa"
+        },
+        "refiner.blocks.3.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "9ed562281459dc2f"
+        },
+        "refiner.blocks.3.single": {
+          "bytes": 2985984,
+          "fnv1a64": "9f72518d7ba57163"
+        }
+      },
+      {
+        "trunk.pair": {
+          "bytes": 768000000,
+          "fnv1a64": "9c79bb7d0032f748"
+        },
+        "trunk.single": {
+          "bytes": 1536000,
+          "fnv1a64": "fedbb7ee1d7061f9"
+        },
+        "expanded.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "303cbbde11487280"
+        },
+        "expanded.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d0b2cc6c70b4aa2d"
+        },
+        "refiner.blocks.0.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "b68ddc770b22ab95"
+        },
+        "refiner.blocks.0.single": {
+          "bytes": 2985984,
+          "fnv1a64": "df719cb283a54501"
+        },
+        "refiner.blocks.1.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "183028836d4620fe"
+        },
+        "refiner.blocks.1.single": {
+          "bytes": 2985984,
+          "fnv1a64": "6c1ca99f861819e3"
+        },
+        "refiner.blocks.2.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "8b80ccf21a064185"
+        },
+        "refiner.blocks.2.single": {
+          "bytes": 2985984,
+          "fnv1a64": "d5cba23dc0e1f1aa"
+        },
+        "refiner.blocks.3.pair": {
+          "bytes": 2902376448,
+          "fnv1a64": "9ed562281459dc2f"
+        },
+        "refiner.blocks.3.single": {
+          "bytes": 2985984,
+          "fnv1a64": "9f72518d7ba57163"
+        }
+      }
+    ],
+    "grid_trace": [
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=28"
+      ],
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=28 chosen=28"
+      ]
+    ]
+  },
+  "diag-full-cap28": {
+    "calls": 3,
+    "cold_vs_warm_changed_files": [
+      0,
+      0
+    ],
+    "max_cold_vs_warm_atom_displacement_angstrom": 0.0,
+    "stage_hashes": [],
+    "grid_trace": [
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=28"
+      ],
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=28 chosen=28"
+      ],
+      [
+        "DDE_GRID refiner.blocks.0.pairAttention1 n=1944 C=384 D=32 tr=0 budget=78 chosen=78",
+        "DDE_GRID refiner.blocks.0.pairAttention2 n=1944 C=384 D=32 tr=1 budget=53 chosen=53",
+        "DDE_GRID refiner.blocks.1.pairAttention1 n=1944 C=384 D=32 tr=0 budget=42 chosen=42",
+        "DDE_GRID refiner.blocks.1.pairAttention2 n=1944 C=384 D=32 tr=1 budget=30 chosen=30",
+        "DDE_GRID refiner.blocks.2.pairAttention1 n=1944 C=384 D=32 tr=0 budget=41 chosen=41",
+        "DDE_GRID refiner.blocks.2.pairAttention2 n=1944 C=384 D=32 tr=1 budget=29 chosen=29",
+        "DDE_GRID refiner.blocks.3.pairAttention1 n=1944 C=384 D=32 tr=0 budget=40 chosen=40",
+        "DDE_GRID refiner.blocks.3.pairAttention2 n=1944 C=384 D=32 tr=1 budget=28 chosen=28"
+      ]
+    ]
+  }
+}

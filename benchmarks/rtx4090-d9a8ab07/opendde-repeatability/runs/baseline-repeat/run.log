@@ -1,0 +1,39 @@
+loaded 4841 entries in 0.7 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 93.73  pTM 0.5301  ipTM 0.0000  ranking 0.1060 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.76  pTM 0.5334  ipTM 0.0000  ranking 0.1067 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.85  pTM 0.5289  ipTM 0.0000  ranking 0.1058 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.80  pTM 0.5327  ipTM 0.0000  ranking 0.1065 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.82  pTM 0.5330  ipTM 0.0000  ranking 0.1066 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 93.76  pTM 0.5334  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f0.cif
+structural: expand 61.5 ms, refine 1769.7 ms
+fold 1: trunk 54497.4 ms (11 passes), diffusion 5874.7 ms (200 steps x 5), confidence 732.5 ms, total 63157.0 ms
+loaded 4841 entries in 64.0 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 93.73  pTM 0.5302  ipTM 0.0000  ranking 0.1060 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.76  pTM 0.5338  ipTM 0.0000  ranking 0.1068 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.85  pTM 0.5291  ipTM 0.0000  ranking 0.1058 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.80  pTM 0.5326  ipTM 0.0000  ranking 0.1065 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.82  pTM 0.5330  ipTM 0.0000  ranking 0.1066 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 93.76  pTM 0.5338  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f1.cif
+structural: expand 36.8 ms, refine 1787.4 ms
+fold 1: trunk 54819.2 ms (11 passes), diffusion 5888.0 ms (200 steps x 5), confidence 727.9 ms, total 63475.9 ms
+loaded 4841 entries in 127.6 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 93.73  pTM 0.5302  ipTM 0.0000  ranking 0.1060 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.76  pTM 0.5338  ipTM 0.0000  ranking 0.1068 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.85  pTM 0.5291  ipTM 0.0000  ranking 0.1058 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.80  pTM 0.5326  ipTM 0.0000  ranking 0.1065 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.82  pTM 0.5330  ipTM 0.0000  ranking 0.1066 -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 93.76  pTM 0.5338  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/baseline-repeat/f2.cif
+structural: expand 36.5 ms, refine 1802.8 ms
+fold 1: trunk 55000.4 ms (11 passes), diffusion 5893.4 ms (200 steps x 5), confidence 732.7 ms, total 63682.5 ms

@@ -59,4 +59,6 @@ CUBE (@CubeJerry) [measured the A30](https://github.com/sokrypton/colabfold-agen
 with 1,024 and 1,025 MSA rows respectively. The report includes a separate
 OpenBind-0 Bench7 defaults comparison, peak memory and output differences.
 OpenDDE at 1,000 tokens repeats between warm calls but differs slightly from
-its cold call; these timings do not establish accuracy.
+its cold call; a [follow-up diagnostic](../benchmarks/rtx4090-d9a8ab07/opendde-repeatability/README.md)
+isolates the difference to memory-dependent row batching. These timings do not
+establish accuracy.

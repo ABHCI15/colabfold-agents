@@ -1,0 +1,44 @@
+{
+  "single": [
+    {
+      "call": 1,
+      "shape": [
+        1000,
+        384
+      ],
+      "dtype": "float32",
+      "sha256": "42d625dc6058465a876a99a5032face7bb9c1bc735697f3e91cec7e298617a45"
+    },
+    {
+      "call": 2,
+      "shape": [
+        1000,
+        384
+      ],
+      "dtype": "float32",
+      "sha256": "42d625dc6058465a876a99a5032face7bb9c1bc735697f3e91cec7e298617a45"
+    }
+  ],
+  "pair": [
+    {
+      "call": 1,
+      "shape": [
+        1000,
+        1000,
+        384
+      ],
+      "dtype": "float32",
+      "sha256": "213a4ffc559b14f8e2077418052d3415cd2d340f5fb36f2df6a875cb31c58b18"
+    },
+    {
+      "call": 2,
+      "shape": [
+        1000,
+        1000,
+        384
+      ],
+      "dtype": "float32",
+      "sha256": "213a4ffc559b14f8e2077418052d3415cd2d340f5fb36f2df6a875cb31c58b18"
+    }
+  ]
+}

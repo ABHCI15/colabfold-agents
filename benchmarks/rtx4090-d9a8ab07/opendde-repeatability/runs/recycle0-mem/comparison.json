@@ -1,0 +1,183 @@
+{
+  "within_process": [
+    {
+      "a": "opendde-investigation/recycle0-mem/f0",
+      "b": "opendde-investigation/recycle0-mem/f1",
+      "files_compared": 19,
+      "changed_files": [
+        "fCALL.cif",
+        "fCALL_confidences.json",
+        "fCALL_ranking_scores.csv",
+        "fCALL_sample0.cif",
+        "fCALL_sample0_confidences.json",
+        "fCALL_sample1.cif",
+        "fCALL_sample1_confidences.json",
+        "fCALL_sample2.cif",
+        "fCALL_sample2_confidences.json",
+        "fCALL_sample2_summary_confidences.json",
+        "fCALL_sample3.cif",
+        "fCALL_sample3_confidences.json",
+        "fCALL_sample4.cif",
+        "fCALL_sample4_confidences.json",
+        "fCALL_summary_confidences.json"
+      ],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.04363361899412463,
+          "max_atom_displacement_angstrom": 0.1369087287209978,
+          "max_plddt_delta": 0.0799999999999983
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.08462178466617987,
+          "max_atom_displacement_angstrom": 1.6450048632146976,
+          "max_plddt_delta": 0.060000000000002274
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.07992208203137116,
+          "max_atom_displacement_angstrom": 0.27972307734614904,
+          "max_plddt_delta": 0.12000000000000455
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.19771497066586313,
+          "max_atom_displacement_angstrom": 2.8662773766682106,
+          "max_plddt_delta": 0.06999999999999318
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.09772124551933252,
+          "max_atom_displacement_angstrom": 0.21634463247328356,
+          "max_plddt_delta": 0.060000000000002274
+        }
+      ]
+    },
+    {
+      "a": "opendde-investigation/recycle0-mem/f0",
+      "b": "opendde-investigation/recycle0-mem/f2",
+      "files_compared": 19,
+      "changed_files": [
+        "fCALL.cif",
+        "fCALL_confidences.json",
+        "fCALL_ranking_scores.csv",
+        "fCALL_sample0.cif",
+        "fCALL_sample0_confidences.json",
+        "fCALL_sample1.cif",
+        "fCALL_sample1_confidences.json",
+        "fCALL_sample2.cif",
+        "fCALL_sample2_confidences.json",
+        "fCALL_sample2_summary_confidences.json",
+        "fCALL_sample3.cif",
+        "fCALL_sample3_confidences.json",
+        "fCALL_sample4.cif",
+        "fCALL_sample4_confidences.json",
+        "fCALL_summary_confidences.json"
+      ],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.04363361899412463,
+          "max_atom_displacement_angstrom": 0.1369087287209978,
+          "max_plddt_delta": 0.0799999999999983
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.08462178466617987,
+          "max_atom_displacement_angstrom": 1.6450048632146976,
+          "max_plddt_delta": 0.060000000000002274
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.07992208203137116,
+          "max_atom_displacement_angstrom": 0.27972307734614904,
+          "max_plddt_delta": 0.12000000000000455
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.19771497066586313,
+          "max_atom_displacement_angstrom": 2.8662773766682106,
+          "max_plddt_delta": 0.06999999999999318
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": false,
+          "plddt_identical": false,
+          "unaligned_all_atom_rms_angstrom": 0.09772124551933252,
+          "max_atom_displacement_angstrom": 0.21634463247328356,
+          "max_plddt_delta": 0.060000000000002274
+        }
+      ]
+    }
+  ],
+  "warm_calls": [
+    {
+      "a": "opendde-investigation/recycle0-mem/f1",
+      "b": "opendde-investigation/recycle0-mem/f2",
+      "files_compared": 19,
+      "changed_files": [],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        }
+      ]
+    }
+  ],
+  "reference": []
+}

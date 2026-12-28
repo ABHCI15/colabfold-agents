@@ -1,0 +1,12 @@
+{
+  "binary_sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+  "inputs": {
+    "model.bin": "608b80c0df46dd70ca5fb001bfb0697cc5133d0238e481d4cd05cb58135f5ed8",
+    "model.idx": "f850bbc986fdb5b8d0c1decd770f341e588d6de192bce7c965b4e8bb772f91f5",
+    "template.pdb": "e7c35c741842f7486eb7c6d8bc4ac5174bdd6e9345026d30c60592e0e0cf317d",
+    "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cuda_visible_devices": "GPU-c7bcb4fa-4839-fcf4-0bf7-a44d070cbf83",
+  "started_utc": "2026-12-28T18:35:11Z",
+  "note": "Repeatability diagnostic, not a performance benchmark."
+}

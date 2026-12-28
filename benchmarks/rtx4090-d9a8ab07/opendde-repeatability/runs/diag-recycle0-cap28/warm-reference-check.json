@@ -1,0 +1,7 @@
+{
+  "reference": "recycle0-mem/f1",
+  "calls_checked": 2,
+  "files_per_call": 19,
+  "all_match": true,
+  "all_12_stage_checksums_match": true
+}

@@ -1,0 +1,226 @@
+{
+  "directory": "opendde-investigation/baseline-repeat",
+  "calls": [
+    {
+      "call": 1,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.73095757876457
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.75926196973457
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.84953237410072
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.7961746464897
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.82388241131233
+        }
+      ],
+      "best_sample": 1,
+      "ranking": [
+        0.10602502312362194,
+        0.10667639298737049,
+        0.10577656467854978,
+        0.1065424485564232,
+        0.10660292749702932
+      ]
+    },
+    {
+      "call": 2,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.7326866782436
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.75895931530637
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.84601959811462
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.79603572314561
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.82308484247085
+        }
+      ],
+      "best_sample": 1,
+      "ranking": [
+        0.10603023762106896,
+        0.10675606579482555,
+        0.10582857905626297,
+        0.10651117980778219,
+        0.10659950677454472
+      ]
+    },
+    {
+      "call": 3,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.7326866782436
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.75895931530637
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.84601959811462
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.79603572314561
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.82308484247085
+        }
+      ],
+      "best_sample": 1,
+      "ranking": [
+        0.10603023762106896,
+        0.10675606579482555,
+        0.10582857905626297,
+        0.10651117980778219,
+        0.10659950677454472
+      ]
+    }
+  ],
+  "repeat_mismatches": [
+    {
+      "call": 2,
+      "file": "fCALL.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_confidences.json"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_ranking_scores.csv"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample0.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample0_confidences.json"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample1.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample1_confidences.json"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample2.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample2_confidences.json"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample3.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample3_confidences.json"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample4.cif"
+    },
+    {
+      "call": 2,
+      "file": "fCALL_sample4_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_ranking_scores.csv"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample0.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample0_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample1.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample1_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample2.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample2_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample3.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample3_confidences.json"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample4.cif"
+    },
+    {
+      "call": 3,
+      "file": "fCALL_sample4_confidences.json"
+    }
+  ],
+  "all_outputs_repeat_after_header_normalization": false
+}

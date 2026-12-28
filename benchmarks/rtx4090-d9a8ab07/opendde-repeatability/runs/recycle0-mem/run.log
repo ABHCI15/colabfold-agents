@@ -1,0 +1,554 @@
+  memory room for the ordinary paths 19.06 GB (a pair up to 1.06 GB)
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory room msaatt.ln 0.262 GB: yes (19.42 GB free)
+  memory room opm.ln 0.760 GB: yes (19.42 GB free)
+  memory room opm.Pt 0.268 GB: yes (19.28 GB free)
+  memory room tri.a 3.121 GB: yes (18.99 GB free)
+  memory lever tri.whole 3.121 GB: whole
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory room  0.768 GB: yes (16.51 GB free)
+  memory lever struct.trunkPairOnCard 0.768 GB: whole
+  memory room tri.a 11.705 GB: yes (16.49 GB free)
+  memory lever tri.whole 11.705 GB: whole
+  memory rows grid.rows: 78 of 256
+  memory rows grid.rows: 53 of 256
+  memory rows grid.rows: 42 of 256
+  memory rows grid.rows: 30 of 256
+  memory rows grid.rows: 41 of 256
+  memory rows grid.rows: 29 of 256
+  memory rows grid.rows: 40 of 256
+  memory rows grid.rows: 29 of 256
+  memory room  2.582 GB: yes (16.46 GB free)
+  memory room  3.065 GB: yes (14.85 GB free)
+  memory room  2.902 GB: yes (14.85 GB free)
+  memory lever diff.biasesHeld 2.902 GB: whole
+  memory lever diff.pairOnCardAfter 0.768 GB: whole
+  memory room dt.i8q 0.268 GB: yes (11.67 GB free)
+  memory room  0.001 GB: yes (11.63 GB free)
+  memory room  0.002 GB: yes (11.63 GB free)
+  memory room  0.001 GB: yes (11.62 GB free)
+  memory room pre.single 2.389 GB: yes (11.32 GB free)
+  memory lever diff.precompute 2.389 GB: whole
+  memory room pre.gN 2.073 GB: yes (9.06 GB free)
+  memory lever diff.preGWin 1.476 GB: whole
+  memory room tr.gated 0.256 GB: yes (15.32 GB free)
+  memory lever tr.upWhole 0.256 GB: whole
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  short of memory: the packed weights of earlier jobs given back (20.88 GB free, 20.89 at the start)
+  memory room for the ordinary paths 19.06 GB (a pair up to 1.06 GB)
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory room msaatt.ln 0.262 GB: yes (19.41 GB free)
+  memory room opm.ln 0.760 GB: yes (19.41 GB free)
+  memory room opm.Pt 0.268 GB: yes (19.27 GB free)
+  memory room tri.a 3.121 GB: yes (18.99 GB free)
+  memory lever tri.whole 3.121 GB: whole
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory room  0.768 GB: yes (16.50 GB free)
+  memory lever struct.trunkPairOnCard 0.768 GB: whole
+  memory room tri.a 11.705 GB: yes (16.49 GB free)
+  memory lever tri.whole 11.705 GB: whole
+  memory rows grid.rows: 78 of 256
+  memory rows grid.rows: 53 of 256
+  memory rows grid.rows: 42 of 256
+  memory rows grid.rows: 30 of 256
+  memory rows grid.rows: 41 of 256
+  memory rows grid.rows: 29 of 256
+  memory rows grid.rows: 40 of 256
+  memory rows grid.rows: 28 of 256
+  memory room  2.582 GB: yes (16.45 GB free)
+  memory room  3.065 GB: yes (14.85 GB free)
+  memory room  2.902 GB: yes (14.85 GB free)
+  memory lever diff.biasesHeld 2.902 GB: whole
+  memory lever diff.pairOnCardAfter 0.768 GB: whole
+  memory room dt.i8q 0.268 GB: yes (11.66 GB free)
+  memory room  0.001 GB: yes (11.63 GB free)
+  memory room  0.002 GB: yes (11.63 GB free)
+  memory room  0.001 GB: yes (11.62 GB free)
+  memory room pre.single 2.389 GB: yes (11.32 GB free)
+  memory lever diff.precompute 2.389 GB: whole
+  memory room pre.gN 2.073 GB: yes (9.06 GB free)
+  memory lever diff.preGWin 1.476 GB: whole
+  memory room tr.gated 0.256 GB: yes (15.32 GB free)
+  memory lever tr.upWhole 0.256 GB: whole
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+loaded 4841 entries in 0.7 s; 1000 tokens (8-bit kernels)
+  memory trunk built              5.84 GB in use, scratch 0.03: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 ab.projected 0.00 ab.gathered 0.00
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  memory   trunk: embedded        6.51 GB in use, scratch 0.69: slot.2 0.26 slot.1 0.26 slot.0 0.13 targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00
+  memory   trunk: MSA stack       5.90 GB in use, scratch 0.04: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 opm.norm 0.00 ab.projected 0.00
+  memory   trunk: pairformer      6.52 GB in use, scratch 0.21: slot.2 0.06 slot.0 0.06 st.P 0.03 targetFeat.reference.cond 0.01 ab.qgkv 0.01 tr.wide 0.01
+  memory trunk: passes done       5.79 GB in use, scratch 0.00:
+  memory trunk                    5.79 GB in use, scratch 0.00:
+  memory diffusion prepared      12.65 GB in use, scratch 3.45: dt.bh9 0.12 dt.bh8 0.12 dt.bh7 0.12 dt.bh6 0.12 dt.bh5 0.12 dt.bh4 0.12
+  memory diffusion               14.38 GB in use, scratch 4.87: dt.gNorm 0.29 pt.wide 0.27 dt.gRaw 0.14 pt.gated 0.13 dt.bh9 0.12 dt.bh8 0.12
+  seed 1 sample 0: mean pLDDT 93.44  pTM 0.4972  ipTM 0.0000  ranking 0.0994 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.42  pTM 0.4979  ipTM 0.0000  ranking 0.0996 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.49  pTM 0.5001  ipTM 0.0000  ranking 0.1000 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.42  pTM 0.4943  ipTM 0.0000  ranking 0.0989 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.50  pTM 0.4994  ipTM 0.0000  ranking 0.0999 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0_sample4.cif
+  best: seed 1 sample 2
+mean pLDDT 93.49  pTM 0.5001  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f0.cif
+structural: expand 62.1 ms, refine 1781.7 ms
+fold 1: trunk 5013.4 ms (1 passes), diffusion 5898.5 ms (200 steps x 5), confidence 732.9 ms, total 13708.3 ms
+loaded 4841 entries in 14.5 s; 1000 tokens (8-bit kernels)
+  memory trunk built              5.84 GB in use, scratch 0.03: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 ab.projected 0.00 ab.gathered 0.00
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  memory   trunk: embedded        6.52 GB in use, scratch 0.69: slot.2 0.26 slot.1 0.26 slot.0 0.13 targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00
+  memory   trunk: MSA stack       5.90 GB in use, scratch 0.04: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 opm.norm 0.00 ab.projected 0.00
+  memory   trunk: pairformer      6.53 GB in use, scratch 0.21: slot.2 0.06 slot.0 0.06 st.P 0.03 targetFeat.reference.cond 0.01 ab.qgkv 0.01 tr.wide 0.01
+  memory trunk: passes done       5.79 GB in use, scratch 0.00:
+  memory trunk                    5.79 GB in use, scratch 0.00:
+  memory diffusion prepared      12.65 GB in use, scratch 3.45: dt.bh9 0.12 dt.bh8 0.12 dt.bh7 0.12 dt.bh6 0.12 dt.bh5 0.12 dt.bh4 0.12
+  memory diffusion               14.38 GB in use, scratch 4.87: dt.gNorm 0.29 pt.wide 0.27 dt.gRaw 0.14 pt.gated 0.13 dt.bh9 0.12 dt.bh8 0.12
+  seed 1 sample 0: mean pLDDT 93.44  pTM 0.4969  ipTM 0.0000  ranking 0.0994 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f1_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.42  pTM 0.4978  ipTM 0.0000  ranking 0.0996 -> $BENCH_ROOT/opendde  short of memory: the packed weights of earlier jobs given back (20.88 GB free, 20.89 at the start)
+  memory room for the ordinary paths 19.06 GB (a pair up to 1.06 GB)
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows tri.blockRows: 1024 of 1024
+  memory rows grid.rows: 524 of 524
+  memory rows grid.rows: 524 of 524
+  memory room msaatt.ln 0.262 GB: yes (19.41 GB free)
+  memory room opm.ln 0.760 GB: yes (19.41 GB free)
+  memory room opm.Pt 0.268 GB: yes (19.27 GB free)
+  memory room tri.a 3.121 GB: yes (18.99 GB free)
+  memory lever tri.whole 3.121 GB: whole
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory rows grid.rows: 256 of 256
+  memory room  0.768 GB: yes (16.50 GB free)
+  memory lever struct.trunkPairOnCard 0.768 GB: whole
+  memory room tri.a 11.705 GB: yes (16.49 GB free)
+  memory lever tri.whole 11.705 GB: whole
+  memory rows grid.rows: 78 of 256
+  memory rows grid.rows: 53 of 256
+  memory rows grid.rows: 42 of 256
+  memory rows grid.rows: 30 of 256
+  memory rows grid.rows: 41 of 256
+  memory rows grid.rows: 29 of 256
+  memory rows grid.rows: 40 of 256
+  memory rows grid.rows: 28 of 256
+  memory room  2.582 GB: yes (16.45 GB free)
+  memory room  3.065 GB: yes (14.85 GB free)
+  memory room  2.902 GB: yes (14.85 GB free)
+  memory lever diff.biasesHeld 2.902 GB: whole
+  memory lever diff.pairOnCardAfter 0.768 GB: whole
+  memory room dt.i8q 0.268 GB: yes (11.66 GB free)
+  memory room  0.001 GB: yes (11.63 GB free)
+  memory room  0.002 GB: yes (11.63 GB free)
+  memory room  0.001 GB: yes (11.62 GB free)
+  memory room pre.single 2.389 GB: yes (11.32 GB free)
+  memory lever diff.precompute 2.389 GB: whole
+  memory room pre.gN 2.073 GB: yes (9.06 GB free)
+  memory lever diff.preGWin 1.476 GB: whole
+  memory room tr.gated 0.256 GB: yes (15.32 GB free)
+  memory lever tr.upWhole 0.256 GB: whole
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+  memory rows grid.rows: 1000 of 1000
+-investigation/recycle0-mem/f1_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.48  pTM 0.5000  ipTM 0.0000  ranking 0.1000 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f1_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.42  pTM 0.4944  ipTM 0.0000  ranking 0.0989 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f1_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.50  pTM 0.4995  ipTM 0.0000  ranking 0.0999 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f1_sample4.cif
+  best: seed 1 sample 2
+mean pLDDT 93.48  pTM 0.5000  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f1.cif
+structural: expand 35.6 ms, refine 1792.8 ms
+fold 1: trunk 5010.8 ms (1 passes), diffusion 5890.8 ms (200 steps x 5), confidence 731.3 ms, total 13677.3 ms
+loaded 4841 entries in 28.3 s; 1000 tokens (8-bit kernels)
+  memory trunk built              5.84 GB in use, scratch 0.03: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 ab.projected 0.00 ab.gathered 0.00
+trunk: 1000 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+sampler: exponential/geometric
+trunk: the pair in bf16
+  memory   trunk: embedded        6.52 GB in use, scratch 0.69: slot.2 0.26 slot.1 0.26 slot.0 0.13 targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00
+  memory   trunk: MSA stack       5.90 GB in use, scratch 0.04: targetFeat.reference.cond 0.01 ab.qgkv 0.01 ada.cn 0.00 ab.xqk 0.00 opm.norm 0.00 ab.projected 0.00
+  memory   trunk: pairformer      6.53 GB in use, scratch 0.21: slot.2 0.06 slot.0 0.06 st.P 0.03 targetFeat.reference.cond 0.01 ab.qgkv 0.01 tr.wide 0.01
+  memory trunk: passes done       5.79 GB in use, scratch 0.00:
+  memory trunk                    5.79 GB in use, scratch 0.00:
+  memory diffusion prepared      12.65 GB in use, scratch 3.45: dt.bh9 0.12 dt.bh8 0.12 dt.bh7 0.12 dt.bh6 0.12 dt.bh5 0.12 dt.bh4 0.12
+  memory diffusion               14.38 GB in use, scratch 4.87: dt.gNorm 0.29 pt.wide 0.27 dt.gRaw 0.14 pt.gated 0.13 dt.bh9 0.12 dt.bh8 0.12
+  seed 1 sample 0: mean pLDDT 93.44  pTM 0.4969  ipTM 0.0000  ranking 0.0994 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2_sample0.cif
+  seed 1 sample 1: mean pLDDT 93.42  pTM 0.4978  ipTM 0.0000  ranking 0.0996 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2_sample1.cif
+  seed 1 sample 2: mean pLDDT 93.48  pTM 0.5000  ipTM 0.0000  ranking 0.1000 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2_sample2.cif
+  seed 1 sample 3: mean pLDDT 93.42  pTM 0.4944  ipTM 0.0000  ranking 0.0989 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2_sample3.cif
+  seed 1 sample 4: mean pLDDT 93.50  pTM 0.4995  ipTM 0.0000  ranking 0.0999 -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2_sample4.cif
+  best: seed 1 sample 2
+mean pLDDT 93.48  pTM 0.5000  ipTM 0.0000  -> $BENCH_ROOT/opendde-investigation/recycle0-mem/f2.cif
+structural: expand 36.7 ms, refine 1804.0 ms
+fold 1: trunk 5007.6 ms (1 passes), diffusion 5882.1 ms (200 steps x 5), confidence 729.2 ms, total 13673.9 ms

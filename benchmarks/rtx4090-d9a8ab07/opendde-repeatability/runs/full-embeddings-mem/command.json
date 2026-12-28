@@ -1,0 +1,17 @@
+[
+  "stdbuf",
+  "-oL",
+  "-eL",
+  "$CUDA_SOURCE/cf-af3",
+  "$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000",
+  "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+  "--family=opendde",
+  "--recycles=10",
+  "--samples=5",
+  "--steps=200",
+  "--seed=1",
+  "--fp8",
+  "--out=$BENCH_ROOT/opendde-investigation/full-embeddings-mem/f0.cif,$BENCH_ROOT/opendde-investigation/full-embeddings-mem/f1.cif",
+  "--mem",
+  "--save-embeddings"
+]
