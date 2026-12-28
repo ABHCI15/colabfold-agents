@@ -48,7 +48,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 254 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C342 reaches 3.314× in 8-bit and 2.437× in 16-bit. The lighter ToMA curves reach 3.450× and 2.555×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/d2d66290960aefcb00668f80931204cbd24a86d4/progress/colabfold-agents-progress.png)
+![OpenBind-0 C342 reaches 3.314× in 8-bit and 2.437× in 16-bit. The lighter ToMA curves reach 3.450× and 2.555×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7a07c65759a0e4447cef22fcce0933c8e7263f0e/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -82,7 +82,7 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/d2d66290960aefcb00668f80931204cbd24a86d4/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7a07c65759a0e4447cef22fcce0933c8e7263f0e/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
