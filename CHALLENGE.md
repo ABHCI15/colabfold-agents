@@ -140,7 +140,7 @@ python3 get_inputs.py
 The [101 MB download](https://github.com/sokrypton/colabfold-agents-foldbench/releases/tag/v1) needs about 656 MB unpacked. The script checks [all 150 files](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/SHA256SUMS). **Use the alignments already in the inputs.** A new search can return different sequences. For a setup check, try `subset-smoke.txt` (30 targets).
 
 1. [Set up the scorer and download the experimental structures](https://github.com/sokrypton/colabfold-agents-foldbench#2-set-up-the-scorer-cpu-once). Pick the builds, flags and **at least six matched seeds** before folding. The [stock results](https://github.com/sokrypton/colabfold-agents-foldbench#reference-scores) cover seeds 44–55 on H100 SXM and H200. For an independent check use fresh seeds on both builds. On another GPU, run stock there too.
-2. [Fold](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold) all 150 targets with **10 recycles, 5 samples and 200 steps**. Use a separate run folder for each build, setting and seed. For WARP, pass `--approx=2` after the runner’s `--` separator. Add `--no-fp8` for 16-bit and `--toma` only for a separate merging trial.
+2. [Fold](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold) all 150 targets with **10 recycles, 5 samples and 200 steps**. Use a separate run folder for each build, setting and seed. See the [WARP commands below](#build-warp-for-the-accuracy-check) or the [flags for other branches](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold).
 3. [Score](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) every scheduled run, then [compare](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) once. Report all failed targets, including out-of-memory cases. Keep tuning seeds separate from confirmation seeds. Do not add seeds or select a build after seeing the result.
 
 For full validation, **both** lower bounds of the paired 95% confidence intervals must clear the limits below. The comparison uses candidate minus stock and resamples whole targets with their seeds together.
@@ -153,6 +153,25 @@ For full validation, **both** lower bounds of the paired 95% confidence interval
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
 [Share the result](#share-what-happened) with both estimates and intervals, failures, the token merging setting, `run.json` for each run and the output of `compare.py`. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
+
+### Build WARP for the accuracy check
+
+For a first build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5c4ce7f3c4d885936f69b2786cea9edd9803cd92/build.sh#L25-L51) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
+
+```bash
+git clone --branch opus-55-opt-h100 --recursive https://github.com/sokrypton/colabfold-cuda.git warp
+(cd warp && bash build.sh af3 && test -x cf-af3)
+git -C warp rev-parse HEAD
+```
+
+Give `run.py` the absolute path to `warp/cf-af3` with `--binary`. Use the same flags at every length. The first `--` in each cell passes the remaining flags to the folding program.
+
+| OpenBind-0 on H100 | 16-bit | 8-bit |
+| --- | --- | --- |
+| WARP main | `-- --no-fp8 --approx=2` | `-- --approx=2` |
+| WARP with ToMA | `-- --no-fp8 --approx=2 --toma` | `-- --approx=2 --toma` |
+
+On [WARP at 5c4ce7f3](https://github.com/sokrypton/colabfold-cuda/blob/5c4ce7f3c4d885936f69b2786cea9edd9803cd92/af3/src/common.cuh#L2631-L2634), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and triangle key in both runs. Only the second row enables diffusion, atom and confidence merging where eligible. Level 3 can reduce the MSA even without `--toma` and stays outside the challenge scores. The [`faster` commands](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold) differ.
 
 ## When a synthetic complex moves
 
