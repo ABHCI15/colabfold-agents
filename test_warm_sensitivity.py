@@ -16,14 +16,14 @@ class WarmSensitivity(unittest.TestCase):
     def test_shared_drift_and_separate_models(self):
         data = rows(400, (10, 20), (5, 10)) + rows(200, (1, 1), (1, 1), 'other')
         result = summarize(reversed(data), 'trial')
-        self.assertEqual(result['example'], ([400], (2, 2, 2, 1, 4)))
-        self.assertEqual(result['other'], ([200], (1, 1, 1, 1, 1)))
+        self.assertEqual(result['unspecified', 'example'], ([400], (2, 2, 2, 1, 4)))
+        self.assertEqual(result['unspecified', 'other'], ([200], (1, 1, 1, 1, 1)))
 
     def test_exhaustive(self):
         data = rows(200, (3, 8), (5, 4)) + rows(400, (7, 8), (2, 3))
         for row in data:
             del row['model']
-        lengths, values = summarize(data, 'trial')['single-model']
+        lengths, values = summarize(data, 'trial')['unspecified', 'single-model']
         self.assertEqual(lengths, [200, 400])
         self.assertAlmostEqual(values[0], math.sqrt((11 / 9) * (15 / 5)))
         for offset, choices in [(1, [(3/5, 8/4), (7/2, 8/3)]),
@@ -31,6 +31,15 @@ class WarmSensitivity(unittest.TestCase):
             scores = [math.sqrt(x*y) for x, y in itertools.product(*choices)]
             self.assertAlmostEqual(values[offset], min(scores))
             self.assertAlmostEqual(values[offset+1], max(scores))
+
+    def test_sessions_never_cross_pair(self):
+        first = [dict(r, session='a') for r in rows(200, (4, 4), (2, 2))]
+        second = [dict(r, session='b') for r in rows(200, (8, 8), (2, 2))]
+        result = summarize(first + second, 'trial')
+        self.assertEqual(result['a', 'example'][1][0], 2)
+        self.assertAlmostEqual(result['b', 'example'][1][0], 4)
+        with self.assertRaises(ValueError):
+            summarize(first[:3] + second[3:], 'trial')
 
     def test_invalid_sweeps(self):
         data = rows(200, (3, 8), (5, 4))
