@@ -429,3 +429,11 @@ Kieran Didi contributed [isolation of failed jobs in a server](https://github.co
 ```text
 Co-authored-by: Kieran Didi <58345129+kierandidi@users.noreply.github.com>
 ```
+
+### Maxim Kuleshov · [@maxim-k](https://github.com/maxim-k)
+
+Maxim Kuleshov made AlphaFold 3 [compile with CUDA 12.2 and 12.3 again](https://github.com/sokrypton/colabfold-cuda/pull/968) and documented [which CUDA versions drop code after a discarded `if constexpr` body](https://github.com/sokrypton/colabfold-cuda/pull/967).
+
+```text
+Co-authored-by: Maxim Kuleshov <5928795+maxim-k@users.noreply.github.com>
+```
