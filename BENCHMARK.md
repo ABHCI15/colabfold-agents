@@ -365,14 +365,16 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-**For the WARP chart, use levels 0–2 and keep each triangle attention key separate.** [C332](https://github.com/sokrypton/colabfold-cuda/commit/f3d83583de90335310d46c40b61e78d570bf8b57) enforces both the [MSA rule](https://github.com/sokrypton/colabfold-cuda/blob/f3d83583de90335310d46c40b61e78d570bf8b57/af3/src/trunk.cuh#L948-L975) and the [triangle key rule](https://github.com/sokrypton/colabfold-cuda/blob/f3d83583de90335310d46c40b61e78d570bf8b57/af3/src/common.cuh#L559-L587) at these levels. The flags in the timing example above are sufficient for C332.
+**Use levels 0–2 for the WARP chart.** [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) makes token merging an explicit opt-in. Start both runs from a clean environment and use the same binary. Add `--no-fp8` for 16-bit. Keep 10 recycles, 5 samples and 200 steps.
 
-| Run | Settings for both candidate processes |
-| --- | --- |
-| C332 at level 2 | Use `--approx=2`. Add `--no-fp8` for 16-bit. |
-| [C331 rerun on the chart](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142502090) | Use the same flags and set `AF3_MSA_LATE_S=0 AF3_TRIA_KG=0`. |
-| Control with all five options off | Also set `AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0` to disable grouping in diffusion, atom processing and confidence. |
-| Research only | Label `--approx=3` explicitly and record both switches. This level stays off the chart even if one or both switches are off. |
+| Version | Main series | Experimental ToMA series |
+| --- | --- | --- |
+| C337 | `--approx=2` | `--approx=2 --toma` |
+| C322–C336 | Use the historical controls below and set `AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0`. | Use the same historical controls and leave the three ToMA variables unset. |
+
+For **both** historical runs use `--approx=2` with `AF3_MSA_LATE_S=0 AF3_TRIA_KG=0`. This keeps all MSA rows and triangle keys even in builds whose original defaults reduced them. The experimental series follows the options available at each commit. Diffusion merging began at C322, changed from 2:1 to 4:1 at C325, and gained confidence merging at C327 and atom merging at C330. An enabled option may fall back at a short length. Level 3 stays outside both series.
+
+[Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
 
