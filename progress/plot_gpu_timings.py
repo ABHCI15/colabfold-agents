@@ -5,7 +5,7 @@
 
 A row is one warm prediction: a card, a model, a length and a setting, beside December 8 stock with its default settings on the same
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
-import csv, json, math, os, re, sys
+import csv, io, json, math, os, re, sys
 from pathlib import Path
 from timing_flags import scored_level
 
@@ -32,6 +32,7 @@ def with_table(text, block):
 # Check the destination before replacing the CSV or PNG.
 with_table(readme.read_text(encoding="utf-8"), "")
 
+pending_csv = None
 if "--from" in sys.argv:
     card, new, base, rows = dict(CARDS), {}, {}, []
     same = lambda r: (r["who"], r["recycles"], r["steps"], r["samples"])
@@ -49,14 +50,20 @@ if "--from" in sys.argv:
         rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", level), r))
     for b, k, r in rows:
         if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
-    with open(at("gpu-timings.csv"), "w", newline="") as f:
+    if not new: raise SystemExit("No paired timings to plot")
+    # Keep the existing CSV until all rows, the chart and the table are ready.
+    with io.StringIO(newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow("card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit".split(","))
         for k in sorted(new, key=lambda k: ([c for c, _ in CARDS].index(k[0]), list(MODELS).index(k[1]), k[2:])):
             r = new[k]; b = base[k[:3] + (same(r),)]
+            if not all(type(t) in (int, float) and math.isfinite(t) and t > 0 for t in (r.get("total_ms"), b.get("total_ms"))):
+                raise SystemExit(f"Expected positive finite times for {card[k[0]]}, {MODELS[k[1]]}, {k[2]} tokens")
             w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",
                               f"{b['total_ms'] / r['total_ms']:.2f}", r["ts"][:10], r["commit"][:8]])
+        pending_csv = f.getvalue()
 
-rows = [r for r in csv.DictReader(open(at("gpu-timings.csv"))) if scored_level(r["setting"]) is not None]
+with io.StringIO(pending_csv) if pending_csv is not None else open(at("gpu-timings.csv")) as f:
+    rows = [r for r in csv.DictReader(f) if scored_level(r["setting"]) is not None]
 cards = [c for _, c in CARDS if any(r["card"] == c for r in rows)]
 def best(c, m, n, p=None):       # the fastest measured setting
     s = [r for r in rows if (r["card"], r["model"], r["tokens"]) == (c, m, str(n)) and p in (None, r["precision"])]
@@ -73,11 +80,13 @@ INK, SOFT, GRID, HUE = "#10263f", "#4a5b70", "#e3e9ef", {"16-bit": "#007085", "8
 names = list(MODELS.values())[::-1]
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
 drawn = [c for c in cards if sum(best(c, m, LENGTHS[-1]) is not None for m in names) > 2]   # (a card with one or two models timed is in the table only)
+if not drawn: raise SystemExit("No card has three models timed at 1,000 tokens")
+top = max((v for c in drawn for m in names for p in HUE if (v := mean(c, m, p))), default=None)
+if top is None: raise SystemExit("No chart series has timings at both lengths")
 wide = min(len(drawn), 4); high = math.ceil(len(drawn) / wide)
 fig, axes = plt.subplots(high, wide, figsize=(13, 1.7 + 4.6 * high), sharey=True, sharex=True, dpi=200, squeeze=False)
 H = 1.7 + 4.6 * high
 fig.subplots_adjust(left=0.115, right=0.985, top=1 - 1.45 / H, bottom=1.1 / H, wspace=0.08, hspace=0.2)
-top = max(v for c in drawn for m in names for p in HUE if (v := mean(c, m, p)))
 for ax in axes.flat[len(drawn):]: ax.set_visible(False)
 for ax, c in zip(axes.flat, drawn):
     for y, m in enumerate(names):
@@ -97,7 +106,8 @@ fig.text(0.015, 1 - 0.78 / H, "One warm prediction, geometric mean of 400 and 1,
 fig.text(0.985, 1 - 0.40 / H, max(r["measured"] for r in rows), fontsize=12, color=SOFT, ha="right", va="center")
 fig.legend(handles=[Patch(color=h, label=p) for p, h in HUE.items()], loc="lower center", bbox_to_anchor=(0.5, 0.3 / H), ncol=2, frameon=False, fontsize=11.5, labelcolor=INK)
 fig.text(0.5, 0.16 / H, "Stock already used 8-bit in part of the trunk on the RTX and L40S cards, so their 16-bit bars compare 16-bit with 8-bit.", fontsize=10.5, color=SOFT, ha="center", va="center")
-fig.savefig(at("gpu-timings.png"), facecolor="white")
+png = io.BytesIO()
+fig.savefig(png, format="png", facecolor="white")
 
 n = LENGTHS[-1]
 cell = lambda r: f"{float(r['stock_seconds']):.1f} → **{float(r['seconds']):.1f}** ({float(r['speedup']):.2f}×)" if r else "–"
@@ -108,6 +118,9 @@ block = "\n".join(table) + f"\n\nMeasured up to {max(r['measured'] for r in rows
 # Retain any unrelated edits made while the chart was rendering.
 current = readme.read_text(encoding="utf-8")
 updated = with_table(current, block)
+if pending_csv is not None:
+    Path(at("gpu-timings.csv")).write_bytes(pending_csv.encode("utf-8"))
+Path(at("gpu-timings.png")).write_bytes(png.getvalue())
 if current != updated:
     readme.write_text(updated, encoding="utf-8")
 print(block)
