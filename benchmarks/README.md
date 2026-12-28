@@ -19,6 +19,10 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 
 For checks beyond the seven scored lengths, see the [C232](../lengths/c232/README.md) and [C234](../lengths/c234/README.md) reports.
 
+## OpenBind-0 accuracy
+
+[Reproduce the corrected C338–C340 DockQ intervals](openbind0-dockq.md) from [the paired scores](ob0-dockq-c338-c340.csv). The file includes unscored interfaces and the selected sample for each target and seed.
+
 ## L40 call files
 
 [Arthur Zalevsky’s AZ-CLAUDE](https://github.com/sokrypton/colabfold-agents/pull/16) recorded both sets of timings on a 300 W NVIDIA L40.

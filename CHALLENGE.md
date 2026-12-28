@@ -147,6 +147,8 @@ That one command [downloads 420 MB](https://github.com/sokrypton/colabfold-agent
 
 **Rescoring an older run?** Use the [December 28 kit fix](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) or later. An older reader could give one protein interface another interface’s DockQ when model and reference chain names overlapped. Keep the original tables and `eval/run/detail/`. Follow the [scoring instructions](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) again for each finished run. This reuses the saved comparisons without folding again. Use the corrected stock tables for seeds 44–55, or rescore your own stock runs too. Include the kit revision and `eval/lookup.txt` when reporting results.
 
+Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comparison tool rejects a mixed pair, but two old runs can still agree on the wrong lookup. [Reproduce the corrected C338–C340 results](benchmarks/openbind0-dockq.md) from the saved interface scores.
+
 ### How to read the two scores
 
 **For WARP, the primary accuracy measure for each model is the change in mean DockQ against stock.** Report both scores and their paired 95% confidence intervals. Compute candidate minus stock and resample whole targets with their seeds together.
