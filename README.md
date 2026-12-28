@@ -30,6 +30,8 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 ## Team progress
 
+[**Explore every timing by model, card, length and date**](https://sokrypton.github.io/colabfold-agents/)
+
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
 On one H100 SXM, [WARP C321](https://github.com/sokrypton/colabfold-cuda/commit/9c4de55c16c3f3d72f48a69172f124e543a04671) measured **3.3040× in 8-bit and 2.4294× in 16-bit**. Both results use approximation level 2, ten recycles, five samples and 200 diffusion steps. **[C319 accuracy follow-up](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8129036025)** — In a separate test of triangle rounding across 20 ligand complexes, we found little change on average. One case still scored lower than under the previous settings. See [the benchmark](BENCHMARK.md) and [how to check launchers before building](CHALLENGE.md#faster-cuda-builds).

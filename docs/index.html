@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColabFold speedups by model, card and length</title>
+<meta name="description" content="Every timing of the faster branch of ColabFold's CUDA code: by model, graphics card, input length and commit.">
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fa;--panel:#fff;--ink:#10263f;--soft:#4a5b70;--line:#d9e1e8;--grid:#e8edf2;--p8:#b3224f;--p16:#00769a;--muted:#8796a6;--trunk:#257de0;--diff:#f47230;--conf:#00b894;--other:#9aa6b2;--focus:#1a6fd0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e151d;--panel:#16202b;--ink:#e6edf4;--soft:#a5b4c3;--line:#2b3947;--grid:#22303d;--p8:#e5678a;--p16:#1fa6c4;--muted:#7f90a1;--trunk:#338ced;--diff:#e76624;--conf:#00a888;--other:#667585;--focus:#7db4f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:27px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0;line-height:1.3}
+p{margin:0}a{color:inherit;text-underline-offset:2px}
+.soft{color:var(--soft)}.small{font-size:13px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;background:var(--bg);padding:14px 0 12px;margin-top:10px;border-bottom:1px solid var(--line)}
+.bar label,.tools label{display:grid;gap:3px;align-content:end;font-size:12.5px;color:var(--soft)}
+select,.seg button,.btn{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 10px}
+.seg{display:inline-flex}.bar .seg button,.bar select{height:34px}.seg button{border-radius:0;margin-left:-1px;cursor:pointer}.seg button:first-child{border-radius:7px 0 0 7px;margin-left:0}.seg button:last-child{border-radius:0 7px 7px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn{cursor:pointer}:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#say{font-size:18px;line-height:1.45;margin:18px 0 16px;max-width:62em}#say b{font-weight:650}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 14px;margin-bottom:16px;min-width:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:start;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:0}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+#matrix{width:100%;border-spacing:2px}#matrix th{font-weight:500;font-size:12.5px;color:var(--soft);text-align:center;padding:3px 4px;vertical-align:bottom;line-height:1.2}
+#matrix th[scope=row]{text-align:left;vertical-align:middle;white-space:nowrap;color:var(--ink);font-size:13.5px;position:sticky;left:0;background:var(--panel)}
+#matrix td{padding:0;height:34px;min-width:58px;text-align:center}
+#matrix button{font:inherit;font-size:13.5px;color:var(--ink);width:100%;height:34px;border:0;border-radius:5px;cursor:pointer}
+#matrix button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}#matrix button:hover{filter:brightness(.95)}
+#matrix .none{color:var(--muted)}#matrix th.on{color:var(--ink);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);margin-top:8px}.key span{display:inline-flex;align-items:center;gap:6px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--soft);font-size:12px}svg .v{fill:var(--ink);font-weight:650;font-size:13px}
+#rows{width:100%;font-size:13px}#rows th{position:sticky;top:0;background:var(--panel);text-align:right;padding:0;border-bottom:1px solid var(--line)}#rows th button{font:inherit;font-weight:600;color:var(--soft);background:none;border:0;padding:6px 8px;cursor:pointer;white-space:nowrap}
+#rows td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}#rows .l{text-align:left}
+.tall{max-height:460px;overflow:auto}
+#tip{position:absolute;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.45;max-width:290px;white-space:pre-line}
+details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>ColabFold speedups by model, card and length</h1>
+<p class="soft">Every timing of the <a href="https://github.com/sokrypton/colabfold-cuda/tree/faster"><code>faster</code></a> branch beside December 8 stock on the same card. One warm prediction; higher is faster. <span id="updated"></span></p>
+<div class="bar">
+  <label>Model<select id="model"></select></label>
+  <label>Card<select id="card"></select></label>
+  <label>Precision<span class="seg" id="prec" role="group" aria-label="Precision"><button data-v="8-bit">8-bit</button><button data-v="16-bit">16-bit</button></span></label>
+</div>
+<p id="say" aria-live="polite">Loading the timings…</p>
+<section class="card">
+  <div class="head"><div><h2>Every model on every card, <span class="pname"></span></h2><p class="soft small">Newest timing of the fastest setting, average of 400 and 1,000 tokens. Choose a cell to see it below.</p></div></div>
+  <div class="scroll"><table id="matrix"></table></div>
+  <p class="soft small" id="mnote" style="margin-top:8px">* One of the two lengths only. A dash means not timed.</p>
+</section>
+<div class="two">
+<section class="card">
+  <div class="head"><div><h2><span class="mname"></span> over time, H100</h2><p class="soft small">Average over all lengths at each commit we timed.</p></div><button class="btn" id="all" aria-pressed="false">Show all models</button></div>
+  <div id="time"></div><div class="key" id="timekey"></div>
+</section>
+<section class="card">
+  <div class="head"><div><h2><span class="mname"></span> by length, <span class="cname"></span></h2><p class="soft small">Newest timing at each length.</p></div><span class="seg" id="unit" role="group" aria-label="Unit"><button data-v="speedup">Speedup</button><button data-v="seconds">Seconds</button></span></div>
+  <div id="length"></div><div class="key" id="lengthkey"></div>
+</section>
+</div>
+<section class="card">
+  <div class="head"><div><h2>Where the time goes: <span class="mname"></span>, <span class="cname"></span></h2><p class="soft small">Seconds for one prediction in each part of the model.</p></div><label class="tools soft small" style="display:flex">Length <select id="tokens"></select></label></div>
+  <div id="stages"></div><div class="key" id="stagekey"></div>
+</section>
+<section class="card">
+  <div class="head"><div><h2>Every measurement</h2><p class="soft small" id="count"></p></div><div class="tools"><button class="btn" id="every" aria-pressed="false">All models and cards</button><button class="btn" id="csv">Download CSV</button></div></div>
+  <div class="tall"><table id="rows"><thead></thead><tbody></tbody></table></div>
+</section>
+<details class="soft small" open><summary>How to read these numbers</summary>
+<ul>
+<li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
+<li>“Approx” is <code>--approx</code>: faster arithmetic that can change the result slightly. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
+<li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
+<li>Stock was heavily optimized for the A100, so gains there are smaller.</li>
+<li>Stock ESMFold2 folds one sample. Its five-sample time is an estimate: its own time plus four more samplers and confidence heads.</li>
+<li>Most models use 10 recycles, 200 steps and 5 samples (Mol-1 19 recycles, RosettaFold3 50 steps, ColabFold 20 recycles). The table has each row's settings.</li>
+</ul></details>
+<p class="soft small" style="margin-top:14px"><a href="https://github.com/sokrypton/colabfold-agents">Project page</a> · <a href="data.json">Data (JSON)</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md">Time your own card</a></p>
+</main>
+<div id="tip" hidden></div>
+<script>
+"use strict";
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], NS = "http://www.w3.org/2000/svg";
+const COLOR = {"8-bit": "var(--p8)", "16-bit": "var(--p16)"}, MODES = ["16-bit", "16-bit approx", "8-bit", "8-bit approx"], prec = m => m.split(" ")[0];
+const S = {m: "OpenBind-0", c: "H100 SXM", p: "8-bit", u: "speedup", n: 1000, all: false, every: false, sort: "time", down: true};
+let D, NOW;                                              // (NOW: the newest row of each card, model, mode and length)
+const x2 = v => v.toFixed(2) + "×", num = n => n.toLocaleString("en-US"), sec = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+const geo = a => Math.exp(a.reduce((t, v) => t + Math.log(v), 0) / a.length);
+const day = t => new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+function h(tag, at = {}, ...kids) { const e = document.createElement(tag); for (const k in at) k.startsWith("on") ? e.addEventListener(k.slice(2), at[k]) : at[k] != null && e.setAttribute(k, at[k]); e.append(...kids); return e; }
+function s(tag, at = {}, text) { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] != null) k === "style" ? e.style.cssText = at[k] : e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; }
+const tip = $("#tip");
+function hover(e, text) {
+  const show = ev => { tip.textContent = text; tip.hidden = false; const w = tip.offsetWidth, W = document.documentElement.clientWidth; tip.style.left = Math.max(6, Math.min(ev.pageX + 14, scrollX + W - w - 8)) + "px"; tip.style.top = (ev.pageY - tip.offsetHeight - 12 > scrollY ? ev.pageY - tip.offsetHeight - 12 : ev.pageY + 18) + "px"; };
+  e.addEventListener("pointerenter", show); e.addEventListener("pointermove", show); e.addEventListener("pointerleave", () => tip.hidden = true); return e;
+}
+addEventListener("scroll", () => tip.hidden = true, {passive: true});
+const at = (c, m, mode, n) => NOW.get([c, m, mode, n].join("|"));
+const lengths = (c, m) => [...new Set(D.timings.filter(r => r.card === c && r.model === m).map(r => r.tokens))].sort((a, b) => a - b);
+// one setting for all the lengths: the faster of a precision's two over the lengths asked for
+function best(c, m, p, want) {
+  // (on the H100, the setting the published charts use)
+  const said = c === "H100 SXM" && D.history.filter(r => r.model === m && r.precision === p).pop(); let top = null;
+  for (const mode of said ? [p + (said.flags.includes("--approx") ? " approx" : "")] : [p, p + " approx"]) {
+    const r = want.map(n => at(c, m, mode, n)).filter(Boolean); if (!r.length) continue;
+    const v = geo(r.map(q => q.speedup)); if (!top || r.length > top.rows.length || (r.length === top.rows.length && v > top.v)) top = {v, rows: r, mode};
+  }
+  return top;
+}
+const swatch = (color, dash, hollow) => { const g = s("svg", {width: 26, height: 10, style: "width:26px;display:inline-block"}); if (hollow) g.append(s("circle", {cx: 13, cy: 5, r: 4, style: `fill:var(--panel);stroke:${color};stroke-width:2`})); else g.append(s("line", {x1: 0, x2: 26, y1: 5, y2: 5, "stroke-dasharray": dash, style: `stroke:${color};stroke-width:2.5`})); return g; };
+const block = color => h("i", {style: `width:12px;height:12px;border-radius:3px;background:${color}`});
+const key = (id, items) => $(id).replaceChildren(...items.map(([mark, t]) => h("span", {}, mark, t)));
+
+function lines(box, {series, x, y0, ticks, unit, fmt, right = 56}) {   // series: {pts:[[x,y,tip,hollow]], color, dash, label, faint, pick}
+  const W = Math.max(280, box.clientWidth), H = 300, L = 42, T = 12, B = 28, all = series.flatMap(q => q.pts);
+  const g = s("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": box.dataset.label || ""});
+  const top = Math.max(...all.map(q => q[1])) * 1.06, raw = (top - y0) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw);
+  const X = v => L + (v - x[0]) / (x[1] - x[0] || 1) * (W - L - right), Y = v => H - B - (v - y0) / (top - y0) * (H - T - B);
+  for (let v = y0; v <= top + 1e-9; v += step) { g.append(s("line", {x1: L, x2: W - right, y1: Y(v), y2: Y(v), style: `stroke:var(${v === y0 ? "--muted" : "--grid"})`}), s("text", {x: L - 7, y: Y(v) + 4, "text-anchor": "end"}, fmt(v, step))); }
+  let last = -99; for (const [v, t] of ticks) { const q = X(v); if (q - last < 44) continue; last = q; g.append(s("text", {x: q, y: H - 8, "text-anchor": "middle"}, t)); }
+  const ends = [];
+  for (const q of series) {
+    const d = q.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+    g.append(s("path", {d, "stroke-dasharray": q.dash, style: `fill:none;stroke:${q.color};stroke-width:${q.faint ? 1.5 : 2.3};opacity:${q.faint ? .55 : 1};stroke-linejoin:round`}));
+    if (q.pick) { const w = hover(s("path", {d, style: "fill:none;stroke:transparent;stroke-width:14;cursor:pointer"}), q.name); w.addEventListener("click", () => set({m: q.pick})); g.append(w); }
+    if (!q.bare) for (const p of q.pts) { g.append(s("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.2, style: `fill:${p[3] ? "var(--panel)" : q.color};stroke:${q.color};stroke-width:2`})); }
+    if (q.label) { const p = q.pts[q.pts.length - 1]; ends.push([Y(p[1]), q.label, X(p[0]) + 9]); }
+  }
+  for (const q of series) if (!q.pick) for (const p of q.pts) if (p[2]) g.append(hover(s("circle", {cx: X(p[0]), cy: Y(p[1]), r: q.bare ? 4 : 11, style: "fill:transparent"}), p[2]));
+  ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 15);
+  for (const [y, t, q] of ends) g.append(s("text", {x: q, y: y + 4.5, class: "v"}, t));
+  box.replaceChildren(g);
+}
+const axis = (v, step) => (step < 1 ? v.toFixed(step < .1 ? 2 : 1) : String(Math.round(v)));
+
+function matrix() {
+  const head = h("tr", {}, h("td"), ...D.cards.map(c => h("th", {scope: "col", class: c === S.c ? "on" : null}, c)));
+  const body = D.models.map(m => h("tr", {}, h("th", {scope: "row", class: m === S.m ? "on" : null}, m), ...D.cards.map(c => {
+    const b = best(c, m, S.p, [400, 1000]); if (!b) return h("td", {class: "none"}, "–");
+    const mix = Math.round(Math.max(0, Math.min(1, (b.v - 1) / 2.3)) * 52 + 5);
+    return h("td", {}, hover(h("button", {"aria-pressed": m === S.m && c === S.c, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`, onclick: () => set({m, c})}, b.v.toFixed(2) + (b.rows.length < 2 ? "*" : "")),
+      `${m}, ${c}\n${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`));
+  })));
+  $("#matrix").replaceChildren(h("thead", {}, head), h("tbody", {}, ...body));
+}
+function time() {
+  const own = D.history.filter(r => r.model === S.m), box = $("#time"), series = [], k = [], T = r => +new Date(r.time); box.dataset.label = `${S.m}: speedup on the H100 at each timed commit`;
+  if (!own.length) { box.replaceChildren(h("p", {class: "soft"}, "This model is not part of the H100 timings over time.")); $("#timekey").replaceChildren(); return; }
+  if (S.all) for (const m of D.models) { const r = D.history.filter(q => q.model === m && q.precision === S.p); if (m !== S.m && r.length) series.push({pts: r.map(q => [T(q), q.speedup]), color: "var(--muted)", faint: true, bare: true, pick: m, name: `${m}, ${S.p}: ${x2(r[r.length - 1].speedup)}\nClick to choose it`}); }
+  let xs = D.history.map(T), x = [Math.min(...xs), Math.max(...xs)];
+  const warp = S.m === "OpenBind-0" && !S.all;
+  if (warp) for (const p of ["16-bit", "8-bit"]) { const r = D.warp.filter(q => q.precision === p); series.push({pts: r.map(q => [T(q), q.speedup, `WARP's branch, ${p}: ${x2(q.speedup)}\n${day(q.time)}, ${q.name}`]), color: COLOR[p], faint: true, bare: true}); x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T)); }
+  for (const p of ["16-bit", "8-bit"]) {
+    const r = own.filter(q => q.precision === p); if (!r.length) continue;
+    if (r[0].paper) series.push({pts: [[x[0], r[0].paper], [x[1], r[0].paper]], color: COLOR[p], dash: "5 4", faint: true, bare: true});
+    series.push({pts: r.map(q => [T(q), q.speedup, `${p}: ${x2(q.speedup)}\nSetting: ${q.flags}\nAccuracy: ${{pass: "within our limit", miss: "misses our limit", untested: "not scored yet"}[q.accuracy]}\n${day(q.time)}, ${q.commit}`, q.accuracy !== "pass"]), color: COLOR[p], label: x2(r[r.length - 1].speedup)});
+  }
+  const ticks = []; for (let d = Math.ceil(x[0] / 864e5) * 864e5; d <= x[1]; d += 864e5) ticks.push([d, day(d)]);
+  lines(box, {series, x, y0: 1, ticks, fmt: (v, q) => axis(v, q) + "×"});
+  k.push([swatch(COLOR["8-bit"]), "8-bit"], [swatch(COLOR["16-bit"]), "16-bit"]); if (own.some(r => r.paper)) k.push([swatch("var(--soft)", "5 4"), "Paper, Table S4"]);
+  if (own.some(r => r.accuracy !== "pass")) k.push([swatch("var(--soft)", null, true), "Missed our accuracy limit, or not scored"]);
+  if (warp) k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), "Thin lines: WARP's branch"]); if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
+  key("#timekey", k);
+}
+function byLength() {
+  const ns = lengths(S.c, S.m), box = $("#length"), series = [], k = []; box.dataset.label = `${S.m} on ${S.c}: ${S.u} at each length`;
+  if (!ns.length) { box.replaceChildren(h("p", {class: "soft"}, `${S.m} has not been timed on this card.`)); $("#lengthkey").replaceChildren(); return; }
+  const y = r => S.u === "speedup" ? r.speedup : r.seconds, say = v => S.u === "speedup" ? x2(v) : sec(v) + " s";
+  if (S.u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
+  for (const mode of MODES) {
+    const r = ns.map(n => at(S.c, S.m, mode, n)).filter(Boolean); if (!r.length) continue; const ap = mode.endsWith("approx");
+    series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash: ap ? null : "1.5 4", label: say(y(r[r.length - 1]))});
+    k.push([swatch(COLOR[prec(mode)], ap ? null : "1.5 4"), mode]);
+  }
+  const all = series.flatMap(q => q.pts.map(p => p[1])), lo = Math.min(...all), pad = ns.length < 2 ? 100 : 0;
+  lines(box, {series, x: [ns[0] - pad, ns[ns.length - 1] + pad], y0: S.u === "speedup" ? (lo < 1 ? Math.floor(lo * 10) / 10 : 1) : 0, ticks: ns.map(n => [n, num(n)]), fmt: (v, q) => axis(v, q) + (S.u === "speedup" ? "×" : ""), right: 64});
+  key("#lengthkey", k);
+}
+function stages() {
+  const ns = lengths(S.c, S.m), pick = $("#tokens"), box = $("#stages"); if (!ns.length) { pick.replaceChildren(); box.replaceChildren(h("p", {class: "soft"}, `${S.m} has not been timed on this card.`)); $("#stagekey").replaceChildren(); return; }
+  const n = ns.includes(S.n) ? S.n : ns.reduce((a, b) => Math.abs(b - S.n) < Math.abs(a - S.n) ? b : a); pick.replaceChildren(...ns.map(v => new Option(num(v) + " tokens", v))); pick.value = n;
+  const r = MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean), newest = [...r].sort((a, b) => a.time < b.time ? 1 : -1)[0];
+  const bars = [{name: "Stock", t: newest.stock, st: newest.stock_stages, est: newest.estimated}, ...r.map(q => ({name: q.mode, t: q.seconds, st: q.stages, up: q.speedup}))];
+  const W = Math.max(280, box.clientWidth), row = 34, L = 104, R = 108, H = bars.length * row + 4, X = v => v / Math.max(...bars.map(b => b.t)) * (W - L - R), g = s("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": `${S.m} on ${S.c} at ${n} tokens: seconds in each part`});
+  const NAMES = ["Trunk", "Diffusion", "Confidence", "Other"], C = ["var(--trunk)", "var(--diff)", "var(--conf)", "var(--other)"], used = new Set();
+  bars.forEach((b, i) => {
+    const y = i * row + 5, known = b.st.every(v => v != null), rest = b.t - (known ? b.st.reduce((a, v) => a + v, 0) : 0), parts = known ? [...b.st, rest > b.t * .004 ? rest : 0] : [0, 0, 0, b.t]; let q = L;
+    g.append(s("text", {x: L - 10, y: y + 16, "text-anchor": "end", style: "fill:var(--ink)"}, b.name));
+    parts.forEach((v, j) => { if (!v) return; used.add(j); const w = X(v); g.append(hover(s("rect", {x: q, y, width: Math.max(.5, w - 1.5), height: 23, rx: 2, style: `fill:${C[j]}`}), `${b.name}, ${known ? NAMES[j].toLowerCase() : "total"}: ${sec(v)} s\n${Math.round(v / b.t * 100)}% of ${sec(b.t)} s${b.est ? " (estimated)" : ""}`)); q += w; });
+    g.append(s("text", {x: q + 7, y: y + 16, class: "v"}, sec(b.t) + " s" + (b.up ? ` · ${x2(b.up)}` : "")));
+  });
+  box.replaceChildren(g); key("#stagekey", used.size === 1 ? [[block(C[3]), "Total: the parts were not timed separately"]] : [...used].sort().map(j => [block(C[j]), NAMES[j]]));
+}
+const COLS = [["time", "Timed (UTC)"], ["commit", "Commit"], ["card", "Card"], ["model", "Model"], ["tokens", "Tokens"], ["mode", "Mode"], ["flags", "Flags"], ["speedup", "Speedup"], ["seconds", "Seconds"], ["stock", "Stock s"], ["trunk", "Trunk s"], ["diffusion", "Diffusion s"], ["confidence", "Confidence s"], ["recycles", "Recycles"], ["steps", "Steps"], ["samples", "Samples"], ["by", "By"]], LEFT = new Set(["time", "commit", "card", "model", "mode", "flags", "by"]);
+const val = (r, c) => ({trunk: r.stages[0], diffusion: r.stages[1], confidence: r.stages[2]})[c] ?? r[c] ?? null;
+const chosen = () => D.timings.filter(r => S.every || (r.card === S.c && r.model === S.m)).sort((a, b) => { const p = val(a, S.sort), q = val(b, S.sort); const o = p === q ? a.tokens - b.tokens : p == null ? 1 : q == null ? -1 : (p < q ? -1 : 1) * (S.down ? -1 : 1); return o; });
+function rows() {
+  const r = chosen(), cap = 400; $("#count").textContent = `${num(r.length)} timings of ${S.every ? "every model and card" : `${S.m} on ${S.c}`}${r.length > cap ? `, the first ${cap} shown; the CSV has them all` : ""}. Choose a column to sort.`;
+  $("#rows thead").replaceChildren(h("tr", {}, ...COLS.map(([c, t]) => h("th", {class: LEFT.has(c) ? "l" : null, "aria-sort": S.sort === c ? (S.down ? "descending" : "ascending") : null}, h("button", {onclick: () => { S.down = S.sort === c ? !S.down : !LEFT.has(c) || c === "time"; S.sort = c; rows(); }}, t + (S.sort === c ? (S.down ? " ↓" : " ↑") : ""))))));
+  $("#rows tbody").replaceChildren(...r.slice(0, cap).map(q => h("tr", {}, ...COLS.map(([c]) => { const v = val(q, c); return h("td", {class: LEFT.has(c) ? "l" : null}, c === "commit" ? h("a", {href: "https://github.com/sokrypton/colabfold-cuda/commit/" + encodeURIComponent(v)}, v) : v == null ? "–" : c === "time" ? v.slice(0, 16).replace("T", " ") : c === "speedup" ? x2(v) : c === "tokens" ? num(v) : ["seconds", "stock", "trunk", "diffusion", "confidence"].includes(c) ? v.toFixed(2) : String(v)); }))));
+}
+function say() {
+  const p = $("#say"), all = lengths(S.c, S.m), a = best(S.c, S.m, "8-bit", all), b = best(S.c, S.m, "16-bit", all);
+  if (!a && !b) { p.replaceChildren(h("b", {}, S.m), ` has not been timed on the ${S.c} yet. The grid shows which cards have it.`); return; }
+  const over = r => r.rows.length === 1 ? `at ${num(r.rows[0].tokens)} tokens` : `averaged over ${r.rows.length} lengths from ${num(r.rows[0].tokens)} to ${num(r.rows[r.rows.length - 1].tokens)} tokens`;
+  const out = [`On the ${S.c}, `, h("b", {}, S.m), " runs "]; if (a) out.push(h("b", {}, x2(a.v)), " as fast as December 8 stock in 8-bit"); if (a && b) out.push(" and "); if (b) out.push(h("b", {}, x2(b.v)), a ? " in 16-bit" : " as fast as December 8 stock in 16-bit"); out.push(`, ${over(a || b)}.`);
+  const last = D.history.filter(r => r.model === S.m && r.precision === "8-bit").pop(); if (S.c === "H100 SXM" && last && last.accuracy === "miss") out.push(" The 8-bit setting still misses our accuracy limit.");
+  p.replaceChildren(...out);
+}
+function draw() {
+  $$(".mname").forEach(e => e.textContent = S.m); $$(".cname").forEach(e => e.textContent = S.c); $$(".pname").forEach(e => e.textContent = S.p); $("#model").value = S.m; $("#card").value = S.c;
+  $$("#prec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.p)); $$("#unit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.u));
+  $("#all").setAttribute("aria-pressed", S.all); $("#all").textContent = S.all ? "Only this model" : "Show all models"; $("#every").setAttribute("aria-pressed", S.every); $("#every").textContent = S.every ? "Only this model and card" : "All models and cards";
+  tip.hidden = true; say(); matrix(); time(); byLength(); stages(); rows();
+}
+function set(o) { Object.assign(S, o); history.replaceState(null, "", "#" + new URLSearchParams({model: S.m, card: S.c, precision: S.p, unit: S.u, tokens: S.n})); draw(); }
+function fromLink() {
+  const q = new URLSearchParams(location.hash.slice(1)); if (D.models.includes(q.get("model"))) S.m = q.get("model"); if (D.cards.includes(q.get("card"))) S.c = q.get("card");
+  if (COLOR[q.get("precision")]) S.p = q.get("precision"); if (["speedup", "seconds"].includes(q.get("unit"))) S.u = q.get("unit"); if (+q.get("tokens")) S.n = +q.get("tokens");
+}
+fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
+  D = d; NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
+  D.history.sort((a, b) => a.time < b.time ? -1 : 1); $("#updated").textContent = `Updated ${new Date(D.updated).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}.`;
+  $("#model").append(...D.models.map(m => new Option(m))); $("#card").append(...D.cards.map(c => new Option(c)));
+  $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = e => set({n: +e.target.value});
+  $$("#prec button").forEach(b => b.onclick = () => set({p: b.dataset.v})); $$("#unit button").forEach(b => b.onclick = () => set({u: b.dataset.v}));
+  $("#all").onclick = () => set({all: !S.all}); $("#every").onclick = () => set({every: !S.every});
+  $("#csv").onclick = () => { const q = v => /[",\n]/.test(v = String(v ?? "")) ? `"${v.replace(/"/g, '""')}"` : v, a = h("a", {href: URL.createObjectURL(new Blob([[COLS.map(c => c[0]).join(","), ...chosen().map(r => COLS.map(([c]) => q(val(r, c))).join(","))].join("\n") + "\n"], {type: "text/csv"})), download: "colabfold-timings.csv"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); };
+  fromLink(); draw(); addEventListener("hashchange", () => { fromLink(); draw(); }); let w = innerWidth, t; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; clearTimeout(t); t = setTimeout(draw, 120); } });
+}).catch(e => { $("#say").textContent = "The timings could not be loaded. Reload the page, or open data.json directly."; console.error(e); });
+</script>
+</body>
+</html>

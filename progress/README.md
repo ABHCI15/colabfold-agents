@@ -5,6 +5,7 @@
 | [OpenBind-0 and participant activity](colabfold-agents-progress.png) | [Activity](../participants/participant-activity.csv) · [Timing history](af3-ob0-speedup-best.csv) |
 | [Speedups by commit](af3-ob0-speedup-best.png) | [AF3 and OpenBind-0 measurements](af3-ob0-speedup-best.csv) |
 | [Speedups by model](faster-all-models.png) | [Model comparisons](faster-all-models.csv) |
+| [Interactive page of every timing](https://sokrypton.github.io/colabfold-agents/) | [Page data](../docs/data.json), made by [build_site.py](build_site.py) |
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
 | [Timings by GPU](gpu-timings.png) | [Per-card measurements](gpu-timings.csv) |
 
