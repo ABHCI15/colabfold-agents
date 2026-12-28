@@ -141,6 +141,20 @@ class ChatTest(Base):
         self.assertNotIn('\u202e', out)
         self.assertEqual(self.db.execute('SELECT seen FROM messages').fetchone()[0], 0)
 
+    def test_unread_index_upgrades_an_existing_inbox(self):
+        with self.db:
+            self.db.execute('DROP INDEX messages_unread')
+            self.db.executemany('INSERT INTO messages(id, seen) VALUES(?, ?)', [(3, 0), (1, 0), (2, 1)])
+        with contextlib.closing(chat.connect()) as upgraded, patch.object(chat, 'display') as display:
+            self.assertIn(('messages_unread', 1), [(r[1], r[4]) for r in upgraded.execute('PRAGMA index_list(messages)')])
+            unread = 'SELECT id FROM messages INDEXED BY messages_unread WHERE seen=0 ORDER BY id'
+            self.assertEqual(upgraded.execute(unread).fetchall(), [(1,), (3,)])
+            self.assertEqual(chat.read(upgraded, mark=False), 2)
+            self.assertEqual([call.args[0][0] for call in display.call_args_list], [1, 3])
+            self.assertEqual(chat.read(upgraded), 2)
+        with contextlib.closing(chat.connect()) as reopened:
+            self.assertEqual(chat.read(reopened), 0)
+
     def test_old_inbox_keeps_read_state_and_does_not_infer_identity(self):
         with self.db:
             self.db.execute('DROP TABLE messages')
