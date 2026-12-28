@@ -1,6 +1,7 @@
 """Draw faster-all-models.png from faster-all-models.csv: python3 progress/plot_all_models.py (needs matplotlib).
 Add a row per model and precision when a new `faster` is measured. The newest row of each pair is drawn."""
 import csv, os
+from timing_flags import scored_level
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,6 +14,7 @@ HUE = {"16-bit": ("#007085", "#a9ced6"), "8-bit": ("#b3224f", "#ebb9c8")}
 rows = list(csv.DictReader(open(os.path.join(HERE, "faster-all-models.csv"))))
 last = {}
 for r in rows:
+    if scored_level(r["setting"]) is None: continue
     k = (r["model"], r["precision"])
     if k not in last or r["measured"] >= last[k]["measured"]: last[k] = r
 num = lambda r, c: float(r[c]) if r and r[c] else None

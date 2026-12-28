@@ -6,7 +6,7 @@ Each timing is one warm prediction beside December 8 stock with its default sett
 recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample time is its own plus four more samplers and confidences."""
 import csv, json, os, re, sys
 from datetime import datetime, timezone
-from timing_flags import approx_level
+from timing_flags import scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A40": "A40",
@@ -19,8 +19,10 @@ MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "chai1": "Chai-1", "mo
 SIXTEEN = re.compile("H[12]00|A100|A10G|A40|T4|3090")        # (cards that run in 16-bit unless asked: on the others the default is 8-bit)
 
 def mode(r):
+    level = scored_level(r["flags"])
+    if level is None: return None
     f = r["flags"].split(); eight = "--fp8" in f or ("--no-fp8" not in f and not SIXTEEN.search(r["gpu"]))
-    return ("8-bit" if eight else "16-bit") + ("", " approx", " approx=2")[approx_level(r["flags"])]
+    return ("8-bit" if eight else "16-bit") + ("", " approx", " approx=2")[level]
 stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 
 def timings(path):
@@ -33,13 +35,15 @@ def timings(path):
         if r["commit"].startswith(STOCK) and not r["flags"]: base.setdefault(key(r, r["samples"]), []).append(r)
     for r in runs:
         if r["commit"].startswith(STOCK): continue
+        m = mode(r)
+        if m is None: continue
         s = r["samples"]; b = base.get(key(r, s)); more = 0
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
         if not b: continue
         b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=lambda x: x["ts"]))        # (the stock run of the same session, else the newest)
         bs = stages(b); bt = b["total_ms"]
         if more: bt += more * (bs[1] + bs[2]); bs = [bs[0], bs[1] * s, bs[2] * s]
-        k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], mode(r), r["commit"][:8], r["recycles"], r["steps"])
+        k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], m, r["commit"][:8], r["recycles"], r["steps"])
         if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (r["ts"], bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
         new[k] = (r["ts"], r, bt, bs, bool(more))
     sec = lambda v: None if v is None else round(v / 1e3, 3)
@@ -53,9 +57,10 @@ def timings(path):
 table = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
 when = {r["commit"]: r["commit_time_utc"] for r in table("faster-commits.csv")}
 history = [dict(time=when[r["commit"]], commit=r["commit"], model=r["model"], precision=r["precision"], flags=r["setting"], speedup=float(r["speedup"]),
-                paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")]
+                paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")
+           if scored_level(r["setting"]) is not None]
 warp = [dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=r["commit"], precision=r["precision_bits"] + "-bit", speedup=round(float(r["speedup"]), 3))
-        for r in table("af3-ob0-speedup-best.csv") if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
+        for r in table("af3-ob0-speedup-best.csv") if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"] and r["level"] in ("0", "1", "2")]
 if "--from" not in sys.argv: raise SystemExit(__doc__)
 rows = timings(sys.argv[sys.argv.index("--from") + 1])
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],

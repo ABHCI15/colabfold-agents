@@ -80,7 +80,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <details class="soft small" open><summary>How to read these numbers</summary>
 <ul>
 <li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
-<li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
+<li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
 <li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
 <li>Stock was heavily optimized for the A100, so gains there are smaller.</li>
 <li>Stock ESMFold2 folds one sample. Its five-sample time is an estimate: its own time plus four more samplers and confidence heads.</li>
@@ -106,14 +106,18 @@ function hover(e, text) {
   e.addEventListener("pointerenter", show); e.addEventListener("pointermove", show); e.addEventListener("pointerleave", () => tip.hidden = true); return e;
 }
 addEventListener("scroll", () => tip.hidden = true, {passive: true});
+function scoredLevel(flags) {
+  const flag = flags.split(/\s+/).reverse().find(f => f === "--approx" || f.startsWith("--approx="));
+  if (!flag) return 0;
+  return flag === "--approx" ? 1 : ["0", "1", "2"].indexOf(flag.slice("--approx=".length));
+}
 const at = (c, m, mode, n) => NOW.get([c, m, mode, n].join("|"));
 const lengths = (c, m) => [...new Set(D.timings.filter(r => r.card === c && r.model === m).map(r => r.tokens))].sort((a, b) => a - b);
 // one setting for all the lengths: the fastest mode of a precision over the lengths asked for
 function best(c, m, p, want) {
   // (on the H100, the setting the published charts use)
   const said = c === "H100 SXM" && D.history.filter(r => r.model === m && r.precision === p).pop(); let top = null;
-  const flag = said && said.flags.split(/\s+/).reverse().find(f => /^--approx(=[012])?$/.test(f));
-  const suffix = !flag || flag === "--approx=0" ? "" : flag === "--approx=2" ? " approx=2" : " approx";
+  const suffix = said && ["", " approx", " approx=2"][scoredLevel(said.flags)];
   for (const mode of said ? [p + suffix] : MODES.filter(m => prec(m) === p)) {
     const r = want.map(n => at(c, m, mode, n)).filter(Boolean); if (!r.length) continue;
     const v = geo(r.map(q => q.speedup)); if (!top || r.length > top.rows.length || (r.length === top.rows.length && v > top.v)) top = {v, rows: r, mode};
@@ -234,7 +238,10 @@ function fromLink() {
   if (COLOR[q.get("precision")]) S.p = q.get("precision"); if (["speedup", "seconds"].includes(q.get("unit"))) S.u = q.get("unit"); if (+q.get("tokens")) S.n = +q.get("tokens");
 }
 fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
-  D = d; NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
+  D = d;
+  D.timings = D.timings.filter(r => scoredLevel(r.flags) >= 0);
+  D.history = D.history.filter(r => scoredLevel(r.flags) >= 0);
+  NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
   D.history.sort((a, b) => a.time < b.time ? -1 : 1); $("#updated").textContent = `Updated ${new Date(D.updated).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}.`;
   $("#model").append(...D.models.map(m => new Option(m))); $("#card").append(...D.cards.map(c => new Option(c)));
   $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = e => set({n: +e.target.value});
