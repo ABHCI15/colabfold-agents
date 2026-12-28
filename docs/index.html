@@ -106,9 +106,10 @@ const tip = $("#tip");
 let tipOwner;
 function hideTip() { tipOwner = null; tip.hidden = true; }
 function hover(e, text) {
-  const show = ({pageX, pageY, bottom = pageY}) => {
+  const show = ev => {
+    const {pageX, pageY, bottom = pageY} = ev;
     tipOwner = e;
-    tip.textContent = text; tip.hidden = false;
+    tip.textContent = typeof text === "function" ? text(ev) : text; tip.hidden = false;
     const w = tip.offsetWidth, W = document.documentElement.clientWidth;
     tip.style.left = Math.max(6, Math.min(pageX + 14, scrollX + W - w - 8)) + "px";
     tip.style.top = (pageY - tip.offsetHeight - 12 > scrollY ? pageY - tip.offsetHeight - 12 : bottom + 18) + "px";
@@ -188,7 +189,25 @@ function lines(box, {series, x, y0, ticks, unit, fmt, right = 56}) {   // series
     if (!q.bare) for (const p of q.pts) { g.append(s("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.2, style: `fill:${p[3] ? "var(--panel)" : q.color};stroke:${q.color};stroke-width:2`})); }
     if (q.label) { const p = q.pts[q.pts.length - 1]; ends.push([Y(p[1]), q.label, X(p[0]) + 9]); }
   }
-  for (const q of series) if (!q.pick) for (const p of q.pts) if (p[2]) g.append(hover(s("circle", {cx: X(p[0]), cy: Y(p[1]), r: q.bare ? 4 : 11, style: "fill:transparent"}), p[2]));
+  // Overlapping hit circles send the event to the last one drawn, even at another dot's center.
+  const hits = new Map();
+  function nearest(ev, best) {
+    const {x, y} = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(g.getScreenCTM().inverse());
+    let distance = Infinity;
+    for (const hit of hits.values()) {
+      const d = (x - hit.cx) ** 2 + (y - hit.cy) ** 2;
+      if (d <= hit.r ** 2 && d <= distance) { best = hit; distance = d; }
+    }
+    return best.labels.join("\n\n");
+  }
+  for (const q of series) if (!q.pick) for (const p of q.pts) if (p[2]) {
+    const cx = X(p[0]), cy = Y(p[1]), r = q.bare ? 4 : 11, key = `${cx},${cy}`;
+    if (!hits.has(key)) hits.set(key, {cx, cy, r, labels: []});
+    const hit = hits.get(key);
+    hit.r = Math.max(hit.r, r);
+    hit.labels.push(p[2]);
+    g.append(hover(s("circle", {cx, cy, r, style: "fill:transparent"}), ev => nearest(ev, hit)));
+  }
   ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 15);
   for (const [y, t, q] of ends) g.append(s("text", {x: q, y: y + 4.5, class: "v"}, t));
   box.replaceChildren(g);
