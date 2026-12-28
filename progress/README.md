@@ -23,6 +23,10 @@ The [GPU timing script](plot_gpu_timings.py) also updates [the table below](#sec
 
 Seconds for one warm prediction at 1,000 tokens, stock → `faster`, with the fastest setting we measured on that card. The [CSV](gpu-timings.csv) also has 400 tokens and the other settings.
 
+Each [chart](gpu-timings.png) bar is the geometric mean of the speedups at 400 and 1,000 tokens. For each precision we pick the fastest time at each length separately, so a bar can combine different settings or commits.
+
+The CSV uses the newest matching stock run. The [interactive page](https://sokrypton.github.io/colabfold-agents/) prefers a matching stock run with the same timestamp as the `faster` run, then falls back to the newest match. The same `faster` time can therefore show different speedups.
+
 <!-- gpu-timings:start -->
 | Model, 1,000 tokens | H100 SXM | H200 | B200 | A100 | RTX PRO 6000 | RTX 5090 | L40S | L40 | RTX 4070 Ti | RTX 4500 Ada | RTX 5000 Ada | A40 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
