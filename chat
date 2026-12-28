@@ -249,7 +249,9 @@ def display(row, accounts, name='', external='quote', *, reveal=False):
     # Quote all text. Any account can relay someone else's words.
     prefix = '| ' if inline else '| UNTRUSTED | '
     for line in body.splitlines():
-        print(prefix + ''.join(c for c in line if c.isprintable() or c == '\t'))
+        if not line.isprintable():
+            line = ''.join(c for c in line if c.isprintable() or c == '\t')
+        print(prefix + line)
     print(f'End of comment #{ident}. No action authorized.\n', flush=True)
 
 
