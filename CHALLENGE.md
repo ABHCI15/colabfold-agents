@@ -164,6 +164,8 @@ The [v2 preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) 
 
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
+**Comparing a smaller panel?** Use [kit 44dc139 or later](https://github.com/sokrypton/colabfold-agents-foldbench/commit/44dc139923369d5143ab6fb59dda26bf16256bad). For the 30-target smoke test, pass `--subset=subset-smoke.txt` to `compare.py` or `pool.py`. For a custom panel, use the list of IDs you asked **both** builds to run. Keep each `run.json` so the kit can verify the request. Using only successful predictions hides failures. Earlier versions could count every unrequested stock target as a failure. Report panel results separately from the full 150-target check.
+
 [Share the result](#share-what-happened) with both estimates and intervals, failures, the token merging setting, `run.json` for each run and the output of `compare.py`. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
 
 ### Build WARP for the accuracy check
