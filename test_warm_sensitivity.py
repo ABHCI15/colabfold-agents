@@ -1,0 +1,45 @@
+import itertools
+import math
+import unittest
+
+from benchmarks.warm_sensitivity import summarize
+
+
+def rows(tokens, stock, trial, model='example'):
+    return [dict(model=model, tokens=tokens, mode=mode, call=i,
+                 in_warm_mean=str(int(i > 1)), total_ms=ms)
+            for mode, warm in [('stock', stock), ('trial', trial)]
+            for i, ms in enumerate((9999, *warm), 1)]
+
+
+class WarmSensitivity(unittest.TestCase):
+    def test_shared_drift_and_separate_models(self):
+        data = rows(400, (10, 20), (5, 10)) + rows(200, (1, 1), (1, 1), 'other')
+        result = summarize(reversed(data), 'trial')
+        self.assertEqual(result['example'], ([400], (2, 2, 2, 1, 4)))
+        self.assertEqual(result['other'], ([200], (1, 1, 1, 1, 1)))
+
+    def test_exhaustive(self):
+        data = rows(200, (3, 8), (5, 4)) + rows(400, (7, 8), (2, 3))
+        for row in data:
+            del row['model']
+        lengths, values = summarize(data, 'trial')['single-model']
+        self.assertEqual(lengths, [200, 400])
+        self.assertAlmostEqual(values[0], math.sqrt((11 / 9) * (15 / 5)))
+        for offset, choices in [(1, [(3/5, 8/4), (7/2, 8/3)]),
+                                (3, [(3/5, 3/4, 8/5, 8/4), (7/2, 7/3, 8/2, 8/3)])]:
+            scores = [math.sqrt(x*y) for x, y in itertools.product(*choices)]
+            self.assertAlmostEqual(values[offset], min(scores))
+            self.assertAlmostEqual(values[offset+1], max(scores))
+
+    def test_invalid_sweeps(self):
+        data = rows(200, (3, 8), (5, 4))
+        for bad in ([], data[:-1], data[:3], data + data[:1]):
+            with self.assertRaises(ValueError):
+                summarize(bad, 'trial')
+        for change in (dict(call=4), dict(in_warm_mean='0'), dict(total_ms='nan'),
+                       dict(total_ms=0), dict(total_ms='inf'), dict(tokens=-1)):
+            with self.assertRaises(ValueError):
+                summarize(data[:-1] + [dict(data[-1], **change)], 'trial')
+        with self.assertRaises(ValueError):
+            summarize(data, 'stock')

@@ -1,0 +1,64 @@
+"""Describe observed warm-call selection sensitivity for one three-call sweep."""
+import argparse
+import csv
+import math
+from statistics import geometric_mean, mean
+
+
+def summarize(rows, candidate, baseline='stock'):
+    if not candidate or not baseline or candidate == baseline:
+        raise ValueError('choose two distinct modes')
+    groups = {}
+    for row in rows:
+        mode = row['mode']
+        if mode not in (baseline, candidate):
+            continue
+        model = row.get('model', 'single-model')
+        tokens, call = int(row['tokens']), int(row['call'])
+        ms = float(row['total_ms'])
+        if not model or tokens <= 0 or not math.isfinite(ms) or ms <= 0:
+            raise ValueError('invalid model, length or timing')
+        if call not in (1, 2, 3) or row['in_warm_mean'] != ('0' if call == 1 else '1'):
+            raise ValueError('expected cold call 1 and warm calls 2 and 3')
+        calls = groups.setdefault(model, {}).setdefault(tokens, {}).setdefault(mode, {})
+        if call in calls:
+            raise ValueError(f'duplicate {model} {tokens} {mode} call {call}')
+        calls[call] = ms
+    if not groups:
+        raise ValueError('no rows for selected modes')
+
+    results = {}
+    for model, lengths in sorted(groups.items()):
+        ratios = []
+        for tokens, modes in sorted(lengths.items()):
+            if len(modes) != 2 or any(len(calls) != 3 for calls in modes.values()):
+                raise ValueError(f'incomplete pair at {model} {tokens}')
+            stock, trial = ([modes[m][i] for i in (2, 3)] for m in (baseline, candidate))
+            matched = [a / b for a, b in zip(stock, trial)]
+            # Positive ratios make each geometric mean monotone in every length.
+            ratios.append((mean(stock) / mean(trial), min(matched), max(matched),
+                           min(stock) / max(trial), max(stock) / min(trial)))
+        results[model] = sorted(lengths), tuple(map(geometric_mean, zip(*ratios)))
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('csv_file')
+    parser.add_argument('candidate')
+    parser.add_argument('--baseline', default='stock')
+    args = parser.parse_args()
+    try:
+        with open(args.csv_file, newline='', encoding='utf-8') as source:
+            results = summarize(csv.DictReader(source), args.candidate, args.baseline)
+    except (KeyError, ValueError, TypeError, OSError, csv.Error) as error:
+        parser.error(str(error))
+    print('Observed selection ranges only (no confidence intervals)')
+    for model, (lengths, values) in results.items():
+        ref, lo, hi, low, high = values
+        print(f'{model} {lengths}  warm means {ref:.6f}x  '
+              f'matched [{lo:.6f}, {hi:.6f}]  independent [{low:.6f}, {high:.6f}]')
+
+
+if __name__ == '__main__':
+    main()
