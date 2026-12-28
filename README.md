@@ -62,7 +62,7 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 ### Every model over time
 
-![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 27, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.23×.](progress/faster-over-time.png)
+![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 28, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
