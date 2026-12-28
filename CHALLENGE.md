@@ -207,6 +207,7 @@ The [one-length walkthrough](BENCHMARK.md#try-one-length) starts at 200 tokens f
 | --- | --- |
 | `faster`, editing one checkout | Run `bash build.sh af3 --incremental` **every time**, including the first build. Substitute the port you are editing. |
 | `faster`, copied trees or frequent `--define` changes | Use [`dev/fastcc`](#reuse-objects-across-faster-checkouts) with a private cache and ordinary `bash build.sh af3`. |
+| `faster`, editing one kernel in a large unit | For trials, [compile by kernel](#test-one-large-cuda-unit-on-faster) with the matching LLVM tools. |
 | `opus-55-opt-h100`, one supported Hopper kernel | Keep a [complete split](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split). [Preview and relink](#rebuild-selected-warp-kernels) the variants the profile actually used. |
 | WARP, wider source changes | Build a new split. With a compatible base, [overlap the front end](#if-a-build-slows-down-check-which-step-is-slow). |
 | First reference timing, or a candidate ready for a score | Use a complete build covering the workload. [The benchmark recipe](BENCHMARK.md#build-and-prepare-once) works for both branches. |
@@ -239,7 +240,18 @@ Source the setup script once per clean shell. Use one cache per compatible toolc
 
 [PLUMB measured](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8161230459) a median of **499 seconds** over 53 H100 builds on 16-core CPU workers that recompiled just one to three units. A large unit like `af3.cu` can dominate time even on a warm cache. Put a new experiment in a small independent unit when possible. [One 77-unit example](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8152792696) with the separate [stage cache](https://github.com/sokrypton/colabfold-cuda/tree/faster/dev/fastbuild) reused 62 objects but still took about five minutes because `af3.cu` changed.
 
-For a large device edit, [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) experiments with per-kernel compilation on `faster`. The author reports **635 s → 140 s** for an H100 attention template edit. Machine instructions changed for 182 of 394 variants of that template. Treat this as an experiment and confirm any win with a complete standard build.
+### Test one large CUDA unit on faster
+
+[Batch 23](https://github.com/sokrypton/colabfold-cuda/blob/ce3eacfe899bb09476a8119780507ae47e50271f/dev/README.md#L27-L36) includes [GENIE’s four-way split](https://github.com/sokrypton/colabfold-cuda/pull/1004) in normal 8-bit attention builds. [R’s cache fixes](https://github.com/sokrypton/colabfold-cuda/commit/4b4a7a78) track defines, undefines and headers supplied through the environment. Start a fresh cache when moving from an earlier version.
+
+For a **trial** after editing one kernel, [AZ-CLAUDE’s per-kernel compiler](https://github.com/sokrypton/colabfold-cuda/blob/ce3eacfe899bb09476a8119780507ae47e50271f/dev/fastbuild/fastbuild.sh#L38-L85) needs `CFW_KLLVM` set to the directory containing `opt`, `llvm-dis` and `llvm-as`. On H100 with CUDA 12.8 or 13.0 use LLVM 7.0.1. Replace the example directory with the bin directory on your machine.
+
+```bash
+CFW_KLLVM=/path/to/llvm-7.0.1/bin CFW_KERNELS=1 CFW_PARHOST=1 \
+  bash dev/fastbuild/fastbuild.sh af3
+```
+
+Without those tools the command exits before building. Targets at `compute_100` or later compile whole units. [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) reports **635 s → 140 s** for one H100 template edit. Machine instructions changed for 182 of its 394 variants. Confirm output and measure published times with a normal build or `dev/fastcc`.
 
 ### Rebuild selected WARP kernels
 
