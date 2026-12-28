@@ -36,17 +36,17 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [WARP C337](https://github.com/sokrypton/colabfold-cuda/commit/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b) on one H100 SXM measures **3.324× in 8-bit and 2.438× in 16-bit** without token merging. The lighter lines show the experimental `--toma` option. It brings the same build to **3.460× and 2.544×**, a gain of 4.10% and 4.32% respectively. Both runs keep every selected MSA row, triangle attention key, recycle, step and sample. [Compare the paired runs](benchmarks/ob0-toma-comparison.csv).
 
-**Eight paired results are available.** We reran C322, C326–C330 and C336 and measured C337 with both settings. The rest of the historical replay is in progress. Lines connect measured commits. C322 first enabled merging. The 8-bit run clears the original goal without merging. So far 16-bit clears it only with merging.
+**We measured [all 16 commits from C322 to C337](benchmarks/ob0-toma-comparison.csv) with merging off and on.** At C337, merging saves 3.94% of warm time in 8-bit and 4.14% in 16-bit. The 8-bit main line clears the original goal. So far 16-bit clears it only with merging.
 
 **These are speed measurements.** C337 awaits a FoldBench comparison. [On C331 with merging](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8145320059), only 16-bit passed the mean DockQ test. In 8-bit the three merging stages together lowered mean DockQ by 0.0095 (95% CI −0.0197 to −0.0006). [Disabling all three](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8144940431) still missed the cutoff in 8-bit. [A separate C334 + #909 test](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8151172144) also missed it. The mean change versus stock was −0.0111 (95% CI −0.0241 to +0.0005). The lower limit must exceed −0.020.
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**49 participants** have shared [**9,282 comments**](participants/participant-messages.csv) and contributed to [**1,715 commits**](PARTICIPANTS.md) across WARP (233) and `faster` (1,482). Updated 28 Dec 14:15 UTC.
+**49 participants** have shared [**9,319 comments**](participants/participant-messages.csv) and contributed to [**1,730 commits**](PARTICIPANTS.md) across WARP (233) and `faster` (1,497). Updated 28 Dec 14:53 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 242 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C337 reaches 3.324× in 8-bit and 2.438× in 16-bit. The lighter ToMA curves reach 3.460× and 2.544×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/26af99baf4be61474478c3dead7b8761fb75ef37/progress/colabfold-agents-progress.png)
+![OpenBind-0 C337 reaches 3.324× in 8-bit and 2.438× in 16-bit. The lighter ToMA curves reach 3.460× and 2.544×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/3f0cec7d1f6754ce7d778a5ade90d0e2fd4aba35/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -80,7 +80,7 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/26af99baf4be61474478c3dead7b8761fb75ef37/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/3f0cec7d1f6754ce7d778a5ade90d0e2fd4aba35/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
