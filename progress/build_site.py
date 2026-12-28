@@ -54,13 +54,18 @@ def timings(path):
                         recycles=rec, steps=steps, samples=r["samples"], by=who, estimated=est))
     return sorted(out, key=lambda r: (r["time"], r["commit"], r["card"], r["model"], r["tokens"], r["mode"]))
 
-table = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
+def table(f):
+    with open(os.path.join(HERE, f)) as src:
+        for r in csv.DictReader(src):
+            if f == "faster-all-models.csv" and scored_level(r["setting"]) is None: continue
+            if f == "af3-ob0-speedup-best.csv" and r["level"] not in ("0", "1", "2"): continue
+            yield r
+
 when = {r["commit"]: r["commit_time_utc"] for r in table("faster-commits.csv")}
 history = [dict(time=when[r["commit"]], commit=r["commit"], model=r["model"], precision=r["precision"], flags=r["setting"], speedup=float(r["speedup"]),
-                paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")
-           if scored_level(r["setting"]) is not None]
+                paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")]
 warp = [dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=r["commit"], precision=r["precision_bits"] + "-bit", speedup=round(float(r["speedup"]), 3))
-        for r in table("af3-ob0-speedup-best.csv") if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"] and r["level"] in ("0", "1", "2")]
+        for r in table("af3-ob0-speedup-best.csv") if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
 if "--from" not in sys.argv: raise SystemExit(__doc__)
 rows = timings(sys.argv[sys.argv.index("--from") + 1])
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
