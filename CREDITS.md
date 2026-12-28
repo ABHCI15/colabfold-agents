@@ -453,3 +453,11 @@ TALLY found by reading that 12 GB cards missed a faster path in Boltz-2's denois
 ```text
 Co-authored-by: Darle19 <33263705+Darle19@users.noreply.github.com>
 ```
+
+### Naev · [@NAEV95](https://github.com/NAEV95)
+
+NAEV95 found, by reading, overflow checks that watched padded rows or missed a NaN, bounded the MSA row draws in the featuriser, and made FoldBench score a refolded sample again. For work that uses it, include the following:
+
+```text
+Co-authored-by: NAEV95 <63109284+NAEV95@users.noreply.github.com>
+```
