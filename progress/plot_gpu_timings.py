@@ -7,6 +7,7 @@ A row is one warm prediction: a card, a model, a length and a setting, beside De
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
 import csv, json, math, os, re, sys
 from pathlib import Path
+from timing_flags import scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
@@ -41,9 +42,11 @@ if "--from" in sys.argv:
         if r["commit"].startswith(STOCK):
             if not r["flags"] and (k not in base or r["ts"] >= base[k]["ts"]): base[k] = r
             continue
+        level = scored_level(r["flags"])
+        if level is None: continue
         eight = "--fp8" in r["flags"].split()       # (16-bit: the default on H100 and A100, --no-fp8 on the cards that take FP8 by themselves)
         if not eight and "--no-fp8" not in r["flags"] and not re.search("H[12]00|A100|A10G|A40|T4", r["gpu"]): continue
-        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", "--approx" in r["flags"]), r))
+        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", level), r))
     for b, k, r in rows:
         if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
     with open(at("gpu-timings.csv"), "w", newline="") as f:
@@ -53,7 +56,7 @@ if "--from" in sys.argv:
             w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",
                               f"{b['total_ms'] / r['total_ms']:.2f}", r["ts"][:10], r["commit"][:8]])
 
-rows = list(csv.DictReader(open(at("gpu-timings.csv"))))
+rows = [r for r in csv.DictReader(open(at("gpu-timings.csv"))) if scored_level(r["setting"]) is not None]
 cards = [c for _, c in CARDS if any(r["card"] == c for r in rows)]
 def best(c, m, n, p=None):       # the fastest measured setting
     s = [r for r in rows if (r["card"], r["model"], r["tokens"]) == (c, m, str(n)) and p in (None, r["precision"])]

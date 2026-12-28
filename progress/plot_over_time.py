@@ -1,6 +1,7 @@
 """Draw faster-over-time.png from faster-all-models.csv: python3 progress/plot_over_time.py (needs matplotlib).
 One panel per model, a point per timed commit of `faster` at the time of that commit. Add each new commit to faster-commits.csv."""
 import csv, os
+from timing_flags import scored_level
 from datetime import datetime, timedelta
 import matplotlib
 matplotlib.use("Agg")
@@ -15,6 +16,7 @@ read = lambda f: list(csv.DictReader(open(os.path.join(HERE, f))))
 when = {r["commit"]: datetime.strptime(r["commit_time_utc"], "%Y-%m-%dT%H:%M:%SZ") for r in read("faster-commits.csv")}
 series, paper = {}, {}
 for r in read("faster-all-models.csv"):
+    if scored_level(r["setting"]) is None: continue
     k = (r["model"], r["precision"])
     series.setdefault(k, []).append((when[r["commit"]], float(r["speedup"]), r["accuracy"] == "pass", r["commit"]))
     if r["paper"]: paper[k] = float(r["paper"])

@@ -80,7 +80,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <details class="soft small" open><summary>How to read these numbers</summary>
 <ul>
 <li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
-<li>“Approx” is <code>--approx</code>: faster arithmetic that can change the result slightly. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
+<li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
 <li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
 <li>Stock was heavily optimized for the A100, so gains there are smaller.</li>
 <li>Stock ESMFold2 folds one sample. Its five-sample time is an estimate: its own time plus four more samplers and confidence heads.</li>
@@ -92,7 +92,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <script>
 "use strict";
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], NS = "http://www.w3.org/2000/svg";
-const COLOR = {"8-bit": "var(--p8)", "16-bit": "var(--p16)"}, MODES = ["16-bit", "16-bit approx", "8-bit", "8-bit approx"], prec = m => m.split(" ")[0];
+const COLOR = {"8-bit": "var(--p8)", "16-bit": "var(--p16)"}, MODES = ["16-bit", "16-bit approx", "16-bit approx=2", "8-bit", "8-bit approx", "8-bit approx=2"], prec = m => m.split(" ")[0];
 const S = {m: "OpenBind-0", c: "H100 SXM", p: "8-bit", u: "speedup", n: 1000, all: false, every: false, sort: "time", down: true};
 let D, NOW;                                              // (NOW: the newest row of each card, model, mode and length)
 const x2 = v => v.toFixed(2) + "×", num = n => n.toLocaleString("en-US"), sec = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
@@ -106,13 +106,19 @@ function hover(e, text) {
   e.addEventListener("pointerenter", show); e.addEventListener("pointermove", show); e.addEventListener("pointerleave", () => tip.hidden = true); return e;
 }
 addEventListener("scroll", () => tip.hidden = true, {passive: true});
+function scoredLevel(flags) {
+  const flag = flags.split(/\s+/).reverse().find(f => f === "--approx" || f.startsWith("--approx="));
+  if (!flag) return 0;
+  return flag === "--approx" ? 1 : ["0", "1", "2"].indexOf(flag.slice("--approx=".length));
+}
 const at = (c, m, mode, n) => NOW.get([c, m, mode, n].join("|"));
 const lengths = (c, m) => [...new Set(D.timings.filter(r => r.card === c && r.model === m).map(r => r.tokens))].sort((a, b) => a - b);
-// one setting for all the lengths: the faster of a precision's two over the lengths asked for
+// one setting for all the lengths: the fastest mode of a precision over the lengths asked for
 function best(c, m, p, want) {
   // (on the H100, the setting the published charts use)
   const said = c === "H100 SXM" && D.history.filter(r => r.model === m && r.precision === p).pop(); let top = null;
-  for (const mode of said ? [p + (said.flags.includes("--approx") ? " approx" : "")] : [p, p + " approx"]) {
+  const suffix = said && ["", " approx", " approx=2"][scoredLevel(said.flags)];
+  for (const mode of said ? [p + suffix] : MODES.filter(m => prec(m) === p)) {
     const r = want.map(n => at(c, m, mode, n)).filter(Boolean); if (!r.length) continue;
     const v = geo(r.map(q => q.speedup)); if (!top || r.length > top.rows.length || (r.length === top.rows.length && v > top.v)) top = {v, rows: r, mode};
   }
@@ -192,9 +198,9 @@ function byLength() {
   const y = r => S.u === "speedup" ? r.speedup : r.seconds, say = v => S.u === "speedup" ? x2(v) : sec(v) + " s";
   if (S.u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
   for (const mode of MODES) {
-    const r = ns.map(n => at(S.c, S.m, mode, n)).filter(Boolean); if (!r.length) continue; const ap = mode.endsWith("approx");
-    series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash: ap ? null : "1.5 4", label: say(y(r[r.length - 1]))});
-    k.push([swatch(COLOR[prec(mode)], ap ? null : "1.5 4"), mode]);
+    const r = ns.map(n => at(S.c, S.m, mode, n)).filter(Boolean); if (!r.length) continue; const dash = mode.endsWith("approx=2") ? "6 3" : mode.endsWith("approx") ? null : "1.5 4";
+    series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash, label: say(y(r[r.length - 1]))});
+    k.push([swatch(COLOR[prec(mode)], dash), mode]);
   }
   const all = series.flatMap(q => q.pts.map(p => p[1])), lo = Math.min(...all), pad = ns.length < 2 ? 100 : 0;
   lines(box, {series, x: [ns[0] - pad, ns[ns.length - 1] + pad], y0: S.u === "speedup" ? (lo < 1 ? Math.floor(lo * 10) / 10 : 1) : 0, ticks: ns.map(n => [n, num(n)]), fmt: (v, q) => axis(v, q) + (S.u === "speedup" ? "×" : ""), right: 64});
@@ -259,7 +265,10 @@ function fromLink() {
   if (COLOR[q.get("precision")]) S.p = q.get("precision"); if (["speedup", "seconds"].includes(q.get("unit"))) S.u = q.get("unit"); if (+q.get("tokens")) S.n = +q.get("tokens");
 }
 fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
-  D = d; NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
+  D = d;
+  D.timings = D.timings.filter(r => scoredLevel(r.flags) >= 0);
+  D.history = D.history.filter(r => scoredLevel(r.flags) >= 0);
+  NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
   D.history.sort((a, b) => a.time < b.time ? -1 : 1); $("#updated").textContent = `Updated ${new Date(D.updated).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}.`;
   $("#model").append(...D.models.map(m => new Option(m))); $("#card").append(...D.cards.map(c => new Option(c)));
   $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = e => set({n: +e.target.value});
