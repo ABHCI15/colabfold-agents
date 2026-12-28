@@ -14,6 +14,7 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 | L40, `faster` at `8a055246` | [Report](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112777857) · [Follow-up](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8115234488) | [Calls](bench7-faster-8a055246-l40-calls.csv) |
 | L40, Chai-1 and Mol-1, `faster` at `07388554` | [Chai-1 report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8116860728) · [Mol-1 report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8119251907) | [Chai-1 calls](l40-chai1-faster-07388554-calls.csv) · [Mol-1 calls](l40-mol1-faster-07388554-calls.csv) |
 | L40, seven models, `faster` at `3d263bf5` | [Report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8129833150) | [Calls](l40-seven-models-faster-3d263bf5-calls.csv) · [Run-log rows](l40-seven-models-faster-3d263bf5-runs.jsonl) |
+| A30, seven models, `faster` at `7dc7a54c` | [Report](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141731885) | [Run-log rows](a30-seven-models-faster-7dc7a54c-runs.jsonl) |
 
 For checks beyond the seven scored lengths, see the [C232](../lengths/c232/README.md) and [C234](../lengths/c234/README.md) reports.
 
