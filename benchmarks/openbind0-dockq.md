@@ -1,37 +1,43 @@
-# OpenBind-0 DockQ checks for C338–C341
+# OpenBind-0 DockQ checks for C338–C342
 
-[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
+[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
-**The 8-bit settings of C340 and C341 clear the mean DockQ criterion on these targets.** The lower bound for the share of acceptable interfaces is still below −2 percentage points. These results cover runs with token merging off. The 16-bit and ToMA runs need their own comparisons.
+**Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. These comparisons exclude token merging. The experimental `--toma` timings need their own accuracy checks.
 
 ## Change from December 8 stock
 
 The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets and six seeds.
 
-| 8-bit setting | Mean DockQ change | 95% interval | Acceptable share change | 95% interval, points |
+| Setting without merging | Mean DockQ change | 95% interval | Acceptable share change | 95% interval, points |
 |---|---:|---:|---:|---:|
-| [C338](https://github.com/sokrypton/colabfold-cuda/commit/db395fe161816443d264b41c33e1cc0b95690ade) | −0.01799 | −0.03174 to −0.00580 | −0.51 pp | −2.85 to +1.77 |
-| [C339](https://github.com/sokrypton/colabfold-cuda/commit/eb4dd7775c1c2abffcbb19d1370d5aaf7bdb5410) | −0.00825 | −0.02264 to +0.00579 | −0.63 pp | −3.65 to +2.80 |
-| [C340](https://github.com/sokrypton/colabfold-cuda/commit/09bc0a5e076c46caa84e01bfad40542d6485b567) | −0.00157 | −0.01433 to +0.01154 | +0.38 pp | −2.26 to +3.81 |
-| [C341](https://github.com/sokrypton/colabfold-cuda/commit/24f9759d5b273ff00e041b519418ae3a0849a0cb) | −0.00136 | −0.01438 to +0.01194 | +0.51 pp | −2.17 to +3.91 |
+| 8-bit [C338](https://github.com/sokrypton/colabfold-cuda/commit/db395fe161816443d264b41c33e1cc0b95690ade) | −0.01799 | −0.03174 to −0.00580 | −0.51 pp | −2.85 to +1.77 |
+| 8-bit [C339](https://github.com/sokrypton/colabfold-cuda/commit/eb4dd7775c1c2abffcbb19d1370d5aaf7bdb5410) | −0.00825 | −0.02264 to +0.00579 | −0.63 pp | −3.65 to +2.80 |
+| 8-bit [C340](https://github.com/sokrypton/colabfold-cuda/commit/09bc0a5e076c46caa84e01bfad40542d6485b567) | −0.00157 | −0.01433 to +0.01154 | +0.38 pp | −2.26 to +3.81 |
+| 8-bit [C341](https://github.com/sokrypton/colabfold-cuda/commit/24f9759d5b273ff00e041b519418ae3a0849a0cb) | −0.00136 | −0.01438 to +0.01194 | +0.51 pp | −2.17 to +3.91 |
+| 8-bit [C342](https://github.com/sokrypton/colabfold-cuda/commit/f223b2edfa886cc84d58ef20b382a0ace0e81198) | −0.00213 | −0.01529 to +0.01113 | +0.76 pp | −1.73 to +4.13 |
+| 16-bit main | +0.00080 | −0.00804 to +0.00944 | −0.13 pp | −1.87 to +1.57 |
 
 C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
+C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
+
 ## What the rows represent
 
-WARP screened the 88 interface targets in the [FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/f2bf13ce0fa9714649f9cf19d6c4bcddc56a549a). All runs used 10 recycles, 200 diffusion steps and five samples for each of seeds 50–55. The model ranking selected a single sample for each target, seed and build. Every interface of that prediction uses the selected sample, even if one of the other four would score better. Sample indices start at zero.
+WARP screened the 88 interface targets in the [FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829). All runs used 10 recycles, 200 diffusion steps and five samples for each of seeds 50–55. The model ranking selected a single sample for each target, seed and build. Every interface of that prediction uses the selected sample, even if one of the other four would score better. Sample indices start at zero.
 
-The stock column uses the [published reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/f2bf13ce0fa9714649f9cf19d6c4bcddc56a549a/reference) for [28175e1d](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560), default 16-bit on H100 SXM. WARP ran equivalent candidate settings on GH200 in 8-bit with `--approx=2`. The column names identify the corresponding changes on the timed branch. The timing chart uses separate H100 SXM runs. The hardware differs across the two accuracy arms, and these targets and seeds have informed tuning. Treat this as a development check. Use fresh seeds and the same GPU type for an independent test.
+The stock column uses the [published reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829/reference) for [28175e1d](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560), default 16-bit on H100 SXM. WARP ran equivalent candidate settings on GH200 with `--approx=2`, using `--no-fp8` for 16-bit. The column names identify the corresponding changes on the timed branch. The timing chart uses separate H100 SXM runs. The hardware differs across the two accuracy arms, and these targets and seeds have informed tuning. Treat this as a development check. Use fresh seeds and the same GPU type for an independent test.
 
-The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all five columns. The CSV files preserve the reference chain names, including suffixes. The `scorer` column in the first file identifies OpenStructure or DockQ v2.
+The `C342` column is the 8-bit accuracy run on C341 with both trunk trim settings at 2. C342 also reduces an unused warm-up pass, which gave the same outputs in our checks. The `main16` column uses the 16-bit path of a C338-based build with the later 8-bit query and key window. That window and C342’s trimming and warm-up changes apply only in 8-bit mode. The accuracy runs used equivalent settings and separate builds from the timed H100 runs.
+
+The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all seven columns. The CSV files preserve the reference chain names, including suffixes. The `scorer` column in the first file identifies OpenStructure or DockQ v2.
 
 | Coverage | Interface and seed rows | Treatment |
 |---|---:|---|
-| `paired` | 792 | All five columns scored. Use these for comparisons with stock. |
+| `paired` | 792 | All seven columns scored. Use these for comparisons with stock. |
 | `candidate_only` | 18 | Stock did not fold 8x5v. Include its three interfaces only when comparing two candidates. |
 | `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Keep sample indices and leave scores blank. |
 
-That accounts for all 139 requested DockQ interfaces across six seeds. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/f2bf13ce0fa9714649f9cf19d6c4bcddc56a549a/compare.py). It also handles missing candidate scores.
+That accounts for all 139 requested DockQ interfaces across six seeds. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/69b8fde8825e7d89fa8ba16f299d22e9b3286829/compare.py). It also handles missing candidate scores.
 
 ## Reproduce the estimates
 
@@ -49,13 +55,14 @@ with open("benchmarks/ob0-dockq-c338-c340.csv", newline="") as stream:
 def key(r):
     return r["target"], r["chain_1"], r["chain_2"], int(r["seed"])
 
-with open("benchmarks/ob0-dockq-c341.csv", newline="") as stream:
-    extra = list(csv.DictReader(stream))
-by_key = {key(r): r for r in extra}
 keys = [key(r) for r in rows]
-assert len(by_key) == len(extra) and set(by_key) == set(keys)
-for r in rows:
-    r.update(by_key[key(r)])
+for name in ("c341", "c342"):
+    with open(f"benchmarks/ob0-dockq-{name}.csv", newline="") as stream:
+        extra = list(csv.DictReader(stream))
+    by_key = {key(r): r for r in extra}
+    assert len(by_key) == len(extra) and set(by_key) == set(keys)
+    for r in rows:
+        r.update(by_key[key(r)])
 assert len(keys) == len(set(keys)) == 834
 assert Counter(r["coverage"] for r in rows) == {
     "paired": 792, "candidate_only": 18, "unscored": 24
@@ -64,7 +71,8 @@ assert all({k[3] for k in keys if k[:3] == pair} == set(range(50, 56))
            for pair in {k[:3] for k in keys})
 for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
                   ("C338", "C339"), ("C339", "C340"), ("C338", "C340"),
-                  ("stock", "C341"), ("C340", "C341")]:
+                  ("stock", "C341"), ("C340", "C341"),
+                  ("stock", "C342"), ("C341", "C342"), ("stock", "main16")]:
     paired = [r for r in rows if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in rows)
     targets = sorted({r["target"] for r in paired})

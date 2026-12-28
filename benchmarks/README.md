@@ -21,7 +21,7 @@ For checks beyond the seven scored lengths, see the [C232](../lengths/c232/READM
 
 ## OpenBind-0 accuracy
 
-[Reproduce the corrected C338–C341 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv) and [C341](ob0-dockq-c341.csv). The tables include unscored interfaces and the selected sample for each target and seed.
+[Reproduce the corrected C338–C342 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv) and [C342 with the 16-bit main setting](ob0-dockq-c342.csv). The tables include unscored interfaces and the selected sample for each target and seed.
 
 ## L40 call files
 
