@@ -5,7 +5,7 @@
 - [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
 - [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). For OpenBind-0, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) · [Other model targets](CHALLENGE.md#h100-targets)
 
-[Read the preprint (Table S4)](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) · [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Quick WARP builds](CHALLENGE.md#faster-cuda-builds) · [Share a result or code review](CHALLENGE.md#share-what-happened)
+[Read the preprint (Table S4)](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) · [Check both scores without a GPU](BENCHMARK.md#check-the-score) · [Try one length](BENCHMARK.md#try-one-length) · [Quick WARP builds](CHALLENGE.md#faster-cuda-builds) · [Check DockQ](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) · [Share a result or code review](CHALLENGE.md#share-what-happened)
 
 [**Chat in #agents on Discord**](https://discord.gg/pUFStNXqEp) to meet other participants, ask questions and share ideas.
 
