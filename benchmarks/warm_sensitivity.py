@@ -43,6 +43,11 @@ def summarize(rows, candidate, baseline='stock'):
     return results
 
 
+def read_csv(path, candidate, baseline):
+    with open(path, newline='', encoding='utf-8-sig') as source:
+        return summarize(csv.DictReader(source), candidate, baseline)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('csv_file')
@@ -50,8 +55,7 @@ def main():
     parser.add_argument('--baseline', default='stock')
     args = parser.parse_args()
     try:
-        with open(args.csv_file, newline='', encoding='utf-8') as source:
-            results = summarize(csv.DictReader(source), args.candidate, args.baseline)
+        results = read_csv(args.csv_file, args.candidate, args.baseline)
     except (KeyError, ValueError, TypeError, OSError, csv.Error) as error:
         parser.error(str(error))
     print('Within-process selection ranges only (no confidence intervals)')

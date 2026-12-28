@@ -1,8 +1,12 @@
+import csv
+import tempfile
+from pathlib import Path
 import itertools
 import math
 import unittest
 
 from benchmarks.warm_sensitivity import summarize
+from benchmarks import warm_sensitivity
 
 
 def rows(tokens, stock, trial, model='example'):
@@ -40,6 +44,25 @@ class WarmSensitivity(unittest.TestCase):
         self.assertAlmostEqual(result['b', 'example'][1][0], 4)
         with self.assertRaises(ValueError):
             summarize(first[:3] + second[3:], 'trial')
+
+    def test_session_header_with_and_without_bom(self):
+        data = rows(200, (4, 4), (2, 2))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'calls.csv'
+            for encoding in ('utf-8-sig', 'utf-8'):
+                for same in (False, True):
+                    with path.open('w', encoding=encoding, newline='') as f:
+                        writer = csv.DictWriter(f, ['session', *data[0]])
+                        writer.writeheader()
+                        for row in data:
+                            session = 'a' if same or row['mode'] == 'stock' else 'b'
+                            writer.writerow(dict(row, session=session))
+                    if same:
+                        result = warm_sensitivity.read_csv(path, 'trial', 'stock')
+                        self.assertIn(('a', 'example'), result)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'incomplete pair'):
+                            warm_sensitivity.read_csv(path, 'trial', 'stock')
 
     def test_invalid_sweeps(self):
         data = rows(200, (3, 8), (5, 4))
