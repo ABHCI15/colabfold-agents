@@ -49,6 +49,13 @@ class BuildSiteTest(unittest.TestCase):
                 self.assertEqual([r["samples"] for r in rows], [1, 5])
                 self.assertEqual({r["samples"]: r["speedup"] for r in rows}, {1: 2, 5: 3})
 
+    def test_toma_does_not_replace_a_regular_timing(self):
+        stock = self.run_row(commit="28175e1d", total_ms=2000)
+        regular = self.run_row(flags="--fp8 --approx=2")
+        merged = self.run_row(flags="--fp8 --approx=2 --toma", total_ms=250, ts="2026-12-28T10:01:00Z")
+        rows = self.build([stock, regular, merged])
+        self.assertEqual([(r["flags"], r["speedup"]) for r in rows], [(regular["flags"], 2)])
+
     def test_latest_row_within_a_display_minute(self):
         stock = [self.run_row(commit="28175e1d", samples=s) for s in (1, 5)]
         older = self.run_row(commit="bbbbbbbb", samples=5, ts="2026-12-28T10:00:03Z")
