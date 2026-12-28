@@ -361,6 +361,21 @@ run_ob0_length "$first_length"
 
 Each mode should print three fold totals with **11 passes** and **200 steps × 5 samples**. Read the lines in order. Even if each line starts with `fold 1`, the last two are the warm calls. Use the [reported total](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3/src/af3.cu#L1884-L1887) in each line. Keep all outputs, including those from warm-up, for checking.
 
+### Check the alignment work
+
+[Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
+
+A line reporting the initial draw cannot show whether later blocks still use all the rows. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) introduced [a 256-row estimate](https://github.com/sokrypton/colabfold-cuda/blob/2223d14d2b5c54536e68ab26dc00dd0f6256b57b/af3/src/trunk.cuh#L948-L995) for later work starting on pass 2, counting from zero. Keep `AF3_MSA_LATE_S=0` on builds with this option. Report the actual switches used in each run. Runs that use the estimate belong in a separate experiment.
+
+To reproduce the conservative control on C330, set these variables in **both** candidate processes. They also turn off grouping of triangle keys, diffusion tokens, atoms and confidence tokens. These within-chain experiments are separate from the alignment rule.
+
+```bash
+export AF3_MSA_LATE_S=0
+export AF3_TRIA_KG=0 AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0
+```
+
+Keep the same precision and approximation flags as in the comparison. This is still a level 2 candidate. Use the original stock executable and stock defaults for the reference. [PLUMB’s FoldBench plan](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141471593) distinguishes the historical defaults from the five-switch control.
+
 ### Check the prepared inputs
 
 The example checks **four files per length** before timing and after each mode. Copy the whole directory between machines. The two model files alone can still produce output. [KITE found](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) that omitting the other files allowed two runs to agree while [all element labels read carbon](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337).
