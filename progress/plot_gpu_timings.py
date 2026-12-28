@@ -5,7 +5,7 @@
 
 A row is one warm prediction: a card, a model, a length and a setting, beside December 8 stock with its default settings on the same
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
-import csv, io, json, math, os, re, sys
+import csv, io, json, math, os, re, shutil, sys, tempfile
 from pathlib import Path
 from timing_flags import scored_level
 
@@ -115,12 +115,27 @@ table = [f"| Model, {n:,} tokens | " + " | ".join(cards) + " |", "|---|" + "---:
 table += [f"| {m} | " + " | ".join(cell(best(c, m, n)) for c in cards) + " |" for m in names[::-1]]
 commits = "; ".join(f"{c}: " + ", ".join(f"`{x}`" for x in sorted({r["commit"] for r in rows if r["card"] == c})) for c in cards)
 block = "\n".join(table) + f"\n\nMeasured up to {max(r['measured'] for r in rows)}. Commits: {commits}."
-# Retain any unrelated edits made while the chart was rendering.
-current = readme.read_text(encoding="utf-8")
-updated = with_table(current, block)
-if pending_csv is not None:
-    Path(at("gpu-timings.csv")).write_bytes(pending_csv.encode("utf-8"))
-Path(at("gpu-timings.png")).write_bytes(png.getvalue())
-if current != updated:
-    readme.write_text(updated, encoding="utf-8")
+# Stage all writes first. Replacement is atomic for each file separately.
+with tempfile.TemporaryDirectory(dir=readme.parent) as tmp:
+    outputs = {}
+    def stage(name):
+        path = Path(tmp) / name
+        outputs[path] = readme.with_name(name)
+        return path
+
+    if pending_csv is not None:
+        stage("gpu-timings.csv").write_bytes(pending_csv.encode("utf-8"))
+    stage("gpu-timings.png").write_bytes(png.getvalue())
+
+    # Retain unrelated edits made while the chart was rendering.
+    current = readme.read_text(encoding="utf-8")
+    updated = with_table(current, block)
+    if current != updated:
+        stage(readme.name).write_text(updated, encoding="utf-8")
+    for path, target in outputs.items():
+        if target.exists(): shutil.copymode(target, path)
+    if readme.read_text(encoding="utf-8") != current:
+        raise SystemExit(f"{readme} changed while staging the table. Please rerun.")
+    for path, target in outputs.items():
+        path.replace(target)
 print(block)
