@@ -369,10 +369,12 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 | Version | Main series | Experimental ToMA series |
 | --- | --- | --- |
-| C337 | `--approx=2` | `--approx=2 --toma` |
+| C337 onward | `--approx=2` | `--approx=2 --toma` |
 | C322–C336 | Use the historical controls below and set `AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0`. | Use the same historical controls and leave the three ToMA variables unset. |
 
 For **both** historical runs use `--approx=2` with `AF3_MSA_LATE_S=0 AF3_TRIA_KG=0`. This keeps all MSA rows and triangle keys even in builds whose original defaults reduced them. The experimental series follows the options available at each commit. Diffusion merging began at C322, changed from 2:1 to 4:1 at C325, and gained confidence merging at C327 and atom merging at C330. An enabled option may fall back at a short length. Level 3 stays outside both series. [Previously disabled token-merging ideas](CHALLENGE.md#what-can-change) can join the opt-in comparison once the candidate passes a DockQ test against stock. Record the exact variant and precision separately.
+
+Both C338 runs turn off [extra rounding in the 8-bit triangle contractions](https://github.com/sokrypton/colabfold-cuda/blob/db395fe161816443d264b41c33e1cc0b95690ade/af3/src/common.cuh#L3043-L3059). With `--toma`, C338 also lowers the [atom merging threshold](https://github.com/sokrypton/colabfold-cuda/blob/db395fe161816443d264b41c33e1cc0b95690ade/af3/src/atom_toma.cuh#L94-L105) from 256 to 128 Å and uses [groups of three in the confidence head](https://github.com/sokrypton/colabfold-cuda/blob/db395fe161816443d264b41c33e1cc0b95690ade/af3/src/common.cuh#L3419-L3430) from 577 tokens, keeping groups of two below that point. These settings are experimental. For accuracy tests, score each configuration against stock.
 
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
