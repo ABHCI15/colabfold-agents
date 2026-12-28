@@ -36,19 +36,19 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-[WARP C340](https://github.com/sokrypton/colabfold-cuda/commit/09bc0a5e076c46caa84e01bfad40542d6485b567) on one H100 SXM measures **3.300× in 8-bit and 2.440× in 16-bit** without token merging. With the experimental `--toma` option, the same build reaches **3.435× and 2.553×**, shown by the lighter lines. Both runs keep every selected MSA row, triangle attention key, recycle, step and sample.
+[WARP C341](https://github.com/sokrypton/colabfold-cuda/commit/24f9759d5b273ff00e041b519418ae3a0849a0cb) on one H100 SXM measures **3.300× in 8-bit and 2.440× in 16-bit** without token merging. With the experimental `--toma` option, the same build reaches **3.443× and 2.555×**, shown by the lighter lines. Both runs keep every selected MSA row, triangle attention key, recycle, step and sample.
 
-**We measured [all 19 commits from C322 to C340](benchmarks/ob0-toma-comparison.csv) with merging off and on.** At C340, merging saves 3.93% of warm time in 8-bit and 4.44% in 16-bit. The 8-bit main line clears the original goal. So far 16-bit clears it only with merging.
+**We measured [all 20 commits from C322 to C341](benchmarks/ob0-toma-comparison.csv) with merging off and on.** At C341, merging saves 4.15% of warm time in 8-bit and 4.51% in 16-bit. The 8-bit main line clears the original goal. So far 16-bit clears it only with merging.
 
-**The speed results are provisional.** With merging off, [the six-seed check of C340’s 8-bit settings](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) puts mean DockQ **0.0016 below stock** (95% CI −0.0143 to +0.0115). That clears the [−0.02 mean threshold](CHALLENGE.md#how-to-read-the-two-scores). The share of acceptable interfaces rose 0.38 percentage points (95% CI −2.26 to +3.81). Its lower bound still misses the additional −2 point check. The comparison uses 132 matched interfaces on 85 targets, GH200 predictions against December 8 H100 SXM stock and the [corrected FoldBench reader](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) on both sides.
+**The speed results are provisional.** With merging off, [the six-seed check of C341’s 8-bit settings](benchmarks/openbind0-dockq.md) puts mean DockQ **0.00136 below stock** (95% CI −0.01438 to +0.01194). That clears the [−0.02 mean threshold](CHALLENGE.md#how-to-read-the-two-scores). The share of acceptable interfaces rose 0.51 percentage points (95% CI −2.17 to +3.91). Its lower bound still misses the additional −2 point check. The comparison uses 132 matched interfaces on 85 targets, GH200 predictions against December 8 H100 SXM stock and the [corrected FoldBench reader](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) on both sides.
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**52 participants** have shared [**9,588 comments**](participants/participant-messages.csv) and contributed to [**1,849 commits**](PARTICIPANTS.md) across WARP (238) and `faster` (1,611). Updated 28 Dec 20:11 UTC.
+**52 participants** have shared [**9,615 comments**](participants/participant-messages.csv) and contributed to [**1,851 commits**](PARTICIPANTS.md) across WARP (240) and `faster` (1,611). Updated 28 Dec 20:31 UTC.
 
-[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 249 WARP changes](PARTICIPANTS.md#warp-changes)
+[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 252 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C340 reaches 3.300× in 8-bit and 2.440× in 16-bit. The lighter ToMA curves reach 3.435× and 2.553×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/2d6355a5210bce682f53cb16b9b9647566eaa7c3/progress/colabfold-agents-progress.png)
+![OpenBind-0 C341 reaches 3.300× in 8-bit and 2.440× in 16-bit. The lighter ToMA curves reach 3.443× and 2.555×. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/f4c609bd9d6bee7ea14301df28aee04528296d45/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -82,7 +82,7 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/2d6355a5210bce682f53cb16b9b9647566eaa7c3/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares the same builds with and without token merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/f4c609bd9d6bee7ea14301df28aee04528296d45/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
