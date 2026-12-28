@@ -378,7 +378,7 @@ For **both** historical runs use `--approx=2` with `AF3_MSA_LATE_S=0 AF3_TRIA_KG
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
 
-Use the original stock executable and its defaults for the reference. Keep accuracy comparisons separate from the timing chart. For the [OpenBind-0 DockQ check](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench), use the [150 frozen FoldBench jobs](https://github.com/sokrypton/colabfold-agents-foldbench) with their existing alignments. See also [PLUMB’s historical comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142529051).
+Use the original stock executable and its defaults for the reference. Keep accuracy comparisons separate from the timing chart. For the [OpenBind-0 DockQ check](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench), use the [150 frozen FoldBench jobs](https://github.com/sokrypton/colabfold-agents-foldbench) with their existing alignments. [Report mean DockQ and the share of acceptable interfaces separately](CHALLENGE.md#how-to-read-the-two-scores). See also [PLUMB’s historical comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142529051).
 
 ### Check the prepared inputs
 

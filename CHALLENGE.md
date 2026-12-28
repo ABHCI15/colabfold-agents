@@ -112,7 +112,7 @@ Compute the remaining cut in geometric mean runtime as `1 − measured speedup /
 ## What can change?
 
 * **Keep WARP chart submissions at levels 0–2.** Use `--approx=2` for the main comparison on [C337](https://github.com/sokrypton/colabfold-cuda/commit/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b) and add `--no-fp8` for 16-bit. Add `--toma` to test experimental token merging separately. Share [both measurements](BENCHMARK.md#check-the-alignment-work) on the same build. Label the accuracy evidence for each setting.
-* **Explore token merging.** [Previously disabled ideas are welcome](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8153119453). Credit the original idea and any follow-up work. Share exploratory results at any time. Before re-enabling a method on the lighter ToMA series, report a passing [FoldBench comparison](#check-openbind-0-accuracy-with-foldbench) against stock for that variant and precision.
+* **Explore token merging.** [Previously disabled ideas are welcome](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8153119453). Credit the original idea and any follow-up work. Share exploratory results at any time. Before bringing a disabled method back to the lighter ToMA series, show that the variant clears the [mean DockQ threshold](#how-to-read-the-two-scores) against stock for that precision. Report both scores and any substantial losses.
 * **Keep the full MSA on both tracks.** The main line keeps each token and triangle key separate. Current paired runs also keep every triangle key on the ToMA line. Triangle key merging remains experimental pending validation. MSA reduction and all level 3 runs stay [off both lines](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142864120), including on older builds.
 * **Keep every scheduled MSA row.** Use the model’s normal sampling and process every selected sequence separately throughout the multiple sequence alignment (MSA) blocks. Do not drop, cluster, pool or replace sequences with weighted representatives. The [full-alignment rule](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) applies even if the model initially draws every required row and reduces the set later. See [how to check the alignment work](BENCHMARK.md#check-the-alignment-work).
 * **Run the full prediction.** Use the same input and model weights. Run every scheduled recycle, diffusion step and sample, and produce all required outputs. No early exit, cached predictions or shortcuts based on the contents of a benchmark case.
@@ -143,12 +143,18 @@ The [101 MB download](https://github.com/sokrypton/colabfold-agents-foldbench/re
 2. [Fold](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold) all 150 targets with **10 recycles, 5 samples and 200 steps**. Use a separate run folder for each build, setting and seed. See the [WARP commands below](#build-warp-for-the-accuracy-check) or the [flags for other branches](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold).
 3. [Score](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) every scheduled run, then [compare](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) once. Report all failed targets, including out-of-memory cases. Keep tuning seeds separate from confirmation seeds. Do not add seeds or select a build after seeing the result.
 
-For full validation, **both** lower bounds of the paired 95% confidence intervals must clear the limits below. The comparison uses candidate minus stock and resamples whole targets with their seeds together.
+### How to read the two scores
 
-| Measure | Required lower bound |
-| --- | --- |
-| Mean DockQ | Above −0.02 |
-| Share of interfaces with DockQ ≥ 0.23 | Above −2 percentage points |
+**For WARP, the primary accuracy measure for each model is the change in mean DockQ against stock.** Report both scores and their paired 95% confidence intervals. Compute candidate minus stock and resample whole targets with their seeds together.
+
+| Measure | Lower bound | How WARP uses it |
+| --- | --- | --- |
+| Mean DockQ | Above −0.02 | Primary comparison for each model |
+| Share of interfaces with DockQ ≥ 0.23 | Above −2 percentage points | Additional check for changes near the acceptance threshold |
+
+The [public kit](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) gives a combined pass only when both checks clear their limits. If only the second check misses, report **mean DockQ cleared, share missed**. Inspect which targets changed. A wide interval alone can cause a miss. Keep the experimental timing visible and label any measured loss. Preserve the original verdict of each completed test.
+
+The [v2 preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) reports an OpenBind-0 8-bit package change of −0.5 percentage points in acceptable interfaces, with a 95% interval of −2.5 to +1.4 (Table S5, p. 162). That result would miss the extra check. Table S9 reports mean DockQ on a different subset. The [WARP comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8155550006) uses public inputs and a different sampling protocol.
 
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
