@@ -230,8 +230,8 @@ function stages() {
       other.map(q => `The ${q.mode} speedup uses a stock time of ${stock(q)}.`).join(" ")));
   }
 }
-const COLS = [["time", "Timed (UTC)"], ["commit", "Commit"], ["card", "Card"], ["model", "Model"], ["tokens", "Tokens"], ["mode", "Mode"], ["flags", "Flags"], ["speedup", "Speedup"], ["seconds", "Seconds"], ["stock", "Stock s"], ["trunk", "Trunk s"], ["diffusion", "Diffusion s"], ["confidence", "Confidence s"], ["recycles", "Recycles"], ["steps", "Steps"], ["samples", "Samples"], ["by", "By"]], LEFT = new Set(["time", "commit", "card", "model", "mode", "flags", "by"]);
-const val = (r, c) => ({trunk: r.stages[0], diffusion: r.stages[1], confidence: r.stages[2]})[c] ?? r[c] ?? null;
+const COLS = [["time", "Timed (UTC)"], ["commit", "Commit"], ["card", "Card"], ["model", "Model"], ["tokens", "Tokens"], ["mode", "Mode"], ["flags", "Flags"], ["speedup", "Speedup"], ["seconds", "Seconds"], ["stock", "Stock s"], ["trunk", "Trunk s"], ["diffusion", "Diffusion s"], ["confidence", "Confidence s"], ["recycles", "Recycles"], ["steps", "Steps"], ["samples", "Samples"], ["by", "By"], ["stock_estimated", "Stock estimated?"]], LEFT = new Set(["time", "commit", "card", "model", "mode", "flags", "by"]);
+const val = (r, c) => ({trunk: r.stages[0], diffusion: r.stages[1], confidence: r.stages[2], stock_estimated: r.estimated})[c] ?? r[c] ?? null;
 const chosen = () => D.timings.filter(r => S.every || (r.card === S.c && r.model === S.m)).sort((a, b) => { const p = val(a, S.sort), q = val(b, S.sort); const o = p === q ? a.tokens - b.tokens : p == null ? 1 : q == null ? -1 : (p < q ? -1 : 1) * (S.down ? -1 : 1); return o; });
 function rows() {
   const r = chosen(), cap = 400; $("#count").textContent = `${num(r.length)} timings of ${S.every ? "every model and card" : `${S.m} on ${S.c}`}${r.length > cap ? `, the first ${cap} shown; the CSV has them all` : ""}. Choose a column to sort.`;
