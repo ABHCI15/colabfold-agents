@@ -1,8 +1,8 @@
-# OpenBind-0 DockQ checks for C338–C340
+# OpenBind-0 DockQ checks for C338–C341
 
-[Download the paired scores](ob0-dockq-c338-c340.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
+[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
-**C340’s 8-bit settings clear the mean DockQ criterion on these targets.** The lower bound for the share of acceptable interfaces is still below −2 percentage points. These results cover runs with token merging off. The 16-bit and ToMA runs need their own comparisons.
+**The 8-bit settings of C340 and C341 clear the mean DockQ criterion on these targets.** The lower bound for the share of acceptable interfaces is still below −2 percentage points. These results cover runs with token merging off. The 16-bit and ToMA runs need their own comparisons.
 
 ## Change from December 8 stock
 
@@ -13,8 +13,9 @@ The intervals below are paired 95% confidence intervals. A positive change favor
 | [C338](https://github.com/sokrypton/colabfold-cuda/commit/db395fe161816443d264b41c33e1cc0b95690ade) | −0.01799 | −0.03174 to −0.00580 | −0.51 pp | −2.85 to +1.77 |
 | [C339](https://github.com/sokrypton/colabfold-cuda/commit/eb4dd7775c1c2abffcbb19d1370d5aaf7bdb5410) | −0.00825 | −0.02264 to +0.00579 | −0.63 pp | −3.65 to +2.80 |
 | [C340](https://github.com/sokrypton/colabfold-cuda/commit/09bc0a5e076c46caa84e01bfad40542d6485b567) | −0.00157 | −0.01433 to +0.01154 | +0.38 pp | −2.26 to +3.81 |
+| [C341](https://github.com/sokrypton/colabfold-cuda/commit/24f9759d5b273ff00e041b519418ae3a0849a0cb) | −0.00136 | −0.01438 to +0.01194 | +0.51 pp | −2.17 to +3.91 |
 
-C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
+C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
 ## What the rows represent
 
@@ -22,11 +23,11 @@ WARP screened the 88 interface targets in the [FoldBench kit](https://github.com
 
 The stock column uses the [published reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/f2bf13ce0fa9714649f9cf19d6c4bcddc56a549a/reference) for [28175e1d](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560), default 16-bit on H100 SXM. WARP ran equivalent candidate settings on GH200 in 8-bit with `--approx=2`. The column names identify the corresponding changes on the timed branch. The timing chart uses separate H100 SXM runs. The hardware differs across the two accuracy arms, and these targets and seeds have informed tuning. Treat this as a development check. Use fresh seeds and the same GPU type for an independent test.
 
-The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all four columns. The CSV preserves the reference chain names, including suffixes. The `scorer` column identifies OpenStructure or DockQ v2.
+The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all five columns. The CSV files preserve the reference chain names, including suffixes. The `scorer` column in the first file identifies OpenStructure or DockQ v2.
 
 | Coverage | Interface and seed rows | Treatment |
 |---|---:|---|
-| `paired` | 792 | All four columns scored. Use these for comparisons with stock. |
+| `paired` | 792 | All five columns scored. Use these for comparisons with stock. |
 | `candidate_only` | 18 | Stock did not fold 8x5v. Include its three interfaces only when comparing two candidates. |
 | `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Keep sample indices and leave scores blank. |
 
@@ -43,7 +44,16 @@ import numpy as np
 
 with open("benchmarks/ob0-dockq-c338-c340.csv", newline="") as stream:
     rows = list(csv.DictReader(stream))
-keys = [(r["target"], r["chain_1"], r["chain_2"], int(r["seed"])) for r in rows]
+def key(r):
+    return r["target"], r["chain_1"], r["chain_2"], int(r["seed"])
+
+with open("benchmarks/ob0-dockq-c341.csv", newline="") as stream:
+    extra = list(csv.DictReader(stream))
+by_key = {key(r): r for r in extra}
+keys = [key(r) for r in rows]
+assert len(by_key) == len(extra) and set(by_key) == set(keys)
+for r in rows:
+    r.update(by_key[key(r)])
 assert len(keys) == len(set(keys)) == 834
 assert Counter(r["coverage"] for r in rows) == {
     "paired": 792, "candidate_only": 18, "unscored": 24
@@ -51,7 +61,8 @@ assert Counter(r["coverage"] for r in rows) == {
 assert all({k[3] for k in keys if k[:3] == pair} == set(range(50, 56))
            for pair in {k[:3] for k in keys})
 for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
-                  ("C338", "C339"), ("C339", "C340"), ("C338", "C340")]:
+                  ("C338", "C339"), ("C339", "C340"), ("C338", "C340"),
+                  ("stock", "C341"), ("C340", "C341")]:
     paired = [r for r in rows if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in rows)
     targets = sorted({r["target"] for r in paired})
@@ -71,4 +82,4 @@ for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
         print(f"  {name} {point[i]:+.5f} [{low[i]:+.5f}, {high[i]:+.5f}]")
 ```
 
-The CSV contains the scores needed to recompute the intervals. To audit how structures are scored, see the [FoldBench evaluation tools and source credits](https://github.com/sokrypton/colabfold-agents-foldbench#sources-and-licences).
+The CSV files contain the scores needed to recompute the intervals. To audit how structures are scored, see the [FoldBench evaluation tools and source credits](https://github.com/sokrypton/colabfold-agents-foldbench#sources-and-licences).
