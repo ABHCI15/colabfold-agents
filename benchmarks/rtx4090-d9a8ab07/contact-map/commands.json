@@ -1,0 +1,112 @@
+{
+  "400-0-parent": [
+    "$CUDA_SOURCE/cf-af3",
+    "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/400/0-parent/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/0-parent/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/0-parent/f2.cif"
+  ],
+  "400-1-trial": [
+    "$BENCH_ROOT/contact-trial/cf-af3",
+    "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/400/1-trial/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/1-trial/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/1-trial/f2.cif"
+  ],
+  "400-2-trial": [
+    "$BENCH_ROOT/contact-trial/cf-af3",
+    "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/400/2-trial/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/2-trial/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/2-trial/f2.cif"
+  ],
+  "400-3-parent": [
+    "$CUDA_SOURCE/cf-af3",
+    "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/400/3-parent/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/3-parent/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/400/3-parent/f2.cif"
+  ],
+  "1000-0-parent": [
+    "$CUDA_SOURCE/cf-af3",
+    "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/1000/0-parent/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/0-parent/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/0-parent/f2.cif"
+  ],
+  "1000-1-trial": [
+    "$BENCH_ROOT/contact-trial/cf-af3",
+    "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2.cif"
+  ],
+  "1000-2-trial": [
+    "$BENCH_ROOT/contact-trial/cf-af3",
+    "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/1000/2-trial/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/2-trial/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/2-trial/f2.cif"
+  ],
+  "1000-3-parent": [
+    "$CUDA_SOURCE/cf-af3",
+    "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/1000/3-parent/f0.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/3-parent/f1.cif,$BENCH_ROOT/contact-results/20261228T181402Z/1000/3-parent/f2.cif"
+  ],
+  "profile-400": [
+    "$BENCH_ROOT/contact-trial/cf-af3",
+    "$BENCH_ROOT/inputs/400",
+    "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+    "--family=openbind0",
+    "--recycles=10",
+    "--samples=5",
+    "--steps=200",
+    "--seed=1",
+    "--fp8",
+    "--mem",
+    "--profile-trace=$BENCH_ROOT/contact-results/20261228T181402Z/profile-400/trace.csv",
+    "--out=$BENCH_ROOT/contact-results/20261228T181402Z/profile-400/f0.cif"
+  ]
+}

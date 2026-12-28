@@ -1,0 +1,3 @@
+# window 0, launches 61803, untimed 0, origin_ns 1798481911562928698
+window	start_ns	end_ns	dur_ns	device	context	stream	grid_x	grid_y	grid_z	block_x	block_y	block_z	graph	graph_node	kernel
+0	1383186663	1383231592	44929	0	1	17	256	1	1	128	1	1	0	0	void distogramContactFused64K<__nv_bfloat16>

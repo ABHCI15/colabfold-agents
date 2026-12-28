@@ -1,0 +1,31 @@
+{
+  "parent": {
+    "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+    "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+    "binary": "$CUDA_SOURCE/cf-af3",
+    "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+    "build_seconds": 416.9,
+    "command": [
+      "bash",
+      "build.sh",
+      "af3",
+      "--cuda-home=$BENCH_ROOT/cuda-12.8",
+      "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+    ]
+  },
+  "trial": {
+    "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+    "binary": "$BENCH_ROOT/contact-trial/cf-af3",
+    "command": [
+      "bash",
+      "build.sh",
+      "af3",
+      "--cuda-home=$BENCH_ROOT/cuda-12.8",
+      "--rpath=$BENCH_ROOT/cuda-12.8/lib",
+      "--define=LF_DISTO_CONTACT_FUSED=1"
+    ],
+    "sha256": "adfda8ed98999839f37aaf18b8862d858c8c47c7c2091cecebc0a1c6004fdea0",
+    "build_seconds": 421.83286885000007,
+    "attribution": "Existing AHMED/WARP/CODEX implementation; this experiment measures it on RTX 4090."
+  }
+}

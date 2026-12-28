@@ -1,0 +1,98 @@
+{
+  "400": {
+    "warm_ms": {
+      "parent": 2343.85,
+      "trial": 2343.6000000000004
+    },
+    "speedup": 1.00010667349377,
+    "all_sample_coordinates_and_plddt_identical": true,
+    "changed_call2_files": [
+      "f1_confidences.json",
+      "f1_sample0_confidences.json",
+      "f1_sample1_confidences.json",
+      "f1_sample2_confidences.json",
+      "f1_sample3_confidences.json",
+      "f1_sample4_confidences.json"
+    ],
+    "numeric_deltas": {
+      "f1_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      },
+      "f1_sample0_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      },
+      "f1_sample1_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      },
+      "f1_sample2_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      },
+      "f1_sample3_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      },
+      "f1_sample4_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.010000000000000009,
+        "mean_absolute_delta": 2.499999999999988e-07,
+        "changed_values": 4
+      }
+    }
+  },
+  "1000": {
+    "warm_ms": {
+      "parent": 12652.85,
+      "trial": 12671.925
+    },
+    "speedup": 0.9984947038433388,
+    "all_sample_coordinates_and_plddt_identical": true,
+    "changed_call2_files": [
+      "f1_confidences.json",
+      "f1_sample0_confidences.json",
+      "f1_sample1_confidences.json",
+      "f1_sample2_confidences.json",
+      "f1_sample3_confidences.json",
+      "f1_sample4_confidences.json"
+    ],
+    "numeric_deltas": {
+      "f1_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      },
+      "f1_sample0_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      },
+      "f1_sample1_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      },
+      "f1_sample2_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      },
+      "f1_sample3_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      },
+      "f1_sample4_confidences.json:contact_probs": {
+        "max_absolute_delta": 0.01,
+        "mean_absolute_delta": 5.99999999999998e-08,
+        "changed_values": 6
+      }
+    }
+  }
+}

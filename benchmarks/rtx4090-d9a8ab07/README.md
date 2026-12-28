@@ -4,6 +4,10 @@ Provisional measurements by **lucl13**, December 28, 2026. This report measures
 the repository's existing optimizations; it does not attribute their speedup to
 a new kernel from this contributor.
 
+A separate [ABBA experiment of the existing fused contact-map option](contact-map/README.md)
+found no useful speed improvement at 400 or 1,000 tokens. It is excluded from
+the scores and card entries below.
+
 ## OpenBind-0 Bench7
 
 Both builds completed all seven lengths on the same RTX 4090. The geometric
