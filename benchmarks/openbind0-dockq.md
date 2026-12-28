@@ -35,6 +35,8 @@ That accounts for all 139 requested DockQ interfaces across six seeds. The separ
 
 ## Reproduce the estimates
 
+**To compare the original run folders**, download [the 88 requested IDs](ob0-dockq-c338-c341-targets.txt) and add `--subset=ob0-dockq-c338-c341-targets.txt` to the kit’s `compare.py` command, adjusting the path as needed. Keep the full requested list in each `run.json`, including failed targets. The 150-target stock folders and 88-target candidate folders have different scopes. [Kit 69b8fde](https://github.com/sokrypton/colabfold-agents-foldbench/commit/69b8fde8825e7d89fa8ba16f299d22e9b3286829) reproduces all eight estimates and intervals below when both sides use the same 88 IDs. The standalone calculation below uses the published CSVs directly.
+
 Run this from the repository root with Python and NumPy. It checks row uniqueness and counts, then resamples whole targets 20,000 times. Each draw keeps all seeds and interfaces of a target together. Each matched interface and seed contributes equally to the mean. The share counts DockQ ≥ 0.23 and is expressed in percentage points.
 
 ```python

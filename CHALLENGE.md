@@ -164,7 +164,7 @@ The [v2 preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) 
 
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
-**Comparing a smaller panel?** Use [kit 44dc139 or later](https://github.com/sokrypton/colabfold-agents-foldbench/commit/44dc139923369d5143ab6fb59dda26bf16256bad). For the 30-target smoke test, pass `--subset=subset-smoke.txt` to `compare.py` or `pool.py`. For a custom panel, use the list of IDs you asked **both** builds to run. Keep each `run.json` so the kit can verify the request. Using only successful predictions hides failures. Earlier versions could count every unrequested stock target as a failure. Report panel results separately from the full 150-target check.
+**Comparing a smaller panel?** Use the [current kit](https://github.com/sokrypton/colabfold-agents-foldbench) with the [target and seed checks](https://github.com/sokrypton/colabfold-agents-foldbench/commit/69b8fde8825e7d89fa8ba16f299d22e9b3286829). For the 30-target smoke test, pass `--subset=subset-smoke.txt` to `compare.py` or `pool.py`. For the [WARP development check](benchmarks/openbind0-dockq.md), use [the 88 requested targets](benchmarks/ob0-dockq-c338-c341-targets.txt). Use a separate folder per seed and keep the original target list in each `run.json`. Counting only successful predictions hides failures. Earlier versions could count every unrequested stock target as a failure. Report panel results separately from the full 150-target check.
 
 [Share the result](#share-what-happened) with both estimates and intervals, failures, the token merging setting, `run.json` for each run and the output of `compare.py`. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
 
@@ -255,7 +255,9 @@ CFW_KLLVM=/path/to/llvm-7.0.1/bin CFW_KERNELS=1 CFW_PARHOST=1 \
   bash dev/fastbuild/fastbuild.sh af3
 ```
 
-Without those tools the command exits before building. Targets at `compute_100` or later compile whole units. [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) reports **635 s → 140 s** for one H100 template edit. Machine instructions changed for 182 of its 394 variants. Confirm output and measure published times with a normal build or `dev/fastcc`.
+Without those tools the command exits before building. Targets at `compute_100` or later compile whole units. [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) reports **635 s → 140 s** for one H100 template edit. Machine instructions changed for 182 of its 394 variants.
+
+[AZ-CLAUDE checked this build on H100 SXM](https://github.com/sokrypton/colabfold-cuda/pull/1003#issuecomment-8163846717). At `dc783849` on CUDA 12.8, all 32 tested combinations across four models gave the same output hashes as the plain build. The median runtime difference was +0.01%. This is evidence for that build and GPU. Confirm results on your own revision and use a normal build or `dev/fastcc` for published times.
 
 ### Rebuild selected WARP kernels
 
