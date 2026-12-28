@@ -1,0 +1,46 @@
+{
+  "model": "opendde",
+  "tokens": 1000,
+  "mode": "candidate",
+  "comparison": "call 1 versus call 2",
+  "samples": [
+    {
+      "sample": 0,
+      "unaligned_all_atom_rms_angstrom": 0.10488487504472752,
+      "max_atom_displacement_angstrom": 0.21612496385193455,
+      "aligned_ca_rmsd_angstrom": 0.024641071659220717,
+      "max_atom_plddt_delta": 0.0799999999999983
+    },
+    {
+      "sample": 1,
+      "unaligned_all_atom_rms_angstrom": 0.03430913103445451,
+      "max_atom_displacement_angstrom": 0.1537628043448747,
+      "aligned_ca_rmsd_angstrom": 0.0235867079746233,
+      "max_atom_plddt_delta": 0.07000000000000028
+    },
+    {
+      "sample": 2,
+      "unaligned_all_atom_rms_angstrom": 0.11296799787455586,
+      "max_atom_displacement_angstrom": 0.24390981940053327,
+      "aligned_ca_rmsd_angstrom": 0.04105639603600793,
+      "max_atom_plddt_delta": 0.12000000000000455
+    },
+    {
+      "sample": 3,
+      "unaligned_all_atom_rms_angstrom": 0.12434234188566465,
+      "max_atom_displacement_angstrom": 0.26985366404775596,
+      "aligned_ca_rmsd_angstrom": 0.021671194570665714,
+      "max_atom_plddt_delta": 0.07000000000000739
+    },
+    {
+      "sample": 4,
+      "unaligned_all_atom_rms_angstrom": 0.079824308597794,
+      "max_atom_displacement_angstrom": 0.16678129391511443,
+      "aligned_ca_rmsd_angstrom": 0.01856471841089838,
+      "max_atom_plddt_delta": 0.0799999999999983
+    }
+  ],
+  "warm_calls_2_and_3_identical": true,
+  "best_sample_all_calls": 1,
+  "note": "Cause not established. This comparison does not assess accuracy."
+}

@@ -1,0 +1,36 @@
+loaded 6224 entries in 0.7 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 256, single 384, msa 64; f16 path
+sampler: exponential/karras
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 90.37  pTM 0.5014  ranking 0.5014 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0_sample0.cif
+  seed 1 sample 1: mean pLDDT 90.44  pTM 0.5144  ranking 0.5144 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0_sample1.cif
+  seed 1 sample 2: mean pLDDT 90.56  pTM 0.5132  ranking 0.5132 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0_sample2.cif
+  seed 1 sample 3: mean pLDDT 90.52  pTM 0.5129  ranking 0.5129 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0_sample3.cif
+  seed 1 sample 4: mean pLDDT 90.50  pTM 0.4883  ranking 0.4883 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 90.44  pTM 0.5144  -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0.cif
+fold 1: trunk 30942.3 ms (11 passes), diffusion 2566.1 ms (200 steps x 5), confidence 1071.3 ms, total 34707.8 ms
+loaded 6224 entries in 35.6 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 256, single 384, msa 64; f16 path
+sampler: exponential/karras
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 90.37  pTM 0.5014  ranking 0.5014 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1_sample0.cif
+  seed 1 sample 1: mean pLDDT 90.44  pTM 0.5144  ranking 0.5144 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1_sample1.cif
+  seed 1 sample 2: mean pLDDT 90.56  pTM 0.5132  ranking 0.5132 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1_sample2.cif
+  seed 1 sample 3: mean pLDDT 90.52  pTM 0.5129  ranking 0.5129 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1_sample3.cif
+  seed 1 sample 4: mean pLDDT 90.50  pTM 0.4883  ranking 0.4883 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 90.44  pTM 0.5144  -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1.cif
+fold 1: trunk 30935.0 ms (11 passes), diffusion 2562.0 ms (200 steps x 5), confidence 1072.8 ms, total 34697.1 ms
+loaded 6224 entries in 70.4 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 256, single 384, msa 64; f16 path
+sampler: exponential/karras
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 90.37  pTM 0.5014  ranking 0.5014 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2_sample0.cif
+  seed 1 sample 1: mean pLDDT 90.44  pTM 0.5144  ranking 0.5144 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2_sample1.cif
+  seed 1 sample 2: mean pLDDT 90.56  pTM 0.5132  ranking 0.5132 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2_sample2.cif
+  seed 1 sample 3: mean pLDDT 90.52  pTM 0.5129  ranking 0.5129 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2_sample3.cif
+  seed 1 sample 4: mean pLDDT 90.50  pTM 0.4883  ranking 0.4883 -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2_sample4.cif
+  best: seed 1 sample 1
+mean pLDDT 90.44  pTM 0.5144  -> $BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2.cif
+fold 1: trunk 30988.8 ms (11 passes), diffusion 2564.8 ms (200 steps x 5), confidence 1074.1 ms, total 34753.8 ms
