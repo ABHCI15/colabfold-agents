@@ -11,12 +11,12 @@ from timing_flags import scored_level
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A30": "A30", "NVIDIA A40": "A40",
          "NVIDIA RTX PRO 6000 Blackwell Server Edition": "RTX PRO 6000 Server", "NVIDIA RTX PRO 6000 Blackwell": "RTX PRO 6000",
-         "NVIDIA GeForce RTX 5090": "RTX 5090", "NVIDIA L40S": "L40S", "NVIDIA L40": "L40", "NVIDIA L4": "L4", "NVIDIA RTX 5000 Ada Generation": "RTX 5000 Ada",
+         "NVIDIA GeForce RTX 5090": "RTX 5090", "NVIDIA GeForce RTX 3050": "RTX 3050 6 GB", "NVIDIA L40S": "L40S", "NVIDIA L40": "L40", "NVIDIA L4": "L4", "NVIDIA RTX 5000 Ada Generation": "RTX 5000 Ada",
          "NVIDIA RTX 4500 Ada Generation": "RTX 4500 Ada", "NVIDIA GeForce RTX 4070 Ti": "RTX 4070 Ti", "NVIDIA GeForce RTX 3090": "RTX 3090", "NVIDIA GeForce RTX 4090": "RTX 4090",
          "NVIDIA A10G": "A10G", "Tesla T4": "T4"}
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "chai1": "Chai-1", "mol1": "Mol-1", "opendde": "OpenDDE", "protenix2": "Protenix-2",
           "rosettafold3": "RosettaFold3", "intellifold2": "IntelliFold-2", "af2": "ColabFold (AlphaFold 2)", "ef2": "ESMFold2", "ef2-fast": "ESMFold2-Fast"}
-SIXTEEN = re.compile("H[12]00|A100|A30|A10G|A40|T4|3090")        # (cards that run in 16-bit unless asked: on the others the default is 8-bit)
+SIXTEEN = re.compile("H[12]00|A100|A30|A10G|A40|T4|3050|3090")        # (cards that run in 16-bit unless asked: on the others the default is 8-bit)
 
 def mode(r):
     level = scored_level(r["flags"])
