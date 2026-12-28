@@ -15,14 +15,14 @@ H100 SXM,Boltz-2,1000,16-bit,default,8.68,15.19,1.75,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,1000,16-bit,--approx,7.37,15.19,2.06,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,1000,8-bit,--fp8,6.65,15.19,2.28,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,1000,8-bit,--fp8 --approx,5.17,15.19,2.94,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,400,16-bit,default,0.75,1.43,1.91,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,400,16-bit,--approx,0.70,1.43,2.04,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,400,8-bit,--fp8,0.67,1.43,2.12,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx,0.56,1.43,2.56,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,1000,16-bit,default,4.87,9.38,1.93,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,1000,16-bit,--approx,4.14,9.38,2.26,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,1000,8-bit,--fp8,4.12,9.38,2.28,2026-12-28,aacfe7fc
-H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx,3.01,9.38,3.12,2026-12-28,aacfe7fc
+H100 SXM,RosettaFold3,400,16-bit,default,0.75,1.42,1.89,2026-12-28,7426011c
+H100 SXM,RosettaFold3,400,16-bit,--approx,0.70,1.42,2.04,2026-12-28,7426011c
+H100 SXM,RosettaFold3,400,8-bit,--fp8,0.67,1.42,2.12,2026-12-28,7426011c
+H100 SXM,RosettaFold3,400,8-bit,--fp8 --approx,0.56,1.42,2.55,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,16-bit,default,4.90,9.39,1.92,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,16-bit,--approx,3.97,9.39,2.37,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,8-bit,--fp8,4.13,9.39,2.27,2026-12-28,7426011c
+H100 SXM,RosettaFold3,1000,8-bit,--fp8 --approx,3.02,9.39,3.11,2026-12-28,7426011c
 H100 SXM,Chai-1,400,16-bit,default,2.02,4.59,2.28,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,400,16-bit,--approx,1.99,4.59,2.31,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,400,8-bit,--fp8,1.57,4.59,2.93,2026-12-28,aacfe7fc
@@ -39,14 +39,14 @@ H100 SXM,Protenix-2,1000,16-bit,default,12.40,20.40,1.64,2026-12-28,aacfe7fc
 H100 SXM,Protenix-2,1000,16-bit,--approx,11.13,20.40,1.83,2026-12-28,aacfe7fc
 H100 SXM,Protenix-2,1000,8-bit,--fp8,9.24,20.40,2.21,2026-12-28,aacfe7fc
 H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx,7.66,20.40,2.66,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,400,16-bit,default,3.66,5.75,1.57,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,400,16-bit,--approx,3.31,5.75,1.74,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,400,8-bit,--fp8,2.65,5.75,2.17,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,400,8-bit,--fp8 --approx,2.40,5.75,2.39,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,1000,16-bit,default,21.89,37.10,1.69,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,1000,16-bit,--approx,19.23,37.10,1.93,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,1000,8-bit,--fp8,16.30,37.10,2.28,2026-12-28,aacfe7fc
-H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx,13.69,37.10,2.71,2026-12-28,aacfe7fc
+H100 SXM,OpenDDE,400,16-bit,default,3.62,5.75,1.59,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,16-bit,--approx,3.30,5.75,1.74,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,8-bit,--fp8,2.64,5.75,2.17,2026-12-28,7426011c
+H100 SXM,OpenDDE,400,8-bit,--fp8 --approx,2.40,5.75,2.39,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,16-bit,default,21.81,37.17,1.70,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,16-bit,--approx,19.06,37.17,1.95,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,8-bit,--fp8,16.25,37.17,2.29,2026-12-28,7426011c
+H100 SXM,OpenDDE,1000,8-bit,--fp8 --approx,13.67,37.17,2.72,2026-12-28,7426011c
 H100 SXM,Mol-1,400,16-bit,default,4.65,8.83,1.90,2026-12-28,aacfe7fc
 H100 SXM,Mol-1,400,16-bit,--approx,4.14,8.83,2.13,2026-12-28,aacfe7fc
 H100 SXM,Mol-1,400,8-bit,--fp8,3.50,8.83,2.52,2026-12-28,aacfe7fc
