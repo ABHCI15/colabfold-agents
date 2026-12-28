@@ -1,8 +1,8 @@
 # OpenBind-0 DockQ checks for C338–C342
 
-[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
+[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
-**Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. These comparisons exclude token merging. The experimental `--toma` timings need their own accuracy checks.
+**Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. See the [separate results for token merging](#experimental-token-merging) below.
 
 ## Change from December 8 stock
 
@@ -21,6 +21,23 @@ C339 removed three early diffusion rounding shifts. C340 also kept queries and k
 
 C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
 
+## Experimental token merging
+
+With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The lighter curves show experimental times. The main curves keep token merging off.
+
+| C342 with merging | Mean DockQ change | 95% interval | Change in acceptable share | 95% interval in pp |
+|---|---:|---:|---:|---:|
+| 8-bit vs stock | −0.01518 | −0.03485 to +0.00036 | −0.51 pp | −2.95 to +2.08 |
+| 16-bit vs stock | −0.00119 | −0.01597 to +0.01226 | −0.88 pp | −2.86 to +1.00 |
+| 8-bit vs 8-bit main | −0.01256 | −0.03052 to −0.00027 | −1.23 pp | −2.76 to +0.13 |
+| 16-bit vs 16-bit main | −0.00170 | −0.01186 to +0.00904 | −0.74 pp | −2.68 to +1.20 |
+
+Against stock, 514 of 792 scores were acceptable with 8-bit merging and 511 with 16-bit merging, compared with 518 for stock. On 8wt6, 26 and 23 of 30 were acceptable, respectively, compared with 28 for stock. This target remains in the analysis. In the last two rows we use all 810 scores shared by the candidates on 86 complexes, including 18 that have no stock score. The [extra pass 5 trial](https://github.com/sokrypton/colabfold-cuda/pull/979#issuecomment-8167914300) is excluded from these settings and from the chart.
+
+The `toma8` and `toma16` columns add `--toma` to the corresponding level 2 settings. For the 8-bit check we used C341 with both C342 trunk trim settings at two. Both ToMA runs kept all MSA rows and triangle keys. The confidence head also uses merging.
+
+**Confidence can move in either direction even on identical coordinates.** Fable isolated the effect of the merged confidence head. On two inputs in both precisions the mean pLDDT increased by 0.30 to 1.25 points. On three other inputs in 8-bit it decreased by about 0.4 to 8 points. With the same structures, changing the head changed the highest-ranked sample on five of six seeds for 8d9z and none for 8wt6. These small checks do not give a general correction factor.
+
 ## What the rows represent
 
 WARP screened the 88 interface targets in the [FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829). All runs used 10 recycles, 200 diffusion steps and five samples for each of seeds 50–55. The model ranking selected a single sample for each target, seed and build. Every interface of that prediction uses the selected sample, even if one of the other four would score better. Sample indices start at zero.
@@ -29,11 +46,11 @@ The stock column uses the [published reference](https://github.com/sokrypton/col
 
 The `C342` column is the 8-bit accuracy run on C341 with both trunk trim settings at 2. C342 also reduces an unused warm-up pass, which gave the same outputs in our checks. The `main16` column uses the 16-bit path of a C338-based build with the later 8-bit query and key window. That window and C342’s trimming and warm-up changes apply only in 8-bit mode. The accuracy runs used equivalent settings and separate builds from the timed H100 runs.
 
-The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all seven columns. The CSV files preserve the reference chain names, including suffixes. The `scorer` column in the first file identifies OpenStructure or DockQ v2.
+The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) matches the **reference** chain pair when reading OpenStructure results. We used that lookup for all nine columns. The CSV files preserve the reference chain names, including suffixes. The `scorer` column in the first file identifies OpenStructure or DockQ v2.
 
 | Coverage | Interface and seed rows | Treatment |
 |---|---:|---|
-| `paired` | 792 | All seven columns scored. Use these for comparisons with stock. |
+| `paired` | 792 | All nine columns scored. Use these for comparisons with stock. |
 | `candidate_only` | 18 | Stock did not fold 8x5v. Include its three interfaces only when comparing two candidates. |
 | `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Keep sample indices and leave scores blank. |
 
@@ -56,7 +73,7 @@ def key(r):
     return r["target"], r["chain_1"], r["chain_2"], int(r["seed"])
 
 keys = [key(r) for r in rows]
-for name in ("c341", "c342"):
+for name in ("c341", "c342", "c342-toma"):
     with open(f"benchmarks/ob0-dockq-{name}.csv", newline="") as stream:
         extra = list(csv.DictReader(stream))
     by_key = {key(r): r for r in extra}
@@ -72,7 +89,9 @@ assert all({k[3] for k in keys if k[:3] == pair} == set(range(50, 56))
 for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
                   ("C338", "C339"), ("C339", "C340"), ("C338", "C340"),
                   ("stock", "C341"), ("C340", "C341"),
-                  ("stock", "C342"), ("C341", "C342"), ("stock", "main16")]:
+                  ("stock", "C342"), ("C341", "C342"), ("stock", "main16"),
+                  ("stock", "toma8"), ("stock", "toma16"),
+                  ("C342", "toma8"), ("main16", "toma16")]:
     paired = [r for r in rows if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in rows)
     targets = sorted({r["target"] for r in paired})
