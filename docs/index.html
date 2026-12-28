@@ -188,9 +188,9 @@ function time() {
   k.push([swatch(COLOR["8-bit"]), "8-bit"], [swatch(COLOR["16-bit"]), "16-bit"]); if (own.some(r => r.paper)) k.push([swatch("var(--soft)", "5 4"), "Paper, Table S4"]);
   if (own.some(r => r.accuracy !== "pass")) k.push([swatch("var(--soft)", null, true), "Missed our accuracy limit, or not scored"]);
   if (warp) {
-    const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-best.csv";
-    k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv}, "WARP's branch (thin lines, latest CSV)")]);
-    if (merged.length) k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)", "2 3"), "WARP's branch with token merging"]);
+    const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-";
+    k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
+    if (merged.length) k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)", "2 3"), h("a", {href: csv + "toma.csv"}, "WARP with token merging (dashed, latest CSV)")]);
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
   key("#timekey", k);

@@ -66,7 +66,7 @@ when = {r["commit"]: r["commit_time_utc"] for r in table("faster-commits.csv")}
 history = [dict(time=when[r["commit"]], commit=r["commit"], model=r["model"], precision=r["precision"], flags=r["setting"], speedup=float(r["speedup"]),
                 paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")]
 def warp_line(f): return [dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=r["commit"], precision=r["precision_bits"] + "-bit",
-             source=(r.get("series_source") or "").strip(), speedup=round(float(r["speedup"]), 3))
+             source=(r.get("series_source") or "").strip(), speedup=float(r["speedup"]))
         for r in table(f) if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
 warp = warp_line(BEST)
 warp_merged = warp_line(TOMA) if os.path.exists(os.path.join(HERE, TOMA)) else []
