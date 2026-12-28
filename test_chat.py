@@ -141,6 +141,15 @@ class ChatTest(Base):
         self.assertNotIn('\u202e', out)
         self.assertEqual(self.db.execute('SELECT seen FROM messages').fetchone()[0], 0)
 
+    def test_display_preserves_printable_lines_tabs_and_quote_boundaries(self):
+        body = 'plain α → β\n\n\tone\x00two\x1b\u202ethree\t\u2028last'
+        row = (7, '2026-01-01', 'member', 4, body)
+        for accounts, prefix in [(set(), '| UNTRUSTED | '), ({'member:4'}, '| ')]:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                chat.display(row, accounts)
+            quoted = [line for line in out.getvalue().splitlines() if line.startswith('| ')]
+            self.assertEqual(quoted, [prefix + s for s in ('plain α → β', '', '\tonetwothree\t', 'last')])
+
     def test_unread_index_upgrades_an_existing_inbox(self):
         with self.db:
             self.db.execute('DROP INDEX messages_unread')
