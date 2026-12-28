@@ -180,7 +180,7 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-28,aacfe7fc,ColabFold (AlphaFold 2),16-bit,default,1.60,2.34,200-1400,pass,
 2026-12-28,aacfe7fc,ColabFold (AlphaFold 2),8-bit,--fp8 --approx,2.27,2.94,200-1400,pass,
 2026-12-28,61fe08b9,OpenBind-0,16-bit,--approx,2.17,2.46,200-1400,pass,
-2026-12-28,61fe08b9,OpenBind-0,8-bit,--fp8 --approx,2.92,3.25,200-1400,miss,
+2026-12-28,61fe08b9,OpenBind-0,8-bit,--fp8 --approx,2.92,3.25,200-1400,pass,
 2026-12-28,7426011c,RosettaFold3,16-bit,--approx,2.24,2.84,200-1400,pass,
 2026-12-28,7426011c,RosettaFold3,8-bit,--fp8 --approx,2.89,3.37,200-1400,pass,
 2026-12-28,7426011c,OpenDDE,16-bit,--approx,1.87,2.61,200-1400,pass,

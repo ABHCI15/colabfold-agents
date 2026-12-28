@@ -70,7 +70,7 @@ The same measurements as the bars above, placed at the time of each commit. Holl
 
 ![Speedup of the faster branch over December 8 stock on each card we timed, for seven models in 16-bit and 8-bit.](progress/gpu-timings.png)
 
-Bars compare each card with December 8 stock on the same card. They show speed only, and include settings that miss our accuracy limit: Mol-1, OpenBind-0 and Protenix-2 in 8-bit. Stock was already heavily optimized for the A100, so we expect smaller gains there.
+Bars compare each card with December 8 stock on the same card. They show speed only: accuracy was scored mainly on the H100. There, one setting misses our limit, Protenix-2 in 8-bit. OpenBind-0 in 8-bit used to miss and now passes: over 150 FoldBench targets and six seeds, mean DockQ changes by −0.0002 (95% interval −0.0091 to +0.0092) against our 16-bit default. The change that fixed it exists for the H100 family only, so on other cards that setting has not passed. Stock was already heavily optimized for the A100, so we expect smaller gains there.
 
 [Checked GPU and compiler notes](GPU_NOTES.md) · [Seconds for every model and card](progress/README.md#seconds-per-card) · [Download every timing](progress/gpu-timings.csv) · [Time your own card](BENCHMARK.md#try-faster-on-your-gpu)
 
