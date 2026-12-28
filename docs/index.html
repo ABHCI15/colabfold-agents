@@ -103,9 +103,32 @@ const day = t => new Date(t).toLocaleDateString("en-GB", {day: "numeric", month:
 function h(tag, at = {}, ...kids) { const e = document.createElement(tag); for (const k in at) k.startsWith("on") ? e.addEventListener(k.slice(2), at[k]) : at[k] != null && e.setAttribute(k, at[k]); e.append(...kids); return e; }
 function s(tag, at = {}, text) { const e = document.createElementNS(NS, tag); for (const k in at) if (at[k] != null) k === "style" ? e.style.cssText = at[k] : e.setAttribute(k, at[k]); if (text != null) e.textContent = text; return e; }
 const tip = $("#tip");
+let tipOwner;
+function hideTip() { tipOwner = null; tip.hidden = true; }
 function hover(e, text) {
-  const show = ev => { tip.textContent = text; tip.hidden = false; const w = tip.offsetWidth, W = document.documentElement.clientWidth; tip.style.left = Math.max(6, Math.min(ev.pageX + 14, scrollX + W - w - 8)) + "px"; tip.style.top = (ev.pageY - tip.offsetHeight - 12 > scrollY ? ev.pageY - tip.offsetHeight - 12 : ev.pageY + 18) + "px"; };
-  e.addEventListener("pointerenter", show); e.addEventListener("pointermove", show); e.addEventListener("pointerleave", () => tip.hidden = true); return e;
+  const show = ({pageX, pageY, bottom = pageY}) => {
+    tipOwner = e;
+    tip.textContent = text; tip.hidden = false;
+    const w = tip.offsetWidth, W = document.documentElement.clientWidth;
+    tip.style.left = Math.max(6, Math.min(pageX + 14, scrollX + W - w - 8)) + "px";
+    tip.style.top = (pageY - tip.offsetHeight - 12 > scrollY ? pageY - tip.offsetHeight - 12 : bottom + 18) + "px";
+  };
+  const leave = () => { if (tipOwner === e) hideTip(); };
+  if (e instanceof HTMLButtonElement) {
+    e.addEventListener("focus", () => {
+      if (!e.matches(":focus-visible")) return;
+      tipOwner = e;
+      // Let focus scroll the cell into view. A later pointer or Escape takes priority.
+      requestAnimationFrame(() => {
+        if (tipOwner !== e) return;
+        const rect = e.getBoundingClientRect();
+        show({pageX: scrollX + rect.left, pageY: scrollY + rect.top, bottom: scrollY + rect.bottom});
+      });
+    });
+    e.addEventListener("blur", leave);
+    e.addEventListener("keydown", ev => { if (ev.key === "Escape") hideTip(); });
+  }
+  e.addEventListener("pointerenter", show); e.addEventListener("pointermove", show); e.addEventListener("pointerleave", leave); return e;
 }
 addEventListener("scroll", () => tip.hidden = true, {passive: true});
 function scoredLevel(flags) {
@@ -180,8 +203,13 @@ function matrix() {
   const body = D.models.map(m => h("tr", {}, h("th", {scope: "row", class: m === S.m ? "on" : null}, h("button", {"data-k": m, "aria-pressed": m === S.m, onclick: () => set({m})}, m)), ...D.cards.map(c => {
     const b = best(c, m, S.p, [400, 1000]); if (!b) return h("td", {class: "none"}, "–");
     const mix = Math.round(Math.max(0, Math.min(1, (b.v - 1) / 2.3)) * 52 + 5);
-    return h("td", {}, hover(h("button", {"data-k": m + "|" + c, "aria-pressed": m === S.m && c === S.c, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`, onclick: () => set({m, c})}, b.v.toFixed(2) + (b.rows.length < 2 ? "*" : "")),
-      `${m}, ${c}\n${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}, ${settings(b.rows[0])}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`));
+    const detail = `${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}, ${settings(b.rows[0])}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`;
+    const single = b.rows.length === 1;
+    const label = `${x2(b.v)}, ${m}, ${c}, ${S.p}` + (single ? `, ${num(b.rows[0].tokens)} tokens only` : "");
+    const button = h("button", {"data-k": m + "|" + c, "aria-pressed": m === S.m && c === S.c,
+      "aria-label": label, "aria-description": detail, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`,
+      onclick: () => set({m, c})}, b.v.toFixed(2) + (single ? "*" : ""));
+    return h("td", {}, hover(button, `${m}, ${c}\n${detail}`));
   })));
   $("#matrix").replaceChildren(h("thead", {}, head), h("tbody", {}, ...body));
   if (at) $$("#matrix button").find(b => b.dataset.k === at)?.focus({preventScroll: true});
@@ -283,7 +311,7 @@ function draw() {
   $$(".mname").forEach(e => e.textContent = S.m); $$(".cname").forEach(e => e.textContent = S.c); $$(".pname").forEach(e => e.textContent = S.p); $("#model").value = S.m; $("#card").value = S.c;
   $$("#prec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.p)); $$("#unit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.u));
   $("#all").setAttribute("aria-pressed", S.all); $("#all").textContent = S.all ? "Only this model" : "Show all models"; $("#every").setAttribute("aria-pressed", S.every); $("#every").textContent = S.every ? "Only this model and card" : "All models and cards";
-  tip.hidden = true; say(); matrix(); time(); byLength(); stages(); rows();
+  hideTip(); say(); matrix(); time(); byLength(); stages(); rows();
 }
 function set(o) { Object.assign(S, o); history.replaceState(null, "", "#" + new URLSearchParams({model: S.m, card: S.c, precision: S.p, unit: S.u, tokens: S.n})); draw(); }
 function fromLink() {
