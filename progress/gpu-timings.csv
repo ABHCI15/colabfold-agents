@@ -1,12 +1,12 @@
 card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit
-H100 SXM,OpenBind-0,400,16-bit,default,1.02,1.85,1.81,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,400,16-bit,--approx,0.91,1.85,2.04,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.85,2.14,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.85,2.60,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,1000,16-bit,default,5.41,10.27,1.90,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,1000,16-bit,--approx,4.50,10.27,2.28,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.72,10.27,2.76,2026-12-28,61fe08b9
-H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.25,10.27,3.16,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8,1.02,1.85,1.81,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx,0.90,1.85,2.05,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.85,2.15,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.85,2.61,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8,5.41,10.32,1.91,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.34,10.32,2.38,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.68,10.32,2.80,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.22,10.32,3.20,2026-12-28,dccbe4b2
 H100 SXM,Boltz-2,400,16-bit,default,1.71,2.89,1.69,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,16-bit,--approx,1.60,2.89,1.81,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,8-bit,--fp8,1.37,2.89,2.12,2026-12-28,aacfe7fc
