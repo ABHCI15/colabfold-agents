@@ -214,6 +214,12 @@ function stages() {
     g.append(s("text", {x: q + 7, y: y + 16, class: "v"}, sec(b.t) + " s" + (b.up ? ` · ${x2(b.up)}` : "")));
   });
   box.replaceChildren(g); key("#stagekey", used.size === 1 ? [[block(C[3]), "Total: the parts were not timed separately"]] : [...used].sort().map(j => [block(C[j]), NAMES[j]]));
+  const other = r.filter(q => q.stock !== newest.stock || q.estimated !== newest.estimated);
+  if (other.length) {
+    const stock = q => `${q.stock} s${q.estimated ? " (estimated)" : ""}`;
+    box.append(h("p", {class: "soft small"}, `The stock bar shows ${stock(newest)}. `,
+      other.map(q => `The ${q.mode} speedup uses a stock time of ${stock(q)}.`).join(" ")));
+  }
 }
 const COLS = [["time", "Timed (UTC)"], ["commit", "Commit"], ["card", "Card"], ["model", "Model"], ["tokens", "Tokens"], ["mode", "Mode"], ["flags", "Flags"], ["speedup", "Speedup"], ["seconds", "Seconds"], ["stock", "Stock s"], ["trunk", "Trunk s"], ["diffusion", "Diffusion s"], ["confidence", "Confidence s"], ["recycles", "Recycles"], ["steps", "Steps"], ["samples", "Samples"], ["by", "By"]], LEFT = new Set(["time", "commit", "card", "model", "mode", "flags", "by"]);
 const val = (r, c) => ({trunk: r.stages[0], diffusion: r.stages[1], confidence: r.stages[2]})[c] ?? r[c] ?? null;
@@ -227,7 +233,17 @@ function say() {
   const p = $("#say"), all = lengths(S.c, S.m), a = best(S.c, S.m, "8-bit", all), b = best(S.c, S.m, "16-bit", all);
   if (!a && !b) { p.replaceChildren(h("b", {}, S.m), ` has not been timed on the ${S.c} yet. The grid shows which cards have it.`); return; }
   const over = r => r.rows.length === 1 ? `at ${num(r.rows[0].tokens)} tokens` : `averaged over ${r.rows.length} lengths from ${num(r.rows[0].tokens)} to ${num(r.rows[r.rows.length - 1].tokens)} tokens`;
-  const out = [`On the ${S.c}, `, h("b", {}, S.m), " runs "]; if (a) out.push(h("b", {}, x2(a.v)), " as fast as December 8 stock in 8-bit"); if (a && b) out.push(" and "); if (b) out.push(h("b", {}, x2(b.v)), a ? " in 16-bit" : " as fast as December 8 stock in 16-bit"); out.push(`, ${over(a || b)}.`);
+  const lengthsOf = r => r.rows.map(q => q.tokens).join(",");
+  const separate = a && b && lengthsOf(a) !== lengthsOf(b);
+  const out = [`On the ${S.c}, `, h("b", {}, S.m), " runs "];
+  if (a) out.push(h("b", {}, x2(a.v)), " as fast as December 8 stock in 8-bit");
+  if (a && b) out.push(separate ? `, ${over(a)}. In 16-bit it runs ` : " and ");
+  if (b) {
+    out.push(h("b", {}, x2(b.v)));
+    if (!a) out.push(" as fast as December 8 stock");
+    out.push(separate ? " as fast as stock" : " in 16-bit");
+  }
+  out.push(`, ${over(b || a)}.`);
   const last = D.history.filter(r => r.model === S.m && r.precision === "8-bit").pop(); if (S.c === "H100 SXM" && last && last.accuracy === "miss") out.push(" The 8-bit setting still misses our accuracy limit.");
   p.replaceChildren(...out);
 }
