@@ -7,6 +7,7 @@ A row is one warm prediction: a card, a model, a length and a setting, beside De
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
 import csv, json, math, os, re, sys
 from pathlib import Path
+from timing_flags import approx_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
@@ -43,7 +44,7 @@ if "--from" in sys.argv:
             continue
         eight = "--fp8" in r["flags"].split()       # (16-bit: the default on H100 and A100, --no-fp8 on the cards that take FP8 by themselves)
         if not eight and "--no-fp8" not in r["flags"] and not re.search("H[12]00|A100|A10G|A40|T4", r["gpu"]): continue
-        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", "--approx" in r["flags"]), r))
+        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", approx_level(r["flags"])), r))
     for b, k, r in rows:
         if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
     with open(at("gpu-timings.csv"), "w", newline="") as f:

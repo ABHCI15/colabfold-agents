@@ -6,6 +6,7 @@ Each timing is one warm prediction beside December 8 stock with its default sett
 recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample time is its own plus four more samplers and confidences."""
 import csv, json, os, re, sys
 from datetime import datetime, timezone
+from timing_flags import approx_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A40": "A40",
@@ -19,7 +20,7 @@ SIXTEEN = re.compile("H[12]00|A100|A10G|A40|T4|3090")        # (cards that run i
 
 def mode(r):
     f = r["flags"].split(); eight = "--fp8" in f or ("--no-fp8" not in f and not SIXTEEN.search(r["gpu"]))
-    return ("8-bit" if eight else "16-bit") + (" approx" if "--approx" in f else "")
+    return ("8-bit" if eight else "16-bit") + ("", " approx", " approx=2")[approx_level(r["flags"])]
 stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 
 def timings(path):
