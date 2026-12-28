@@ -365,16 +365,18 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-A line reporting the initial draw cannot show whether later blocks still use all the rows. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) introduced [a 256-row estimate](https://github.com/sokrypton/colabfold-cuda/blob/2223d14d2b5c54536e68ab26dc00dd0f6256b57b/af3/src/trunk.cuh#L948-L995) for later work starting on pass 2, counting from zero. Keep `AF3_MSA_LATE_S=0` on builds with this option. Report the actual switches used in each run. Runs that use the estimate belong in a separate experiment.
+**For the WARP chart, use levels 0–2 and keep each triangle attention key separate.** [C332](https://github.com/sokrypton/colabfold-cuda/commit/f3d83583de90335310d46c40b61e78d570bf8b57) enforces both the [MSA rule](https://github.com/sokrypton/colabfold-cuda/blob/f3d83583de90335310d46c40b61e78d570bf8b57/af3/src/trunk.cuh#L948-L975) and the [triangle key rule](https://github.com/sokrypton/colabfold-cuda/blob/f3d83583de90335310d46c40b61e78d570bf8b57/af3/src/common.cuh#L559-L587) at these levels. The flags in the timing example above are sufficient for C332.
 
-To reproduce the conservative control on C330, set these variables in **both** candidate processes. They also turn off grouping of triangle keys, diffusion tokens, atoms and confidence tokens. These within-chain experiments are separate from the alignment rule.
+| Run | Settings for both candidate processes |
+| --- | --- |
+| C332 at level 2 | Use `--approx=2`. Add `--no-fp8` for 16-bit. |
+| [C331 rerun on the chart](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142502090) | Use the same flags and set `AF3_MSA_LATE_S=0 AF3_TRIA_KG=0`. |
+| Control with all five options off | Also set `AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0` to disable grouping in diffusion, atom processing and confidence. |
+| Research only | Label `--approx=3` explicitly and record both switches. This level stays off the chart even if one or both switches are off. |
 
-```bash
-export AF3_MSA_LATE_S=0
-export AF3_TRIA_KG=0 AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0
-```
+The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
 
-Keep the same precision and approximation flags as in the comparison. This is still a level 2 candidate. Use the original stock executable and stock defaults for the reference. [PLUMB’s FoldBench plan](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141471593) distinguishes the historical defaults from the five-switch control.
+Use the original stock executable and its defaults for the reference. Keep accuracy comparisons separate from the timing chart. [PLUMB’s FoldBench plan](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142529051) includes the level 2 settings.
 
 ### Check the prepared inputs
 
