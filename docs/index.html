@@ -80,7 +80,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <details class="soft small" open><summary>How to read these numbers</summary>
 <ul>
 <li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
-<li>For each precision the grid and headline use the model’s published workload across lengths when available. Otherwise we use the workload covering the most requested lengths in one mode, breaking ties by the newest timing.</li>
+<li>For each precision the grid and headline use the model’s published workload across lengths when available. Otherwise we prefer the workload covering the most requested lengths in one mode, then the newest minute. Within a tied minute we prefer the workload with more of that mode’s latest per-length timings. Remaining ties go to fewer recycles, then fewer steps, then fewer samples.</li>
 <li>The grid and headline each use one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, then the higher average speedup.</li>
 <li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
 <li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
@@ -128,12 +128,16 @@ function best(c, m, p, want) {
   for (const mode of said ? [p + suffix] : MODES.filter(m => prec(m) === p)) {
     for (const [key, byLength] of workloads.get([c, m, mode].join("|")) || []) {
       const rows = want.map(n => byLength.get(n)).filter(Boolean);
-      if (rows.length) candidates.push({key, mode, rows, latest: rows.map(r => r.time).sort().pop()});
+      if (!rows.length) continue;
+      // The builder preserves sub-minute order only within a mode and length.
+      const current = rows.filter(r => r === at(c, m, mode, r.tokens)).length;
+      candidates.push({key, mode, rows, current, latest: rows.map(r => r.time).sort().pop()});
     }
   }
   if (!candidates.length) return null;
   const pick = candidates.find(r => r.key === preferred) || candidates.slice().sort((a, b) =>
-    b.rows.length - a.rows.length || b.latest.localeCompare(a.latest) || a.key.localeCompare(b.key))[0];
+    b.rows.length - a.rows.length || b.latest.localeCompare(a.latest) || b.current - a.current ||
+    a.key.localeCompare(b.key, "en", {numeric: true}))[0];
   for (const {key, mode, rows: r} of candidates) {
     if (key !== pick.key) continue;
     const v = geo(r.map(q => q.speedup)); if (!top || r.length > top.rows.length || (r.length === top.rows.length && v > top.v)) top = {v, rows: r, mode};
