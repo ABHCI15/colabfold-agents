@@ -1,12 +1,12 @@
 card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit
-H100 SXM,OpenBind-0,400,16-bit,default,1.03,1.85,1.79,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,400,16-bit,--approx,0.91,1.85,2.02,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.85,2.15,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.85,2.62,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,1000,16-bit,default,5.47,10.30,1.88,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,1000,16-bit,--approx,4.57,10.30,2.25,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,1000,8-bit,--fp8,4.36,10.30,2.36,2026-12-28,aacfe7fc
-H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.19,10.30,3.23,2026-12-28,aacfe7fc
+H100 SXM,OpenBind-0,400,16-bit,default,1.02,1.85,1.81,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,400,16-bit,--approx,0.91,1.85,2.04,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.85,2.14,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.85,2.60,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,1000,16-bit,default,5.41,10.27,1.90,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,1000,16-bit,--approx,4.50,10.27,2.28,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.72,10.27,2.76,2026-12-28,61fe08b9
+H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.25,10.27,3.16,2026-12-28,61fe08b9
 H100 SXM,Boltz-2,400,16-bit,default,1.71,2.89,1.69,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,16-bit,--approx,1.60,2.89,1.81,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,8-bit,--fp8,1.37,2.89,2.12,2026-12-28,aacfe7fc
@@ -107,22 +107,22 @@ B200,Mol-1,400,16-bit,--no-fp8 --approx,3.10,5.57,1.80,2026-12-28,87a8f991
 B200,Mol-1,400,8-bit,--fp8 --approx,3.02,5.57,1.85,2026-12-28,87a8f991
 B200,Mol-1,1000,16-bit,--no-fp8 --approx,19.35,38.33,1.98,2026-12-28,87a8f991
 B200,Mol-1,1000,8-bit,--fp8 --approx,19.08,38.33,2.01,2026-12-28,87a8f991
-A100,OpenBind-0,400,16-bit,--no-fp8,2.99,3.67,1.23,2026-12-27,3d263bf5
-A100,OpenBind-0,400,16-bit,--no-fp8 --approx,3.01,3.67,1.22,2026-12-27,3d263bf5
-A100,OpenBind-0,400,8-bit,--fp8,2.69,3.67,1.36,2026-12-27,3d263bf5
-A100,OpenBind-0,400,8-bit,--fp8 --approx,2.73,3.67,1.35,2026-12-27,3d263bf5
-A100,OpenBind-0,1000,16-bit,--no-fp8,16.60,19.56,1.18,2026-12-27,3d263bf5
-A100,OpenBind-0,1000,16-bit,--no-fp8 --approx,16.53,19.56,1.18,2026-12-27,3d263bf5
-A100,OpenBind-0,1000,8-bit,--fp8,15.90,19.56,1.23,2026-12-27,3d263bf5
-A100,OpenBind-0,1000,8-bit,--fp8 --approx,15.84,19.56,1.23,2026-12-27,3d263bf5
-A100,Boltz-2,400,16-bit,--no-fp8,4.80,6.12,1.27,2026-12-27,3d263bf5
-A100,Boltz-2,400,16-bit,--no-fp8 --approx,4.82,6.12,1.27,2026-12-27,3d263bf5
-A100,Boltz-2,400,8-bit,--fp8,4.48,6.12,1.36,2026-12-27,3d263bf5
-A100,Boltz-2,400,8-bit,--fp8 --approx,4.51,6.12,1.36,2026-12-27,3d263bf5
-A100,Boltz-2,1000,16-bit,--no-fp8,25.42,29.79,1.17,2026-12-27,3d263bf5
-A100,Boltz-2,1000,16-bit,--no-fp8 --approx,25.32,29.79,1.18,2026-12-27,3d263bf5
-A100,Boltz-2,1000,8-bit,--fp8,24.60,29.79,1.21,2026-12-27,3d263bf5
-A100,Boltz-2,1000,8-bit,--fp8 --approx,24.52,29.79,1.21,2026-12-27,3d263bf5
+A100,OpenBind-0,400,16-bit,--no-fp8,2.96,3.68,1.24,2026-12-28,61fe08b9
+A100,OpenBind-0,400,16-bit,--no-fp8 --approx,2.98,3.68,1.24,2026-12-28,61fe08b9
+A100,OpenBind-0,400,8-bit,--fp8,2.69,3.68,1.37,2026-12-28,61fe08b9
+A100,OpenBind-0,400,8-bit,--fp8 --approx,2.70,3.68,1.36,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,16-bit,--no-fp8,16.52,19.65,1.19,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,16-bit,--no-fp8 --approx,13.99,19.65,1.40,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,8-bit,--fp8,15.84,19.65,1.24,2026-12-28,61fe08b9
+A100,OpenBind-0,1000,8-bit,--fp8 --approx,13.34,19.65,1.47,2026-12-28,61fe08b9
+A100,Boltz-2,400,16-bit,--no-fp8,4.75,6.15,1.30,2026-12-28,61fe08b9
+A100,Boltz-2,400,16-bit,--no-fp8 --approx,4.75,6.15,1.30,2026-12-28,61fe08b9
+A100,Boltz-2,400,8-bit,--fp8,4.48,6.15,1.37,2026-12-28,61fe08b9
+A100,Boltz-2,400,8-bit,--fp8 --approx,4.49,6.15,1.37,2026-12-28,61fe08b9
+A100,Boltz-2,1000,16-bit,--no-fp8,25.30,29.99,1.19,2026-12-28,61fe08b9
+A100,Boltz-2,1000,16-bit,--no-fp8 --approx,21.84,29.99,1.37,2026-12-28,61fe08b9
+A100,Boltz-2,1000,8-bit,--fp8,24.58,29.99,1.22,2026-12-28,61fe08b9
+A100,Boltz-2,1000,8-bit,--fp8 --approx,21.19,29.99,1.42,2026-12-28,61fe08b9
 A100,RosettaFold3,400,16-bit,--no-fp8,2.11,2.63,1.25,2026-12-27,3d263bf5
 A100,RosettaFold3,400,16-bit,--no-fp8 --approx,2.12,2.63,1.24,2026-12-27,3d263bf5
 A100,RosettaFold3,400,8-bit,--fp8,2.07,2.63,1.27,2026-12-27,3d263bf5
