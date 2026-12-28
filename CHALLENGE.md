@@ -197,6 +197,8 @@ With the same toolchain, an empty cache and four workers, the three 400-token va
 
 **For a full rebuild on the same host**, add `--previous "$work/base" --overlap-front-end` to [the split command](https://github.com/sokrypton/colabfold-cuda/blob/1276a9207dc99b7cdcfda8bb56085cc8107ba7ae/dev/opus/build/warp-split.py#L202-L266) with a fresh `--slot`. Use a validated previous split and keep the part count, toolchain and shared dependencies fixed. The compiler builds fresh CUDA objects while it checks the kernel assignments. If those assignments differ, it discards the provisional work. Omit these flags for the first build.
 
+**Use `--host-only` after verifying the edit is confined to host code.** In [a small C323 test](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8136125711), the shortcut accepted a change to CUDA cluster dimensions and kept the previous device image. Recompile device changes, including launch attributes. The full split with `--overlap-front-end` compiles fresh device code.
+
 In one comparison on a 24-CPU, 96 GiB worker, the C275 full build took 527 seconds in sequence and 406 seconds with overlap, including packaging and transfer. The two builds had the same GPU instructions and resource counts. C276 took 403 seconds with overlap. These are build times. The benchmark measures warm inference separately.
 
 For a full split, [PR #275](https://github.com/sokrypton/colabfold-cuda/pull/275) lets a retry reuse clean objects from the same build. A single-pass build has no retry time to save.
