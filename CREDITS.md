@@ -7,8 +7,11 @@ Copy the applicable `Co-authored-by` lines below into the final commit message. 
 For a squash, review all the changes included and carry their credits into the combined message. For an ordinary merge, preserve the original commits and include any missing credits on the integration commit. Before pushing, check the final message in the preview or run this on the local commit.
 
 ```sh
-git log -1 --format=%B | git interpret-trailers --parse
+git log -1 --format='%B%n--- Parsed co-authors ---%n%(trailers:key=Co-authored-by)' |
+  grep -Ei '^(Co-authored-by[[:blank:]]*:|--- Parsed co-authors ---$)'
 ```
+
+Above the divider are the co-author lines in the message, including any unindented examples. Below it are the ones Git parsed as trailers. Check that each intended name and address appears below. A blank line between credits can leave only the last group there.
 
 For example, [C216](https://github.com/sokrypton/colabfold-cuda/commit/b552b86ad0545bbe79efca1939212376aa5628c2) credits both CARBON and VBIO for the scale alignment fix. GitHub links both accounts on the same commit.
 
