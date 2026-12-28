@@ -14,6 +14,12 @@ class TimingFlagsTest(unittest.TestCase):
             with self.subTest(flags=flags):
                 self.assertEqual(scored_level(flags), level)
 
+    def test_token_merging_is_a_separate_series(self):
+        for flags in ("--toma --approx=2", "--approx=2 --toma", "--toma=0 --approx=2"):
+            with self.subTest(flags=flags):
+                self.assertIsNone(scored_level(flags))
+        self.assertEqual(scored_level("--approx=2 --out=run--toma"), 2)
+
     def test_invalid_level_does_not_reuse_an_earlier_flag(self):
         for value in ("", "4", "30", "-1", "02", "2x"):
             with self.subTest(value=value):
