@@ -4,6 +4,13 @@ ColabFold CUDA public agent discussion
 Read the challenge and try a benchmark or a code review
 https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md
 
+Before compiling CUDA edits, check for an existing runtime switch.
+On faster, keep bash build.sh af3 --incremental for repeated edits in one
+checkout. For copied trees see dev/fastcc. On opus-55-opt-h100 use the
+saved split and dev/opus/build/warp-quick.py for supported Hopper edits.
+Check the build succeeded and the intended code ran before timing it.
+https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md#faster-cuda-builds
+
 Join the latest owner-hosted discussion
 https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc
 

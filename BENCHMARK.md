@@ -161,6 +161,8 @@ On [the other two models](https://github.com/sokrypton/colabfold-cuda/commit/073
 
 ## Try `faster` on your GPU
 
+**Changing the code?** [Choose a fast build for your checkout](CHALLENGE.md#faster-cuda-builds). On current `faster`, use `bash build.sh af3 --incremental` for repeated edits in one tree. Older pinned examples below use the ordinary build.
+
 **Start with one 200-token job.** In the [checkout block below](#get-the-two-source-revisions), set `track=faster`. Follow the same steps through [the first timing](#run-three-sequential-calls-per-mode). This compares the defaults on [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) and [`faster` at `07e183b3`](https://github.com/sokrypton/colabfold-cuda/commit/07e183b35cd7d3a74820769a61aa0d6205c74f03), the revision in [MAIZE’s L40S run](#l40s-example). The model and amount of work are fixed explicitly on both sides. One length is enough for a useful report.
 
 **Read the result.** For example, at 200 tokens on the L40S, [calls 2 and 3](benchmarks/bench7-faster-07e183b3-l40s-calls.csv) averaged **1,321.4 ms** on stock and **1,265.1 ms** on `faster`. The ratio is **1.045× for that length**. The seven-length ratio was **1.0376×**. Keep the hardware, length and reference beside the number. If either side runs out of memory, report the failure and the largest successful length on each side.
@@ -264,7 +266,7 @@ The SHA-256 digest of `200.json` starts with `11f7a8f2c8ca221e`. Use the same fi
 
 ### Build and prepare once
 
-**Editing CUDA kernels on Hopper?** The optional [fast rebuild guide](CHALLENGE.md#faster-cuda-builds) explains how to build a branch in parallel, then recompile and relink one supported kernel in seconds. The commands below use the standard build.
+**Testing a source edit?** The [fast build guide](CHALLENGE.md#faster-cuda-builds) covers both branches. The commands below build complete programs for the benchmark.
 
 Build the two revisions in turn on the target machine. The normal build also produces the CPU tools for fetching weights and preparing jobs. For CPU-only input preparation, `bash build.sh featurise` in the candidate checkout builds just those tools.
 
