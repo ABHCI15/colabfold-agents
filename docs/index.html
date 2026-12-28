@@ -260,7 +260,7 @@ function say() {
   const lengthsOf = r => r.rows.map(q => q.tokens).join(",");
   const different = a && b && workload(a.rows[0]) !== workload(b.rows[0]);
   const separate = different || (a && b && lengthsOf(a) !== lengthsOf(b));
-  const over = r => different ? `${span(r)} (${settings(r.rows[0])})` : span(r);
+  const over = r => different || workload(r.rows[0]) !== published(S.m) ? `${span(r)} (${settings(r.rows[0])})` : span(r);
   const out = [`On the ${S.c}, `, h("b", {}, S.m), " runs "];
   if (a) out.push(h("b", {}, x2(a.v)), " as fast as December 8 stock in 8-bit");
   if (a && b) out.push(separate ? `, ${over(a)}. In 16-bit it runs ` : " and ");
