@@ -4,7 +4,7 @@
 
 Each timing is one warm prediction beside December 8 stock with its default settings on the same card, by the same person, at the same
 recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample time is its own plus four more samplers and confidences."""
-import csv, json, os, re, sys
+import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 from timing_flags import scored_level
 
@@ -75,8 +75,13 @@ rows = timings(sys.argv[sys.argv.index("--from") + 1])
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
             cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}))
 dest = os.path.join(HERE, "..", "docs", "data.json")
+payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 if os.path.exists(dest):
     with open(dest) as f: old = json.load(f)
     if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in data.items() if k != "updated"}: print("nothing new"); raise SystemExit
-with open(dest, "w") as f: json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
+with tempfile.TemporaryDirectory(dir=os.path.dirname(dest)) as tmp:
+    path = os.path.join(tmp, "data.json")
+    with open(path, "wb") as f: f.write(payload)
+    if os.path.exists(dest): shutil.copymode(dest, path)
+    os.replace(path, dest)
 print(len(rows), "timings,", len(history), "points over time,", len(warp), "of WARP's branch,", os.path.getsize(dest) >> 10, "KB")
