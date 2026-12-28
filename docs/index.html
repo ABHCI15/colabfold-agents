@@ -80,12 +80,13 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <details class="soft small" open><summary>How to read these numbers</summary>
 <ul>
 <li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
+<li>For each precision the grid and headline use the model’s published workload across lengths when available. Otherwise we use the workload covering the most requested lengths in one mode, breaking ties by the newest timing.</li>
 <li>The grid and headline each use one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, then the higher average speedup.</li>
 <li>“Approx” is <code>--approx</code> or <code>--approx=1</code>. Experimental <code>--approx=2</code> timings are shown separately. Level 3 and unsupported levels are excluded. Hollow points over time are settings that missed our accuracy limit or had not been scored. That applies to the chart over time, which is H100 only. Everything else here shows speed alone.</li>
 <li>Stock already used 8-bit in part of the trunk on the B200, L40, L40S and RTX cards. Their 16-bit figures therefore compare 16-bit with partly 8-bit.</li>
 <li>Stock was heavily optimized for the A100, so gains there are smaller.</li>
 <li>Stock ESMFold2 folds one sample. Its five-sample time is an estimate: its own time plus four more samplers and confidence heads.</li>
-<li>Most models use 10 recycles, 200 steps and 5 samples (Mol-1 19 recycles, RosettaFold3 50 steps, ColabFold 20 recycles). The table has each row's settings.</li>
+<li>The reference workload is 10 recycles, 200 steps and 5 samples. Chai-1 uses 11 recycles, Mol-1 19 and both ESMFold2 models 20. RosettaFold3 uses 50 steps. ColabFold uses 20 recycles, no diffusion steps and one sample. The table lists each run’s settings.</li>
 </ul></details>
 <p class="soft small" style="margin-top:14px"><a href="https://github.com/sokrypton/colabfold-agents">Project page</a> · <a href="data.json">Data (JSON)</a> · <a href="https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md">Time your own card</a></p>
 </main>
@@ -95,7 +96,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], NS = "http://www.w3.org/2000/svg";
 const COLOR = {"8-bit": "var(--p8)", "16-bit": "var(--p16)"}, MODES = ["16-bit", "16-bit approx", "16-bit approx=2", "8-bit", "8-bit approx", "8-bit approx=2"], prec = m => m.split(" ")[0];
 const S = {m: "OpenBind-0", c: "H100 SXM", p: "8-bit", u: "speedup", n: 1000, all: false, every: false, sort: "time", down: true};
-let D, NOW;                                              // (NOW: the newest row of each card, model, mode and length)
+let D, NOW, workloads;
 const x2 = v => v.toFixed(2) + "×", num = n => n.toLocaleString("en-US"), sec = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
 const geo = a => Math.exp(a.reduce((t, v) => t + Math.log(v), 0) / a.length);
 const day = t => new Date(t).toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
@@ -114,13 +115,27 @@ function scoredLevel(flags) {
 }
 const at = (c, m, mode, n) => NOW.get([c, m, mode, n].join("|"));
 const lengths = (c, m) => [...new Set(D.timings.filter(r => r.card === c && r.model === m).map(r => r.tokens))].sort((a, b) => a - b);
-// one setting for all the lengths: the fastest mode of a precision over the lengths asked for
+const workload = r => [r.recycles, r.steps, r.samples].join("|");
+const published = m => ({"Chai-1": "11|200|5", "Mol-1": "19|200|5", "RosettaFold3": "10|50|5",
+  "ESMFold2": "20|200|5", "ESMFold2-Fast": "20|200|5", "ColabFold (AlphaFold 2)": "20|0|1"}[m] || "10|200|5");
+const settings = r => `${r.recycles} recycles, ${r.steps} steps, ${r.samples} sample${r.samples === 1 ? "" : "s"}`;
+// Choose the workload before comparing speedups. Each candidate uses one mode at all lengths.
 function best(c, m, p, want) {
   // (on the H100, the setting the published charts use)
   const said = c === "H100 SXM" && D.history.filter(r => r.model === m && r.precision === p).pop(); let top = null;
   const suffix = said && ["", " approx", " approx=2"][scoredLevel(said.flags)];
+  const candidates = [], preferred = published(m);
   for (const mode of said ? [p + suffix] : MODES.filter(m => prec(m) === p)) {
-    const r = want.map(n => at(c, m, mode, n)).filter(Boolean); if (!r.length) continue;
+    for (const [key, byLength] of workloads.get([c, m, mode].join("|")) || []) {
+      const rows = want.map(n => byLength.get(n)).filter(Boolean);
+      if (rows.length) candidates.push({key, mode, rows, latest: rows.map(r => r.time).sort().pop()});
+    }
+  }
+  if (!candidates.length) return null;
+  const pick = candidates.find(r => r.key === preferred) || candidates.slice().sort((a, b) =>
+    b.rows.length - a.rows.length || b.latest.localeCompare(a.latest) || a.key.localeCompare(b.key))[0];
+  for (const {key, mode, rows: r} of candidates) {
+    if (key !== pick.key) continue;
     const v = geo(r.map(q => q.speedup)); if (!top || r.length > top.rows.length || (r.length === top.rows.length && v > top.v)) top = {v, rows: r, mode};
   }
   return top;
@@ -160,7 +175,7 @@ function matrix() {
     const b = best(c, m, S.p, [400, 1000]); if (!b) return h("td", {class: "none"}, "–");
     const mix = Math.round(Math.max(0, Math.min(1, (b.v - 1) / 2.3)) * 52 + 5);
     return h("td", {}, hover(h("button", {"data-k": m + "|" + c, "aria-pressed": m === S.m && c === S.c, style: `background:color-mix(in srgb, ${COLOR[S.p]} ${mix}%, var(--panel))`, onclick: () => set({m, c})}, b.v.toFixed(2) + (b.rows.length < 2 ? "*" : "")),
-      `${m}, ${c}\n${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`));
+      `${m}, ${c}\n${b.rows.map(r => `${num(r.tokens)} tokens: ${sec(r.stock)} → ${sec(r.seconds)} s, ${x2(r.speedup)}`).join("\n")}\nSetting: ${b.rows[0].flags}, ${settings(b.rows[0])}\n${day(b.rows[0].time)}, ${b.rows[0].commit}, by ${b.rows[0].by}`));
   })));
   $("#matrix").replaceChildren(h("thead", {}, head), h("tbody", {}, ...body));
   if (at) $$("#matrix button").find(b => b.dataset.k === at)?.focus({preventScroll: true});
@@ -241,9 +256,11 @@ function rows() {
 function say() {
   const p = $("#say"), all = lengths(S.c, S.m), a = best(S.c, S.m, "8-bit", all), b = best(S.c, S.m, "16-bit", all);
   if (!a && !b) { p.replaceChildren(h("b", {}, S.m), ` has not been timed on the ${S.c} yet. The grid shows which cards have it.`); return; }
-  const over = r => r.rows.length === 1 ? `at ${num(r.rows[0].tokens)} tokens` : `averaged over ${r.rows.length} lengths from ${num(r.rows[0].tokens)} to ${num(r.rows[r.rows.length - 1].tokens)} tokens`;
+  const span = r => r.rows.length === 1 ? `at ${num(r.rows[0].tokens)} tokens` : `averaged over ${r.rows.length} lengths from ${num(r.rows[0].tokens)} to ${num(r.rows[r.rows.length - 1].tokens)} tokens`;
   const lengthsOf = r => r.rows.map(q => q.tokens).join(",");
-  const separate = a && b && lengthsOf(a) !== lengthsOf(b);
+  const different = a && b && workload(a.rows[0]) !== workload(b.rows[0]);
+  const separate = different || (a && b && lengthsOf(a) !== lengthsOf(b));
+  const over = r => different ? `${span(r)} (${settings(r.rows[0])})` : span(r);
   const out = [`On the ${S.c}, `, h("b", {}, S.m), " runs "];
   if (a) out.push(h("b", {}, x2(a.v)), " as fast as December 8 stock in 8-bit");
   if (a && b) out.push(separate ? `, ${over(a)}. In 16-bit it runs ` : " and ");
@@ -271,7 +288,16 @@ fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json()
   D = d;
   D.timings = D.timings.filter(r => scoredLevel(r.flags) >= 0);
   D.history = D.history.filter(r => scoredLevel(r.flags) >= 0);
-  NOW = new Map(); for (const r of D.timings) { const k = [r.card, r.model, r.mode, r.tokens].join("|"), o = NOW.get(k); if (!o || r.time >= o.time) NOW.set(k, r); }
+  NOW = new Map(); workloads = new Map();
+  for (const r of D.timings) {
+    const mode = [r.card, r.model, r.mode].join("|"), k = mode + "|" + r.tokens, o = NOW.get(k);
+    if (!o || r.time >= o.time) NOW.set(k, r);
+    if (!workloads.has(mode)) workloads.set(mode, new Map());
+    const groups = workloads.get(mode), key = workload(r);
+    if (!groups.has(key)) groups.set(key, new Map());
+    const rows = groups.get(key), prev = rows.get(r.tokens);
+    if (!prev || r.time >= prev.time) rows.set(r.tokens, r);
+  }
   D.history.sort((a, b) => a.time < b.time ? -1 : 1); $("#updated").textContent = `Updated ${new Date(D.updated).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}.`;
   $("#model").append(...D.models.map(m => new Option(m))); $("#card").append(...D.cards.map(c => new Option(c)));
   $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = e => set({n: +e.target.value});
