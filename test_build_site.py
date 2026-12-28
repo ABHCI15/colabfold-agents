@@ -46,8 +46,28 @@ class BuildSiteTest(unittest.TestCase):
         for ordered in (runs, runs[::-1]):
             with self.subTest(reversed=ordered != runs):
                 rows = self.build(ordered)
-                self.assertEqual(len(rows), 2)
+                self.assertEqual([r["samples"] for r in rows], [1, 5])
                 self.assertEqual({r["samples"]: r["speedup"] for r in rows}, {1: 2, 5: 3})
+
+    def test_latest_row_within_a_display_minute(self):
+        stock = [self.run_row(commit="28175e1d", samples=s) for s in (1, 5)]
+        older = self.run_row(commit="bbbbbbbb", samples=5, ts="2026-12-28T10:00:03Z")
+        for commit, when in [("bbbbbbbb", "10:00:51"), ("aaaaaaaa", "10:00:51"),
+                             ("bbbbbbbb", "10:00:03.5"), ("aaaaaaaa", "10:01:00")]:
+            newer = self.run_row(commit=commit, samples=1, ts=f"2026-12-28T{when}Z")
+            runs = stock + [older, newer]
+            for ordered in (runs, runs[::-1]):
+                with self.subTest(commit=commit, when=when, reversed=ordered != runs):
+                    rows = self.build(ordered)
+                    self.assertEqual([(r["samples"], r["time"]) for r in rows],
+                                     [(5, "2026-12-28T10:00Z"), (1, f"2026-12-28T{when[:5]}Z")])
+
+    def test_fractional_update_in_one_group(self):
+        early = self.run_row(ts="2026-12-28T10:00:03Z", total_ms=1500)
+        late = self.run_row(ts="2026-12-28T10:00:03.5Z", total_ms=1000)
+        runs = [self.run_row(commit="28175e1d"), early, late]
+        for ordered in (runs, runs[::-1]):
+            self.assertEqual([r["seconds"] for r in self.build(ordered)], [1.0])
 
     def test_same_session_stock_precedes_newer_stock(self):
         same_session = self.run_row(commit="28175e1d", total_ms=2000)
@@ -56,6 +76,8 @@ class BuildSiteTest(unittest.TestCase):
         self.assertEqual(rows[0]["stock"], 2)
         rows = self.build([newer, self.run_row()])
         self.assertEqual(rows[0]["stock"], 3)
+        latest = dict(newer, ts="2026-12-28T11:00:00.5Z", total_ms=4000)
+        self.assertEqual(self.build([newer, latest, self.run_row()])[0]["stock"], 4)
 
     def test_esmfold_estimate_keeps_actual_and_estimated_workloads(self):
         rows = self.build([

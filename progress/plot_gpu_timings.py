@@ -36,12 +36,13 @@ pending_csv = None
 if "--from" in sys.argv:
     card, new, base, rows = dict(CARDS), {}, {}, []
     same = lambda r: (r["who"], r["recycles"], r["steps"], r["samples"])
+    stamp = lambda r: r["ts"].removesuffix("Z")  # Sort :03 before :03.5, as in build_site.py.
     for l in open(sys.argv[sys.argv.index("--from") + 1]):
         r = json.loads(l)
         if r["gpu"] not in card or r["model"] not in MODELS or r["tokens"] not in LENGTHS or not r["warm"] or r.get("defines"): continue
         k = (r["gpu"], r["model"], r["tokens"], same(r))
         if r["commit"].startswith(STOCK):
-            if not r["flags"] and (k not in base or r["ts"] >= base[k]["ts"]): base[k] = r
+            if not r["flags"] and (k not in base or stamp(r) >= stamp(base[k])): base[k] = r
             continue
         level = scored_level(r["flags"])
         if level is None: continue
@@ -49,7 +50,7 @@ if "--from" in sys.argv:
         if not eight and "--no-fp8" not in r["flags"] and not re.search("H[12]00|A100|A30|A10G|A40|T4", r["gpu"]): continue
         rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", level), r))
     for b, k, r in rows:
-        if b in base and (k not in new or r["ts"] >= new[k]["ts"]): new[k] = r
+        if b in base and (k not in new or stamp(r) >= stamp(new[k])): new[k] = r
     if not new: raise SystemExit("No paired timings to plot")
     # Keep the existing CSV until all rows, the chart and the table are ready.
     with io.StringIO(newline="") as f:

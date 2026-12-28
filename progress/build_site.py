@@ -31,6 +31,7 @@ def timings(path):
     runs = [r for r in runs if r["gpu"] in CARDS and r["model"] in MODELS]
     base, new = {}, {}
     key = lambda r, samples: (r["gpu"], r["who"], r["model"], r["tokens"], r["recycles"], r["steps"], samples)
+    stamp = lambda r: r["ts"].removesuffix("Z")  # Sort :03 before :03.5.
     for r in runs:
         if r["commit"].startswith(STOCK) and not r["flags"]: base.setdefault(key(r, r["samples"]), []).append(r)
     for r in runs:
@@ -40,19 +41,23 @@ def timings(path):
         s = r["samples"]; b = base.get(key(r, s)); more = 0
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
         if not b: continue
-        b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=lambda x: x["ts"]))        # (the stock run of the same session, else the newest)
+        b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=stamp))        # (the stock run of the same session, else the newest)
         bs = stages(b); bt = b["total_ms"]
         if more: bt += more * (bs[1] + bs[2]); bs = [bs[0], bs[1] * s, bs[2] * s]
         k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], m, r["commit"][:8], r["recycles"], r["steps"], s)
-        if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (r["ts"], bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
-        new[k] = (r["ts"], r, bt, bs, bool(more))
+        if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (stamp(r), bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
+        new[k] = (stamp(r), r, bt, bs, bool(more))
     sec = lambda v: None if v is None else round(v / 1e3, 3)
     out = []
     for (card, who, model, n, m, commit, rec, steps, samples), (ts, r, bt, bs, est) in new.items():
-        out.append(dict(time=ts[:16] + "Z", commit=commit, card=card, model=MODELS[model], tokens=n, mode=m, flags=r["flags"] or "default", seconds=sec(r["total_ms"]),
+        out.append(dict(time=ts, commit=commit, card=card, model=MODELS[model], tokens=n, mode=m, flags=r["flags"] or "default", seconds=sec(r["total_ms"]),
                         stock=sec(bt), speedup=round(bt / r["total_ms"], 3), stages=[sec(x) for x in stages(r)], stock_stages=[sec(x) for x in bs],
                         recycles=rec, steps=steps, samples=samples, by=who, estimated=est))
-    return sorted(out, key=lambda r: (r["time"], r["commit"], r["card"], r["model"], r["tokens"], r["mode"], r["samples"]))
+    # For ties in a display minute, the page keeps the last row per card, model, length and mode.
+    out.sort(key=lambda r: (r["time"][:16], r["card"], r["model"], r["tokens"], r["mode"],
+                            r["time"], r["commit"], r["samples"], r["recycles"], r["steps"]))
+    for r in out: r["time"] = r["time"][:16] + "Z"
+    return out
 
 BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP's branch without and with token merging)
 def table(f):
