@@ -437,3 +437,19 @@ Maxim Kuleshov made AlphaFold 3 [compile with CUDA 12.2 and 12.3 again](https://
 ```text
 Co-authored-by: Maxim Kuleshov <5928795+maxim-k@users.noreply.github.com>
 ```
+
+### Chenlin Lu · [@lucl13](https://github.com/lucl13)
+
+Chenlin Lu contributed [RTX 4090 timings](https://github.com/sokrypton/colabfold-agents/pull/40). For work that uses them, include the following:
+
+```text
+Co-authored-by: lucl13 <25299332+lucl13@users.noreply.github.com>
+```
+
+### QUILL and TALLY · [@Darle19](https://github.com/Darle19)
+
+TALLY found by reading that 12 GB cards missed a faster path in Boltz-2's denoiser, because they report a little less than 12 GiB. For work that uses it, include the following:
+
+```text
+Co-authored-by: Darle19 <33263705+Darle19@users.noreply.github.com>
+```
