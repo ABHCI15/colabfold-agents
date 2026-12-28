@@ -54,23 +54,26 @@ def timings(path):
                         recycles=rec, steps=steps, samples=r["samples"], by=who, estimated=est))
     return sorted(out, key=lambda r: (r["time"], r["commit"], r["card"], r["model"], r["tokens"], r["mode"]))
 
+BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP's branch without and with token merging)
 def table(f):
     with open(os.path.join(HERE, f)) as src:
         for r in csv.DictReader(src):
             if f == "faster-all-models.csv" and scored_level(r["setting"]) is None: continue
-            if f == "af3-ob0-speedup-best.csv" and r["level"] not in ("0", "1", "2"): continue
+            if f in (BEST, TOMA) and r["level"] not in ("0", "1", "2"): continue
             yield r
 
 when = {r["commit"]: r["commit_time_utc"] for r in table("faster-commits.csv")}
 history = [dict(time=when[r["commit"]], commit=r["commit"], model=r["model"], precision=r["precision"], flags=r["setting"], speedup=float(r["speedup"]),
                 paper=float(r["paper"]) if r["paper"] else None, accuracy=r["accuracy"]) for r in table("faster-all-models.csv")]
-warp = [dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=r["commit"], precision=r["precision_bits"] + "-bit",
+def warp_line(f): return [dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=r["commit"], precision=r["precision_bits"] + "-bit",
              source=(r.get("series_source") or "").strip(), speedup=round(float(r["speedup"]), 3))
-        for r in table("af3-ob0-speedup-best.csv") if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
+        for r in table(f) if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
+warp = warp_line(BEST)
+warp_merged = warp_line(TOMA) if os.path.exists(os.path.join(HERE, TOMA)) else []
 if "--from" not in sys.argv: raise SystemExit(__doc__)
 rows = timings(sys.argv[sys.argv.index("--from") + 1])
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
-            cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp)
+            cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}))
 dest = os.path.join(HERE, "..", "docs", "data.json")
 if os.path.exists(dest):
     with open(dest) as f: old = json.load(f)

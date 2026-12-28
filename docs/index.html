@@ -171,10 +171,11 @@ function time() {
   if (S.all) for (const m of D.models) { const r = D.history.filter(q => q.model === m && q.precision === S.p); if (m !== S.m && r.length) series.push({pts: r.map(q => [T(q), q.speedup]), color: "var(--muted)", faint: true, bare: true, pick: m, name: `${m}, ${S.p}: ${x2(r[r.length - 1].speedup)}\nClick to choose it`}); }
   let xs = D.history.map(T), x = [Math.min(...xs), Math.max(...xs)];
   const warp = S.m === "OpenBind-0" && !S.all;
-  if (warp) for (const p of ["16-bit", "8-bit"]) {
-    const r = D.warp.filter(q => q.precision === p);
-    const pts = r.map(q => [T(q), q.speedup, `WARP's branch, ${p}: ${x2(q.speedup)}\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
-    series.push({pts, color: COLOR[p], faint: true, bare: true});
+  const merged = warp && D.warp_merged || [];      // (the same branch with token merging, in a file of its own)
+  if (warp) for (const p of ["16-bit", "8-bit"]) for (const [rows, how] of [[D.warp, ""], [merged, ", with token merging"]]) {
+    const r = rows.filter(q => q.precision === p); if (!r.length) continue;
+    const pts = r.map(q => [T(q), q.speedup, `WARP's branch, ${p}${how}: ${x2(q.speedup)}\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
+    series.push({pts, color: how ? `color-mix(in srgb, ${COLOR[p]} 60%, var(--panel))` : COLOR[p], dash: how ? "2 3" : undefined, faint: true, bare: true});
     x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T));
   }
   for (const p of ["16-bit", "8-bit"]) {
@@ -189,6 +190,7 @@ function time() {
   if (warp) {
     const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-best.csv";
     k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv}, "WARP's branch (thin lines, latest CSV)")]);
+    if (merged.length) k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)", "2 3"), "WARP's branch with token merging"]);
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
   key("#timekey", k);
