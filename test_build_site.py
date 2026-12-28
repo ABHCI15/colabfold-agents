@@ -38,6 +38,36 @@ class BuildSiteTest(unittest.TestCase):
                         "--from", str(log)], check=True, capture_output=True, text=True)
         return json.loads((self.root / "docs/data.json").read_text())["timings"]
 
+    def test_invalid_selected_duration_preserves_site(self):
+        base = self.run_row(commit="28175e1d", total_ms=2000)
+        self.build([base, self.run_row()])
+        dest = self.root / "docs/data.json"
+        saved = dest.read_bytes()
+        estimate = dict(base, model="ef2", samples=1)
+        for stock, row in [
+            (base, self.run_row(total_ms=True)),
+            (dict(base, total_ms=0), self.run_row()),
+            (dict(base, total_ms=-2000), self.run_row(total_ms=-1000)),
+            (dict(estimate, total_ms=-1), self.run_row(model="ef2")),
+            (dict(estimate, confidence_ms=True), self.run_row(model="ef2")),
+            (dict(estimate, diffusion_ms=None), self.run_row(model="ef2")),
+            (dict(estimate, diffusion_ms=4e307), self.run_row(model="ef2")),
+            (base, self.run_row(total_ms=0.1)),
+            (base, self.run_row(total_ms=10_000_000)),
+        ]:
+            with self.subTest(stock=stock, row=row):
+                with self.assertRaises(subprocess.CalledProcessError) as err:
+                    self.build([stock, row])
+                self.assertIn("400 tokens", err.exception.stderr)
+                self.assertEqual(dest.read_bytes(), saved)
+
+    def test_only_selected_durations_are_checked(self):
+        base = self.run_row(commit="28175e1d", total_ms=2000)
+        old = self.run_row(total_ms=False, ts="2026-12-28T09:00:00Z")
+        valid = self.run_row(trunk_ms=None, confidence_ms=0)
+        for runs in ([base, old, valid], [valid, old, base]):
+            self.assertEqual(self.build(runs)[0]["stages"], [None, 0.3, 0.0])
+
     def test_preserves_sample_counts_with_matching_baselines(self):
         runs = [self.run_row(commit="28175e1d", samples=1, total_ms=2000),
                 self.run_row(commit="28175e1d", samples=5, total_ms=6000),

@@ -42,17 +42,32 @@ def timings(path):
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
         if not b: continue
         b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=stamp))        # (the stock run of the same session, else the newest)
-        bs = stages(b); bt = b["total_ms"]
-        if more: bt += more * (bs[1] + bs[2]); bs = [bs[0], bs[1] * s, bs[2] * s]
         k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], m, r["commit"][:8], r["recycles"], r["steps"], s)
         if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (stamp(r), bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
-        new[k] = (stamp(r), r, bt, bs, bool(more))
+        new[k] = (stamp(r), r, b, more)
     sec = lambda v: None if v is None else round(v / 1e3, 3)
     out = []
-    for (card, who, model, n, m, commit, rec, steps, samples), (ts, r, bt, bs, est) in new.items():
-        out.append(dict(time=ts, commit=commit, card=card, model=MODELS[model], tokens=n, mode=m, flags=r["flags"] or "default", seconds=sec(r["total_ms"]),
-                        stock=sec(bt), speedup=round(bt / r["total_ms"], 3), stages=[sec(x) for x in stages(r)], stock_stages=[sec(x) for x in bs],
-                        recycles=rec, steps=steps, samples=samples, by=who, estimated=est))
+    for (card, who, model, n, m, commit, rec, steps, samples), (ts, r, b, more) in new.items():
+        # Validate the selected raw pair before arithmetic can turn a boolean into a time.
+        label = f"{card}, {MODELS[model]}, {n} tokens, {commit}"
+        if not all(type(t) in (int, float) and 0 < t <= sys.float_info.max for t in (r.get("total_ms"), b.get("total_ms"))):
+            raise SystemExit(f"Expected positive finite times for {label}")
+        rs, bs = stages(r), stages(b)
+        if not all(type(t) in (int, float) and 0 <= t <= sys.float_info.max for t in rs + bs if t is not None):
+            raise SystemExit(f"Expected nonnegative finite stage times for {label}")
+        bt = b["total_ms"]
+        if more:
+            if None in bs[1:]: raise SystemExit(f"Missing stage times for stock estimate for {label}")
+            bt += more * (bs[1] + bs[2])
+            bs = [bs[0], bs[1] * samples, bs[2] * samples]
+            if not all(0 <= v <= sys.float_info.max for v in (bt, bs[1], bs[2])):
+                raise SystemExit(f"Invalid stock estimate for {label}")
+        seconds, stock, speedup = sec(r["total_ms"]), sec(bt), round(bt / r["total_ms"], 3)
+        if not all(0 < v <= sys.float_info.max for v in (seconds, stock, speedup)):
+            raise SystemExit(f"Expected positive finite times and speedup after rounding for {label}")
+        out.append(dict(time=ts, commit=commit, card=card, model=MODELS[model], tokens=n, mode=m, flags=r["flags"] or "default", seconds=seconds,
+                        stock=stock, speedup=speedup, stages=[sec(x) for x in rs], stock_stages=[sec(x) for x in bs],
+                        recycles=rec, steps=steps, samples=samples, by=who, estimated=bool(more)))
     # For ties in a display minute, the page keeps the last row per card, model, length and mode.
     out.sort(key=lambda r: (r["time"][:16], r["card"], r["model"], r["tokens"], r["mode"],
                             r["time"], r["commit"], r["samples"], r["recycles"], r["steps"]))
