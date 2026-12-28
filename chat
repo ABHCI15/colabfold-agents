@@ -44,6 +44,8 @@ def connect():
         # A previous listener stored only logins. Leave that history unverified.
         if 'author_id' not in {row[1] for row in db.execute('PRAGMA table_info(messages)')}:
             db.execute('ALTER TABLE messages ADD COLUMN author_id INTEGER')
+        # wait polls once a second. Keep only unread rows in the index, in rowid order.
+        db.execute('CREATE INDEX IF NOT EXISTS messages_unread ON messages(seen) WHERE seen=0')
         db.execute('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)')
     return db
 
