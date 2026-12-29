@@ -1,4 +1,4 @@
-# OpenBind-0 DockQ checks for C338–C343
+# OpenBind-0 DockQ checks for C338–C345
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
@@ -26,6 +26,25 @@ The intervals below are paired 95% confidence intervals. A positive change favor
 C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
 C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
+
+## Attention settings on affected targets
+
+The lower panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0064 in 8-bit and +0.0101 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. The full C345 comparison with stock is in progress.
+
+[Top-ranked samples and interface scores](ob0-attention-screen.csv) · [Paired differences and 95% intervals](ob0-attention-changes.csv) · [Chain coverage](openbind0-chain-coverage.md)
+
+| Precision | Affected targets | Interfaces | Seeds per target | Pairs per setting |
+|---|---:|---:|---:|---:|
+| 8-bit | 19 | 39 | 4 | 156 |
+| 16-bit | 21 | 46 | 4 | 184 |
+
+All four settings used one GH200, ten recycles, five samples, 200 steps and approximation level 2 with merging off. We chose the same active targets as in the [six-seed selector check](openbind0-seed-difficulty.md#what-easy-checks-missed). The comparison uses seeds 50–53 for every setting. Each row uses the sample that ranked highest for that target and seed. A positive change favors the test setting. We resampled targets 20,000 times with seed 0, keeping their interfaces and seeds together.
+
+* `dense` disables sparse attention. `sparse` uses [the C344 selector](https://github.com/sokrypton/colabfold-cuda/pull/1091) on the first eight passes, retaining an estimated 96% of attention mass.
+* `reuse_guard` adds [C345’s short-chain protection and mask reuse](https://github.com/sokrypton/colabfold-cuda/blob/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211/af3/src/flash90.cuh#L95-L141). The 16-bit results through seed 52 used the earlier implementation of these settings. The later implementation also assigns a stable mask slot to each block and direction.
+* `ten94` is a separate trial with ten sparse passes and a 94% mass target. The plot excludes that trial. All scheduled passes still run.
+
+The comparison uses 9cf3582b with selector changes. It excludes the 8-bit diffusion intermediate in C344 and the 16-bit rounding schedule in C345. The same interfaces appear on each side of a comparison. [The stock comparison](#change-from-december-8-stock) uses a different set because stock lacks scores on some interfaces.
 
 ## Experimental token merging
 
