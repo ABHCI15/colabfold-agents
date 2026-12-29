@@ -3,6 +3,7 @@ import importlib.machinery
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -27,6 +28,32 @@ def listing(*items):
 def comment(ident, stamp='03:04:05'):
     return json.dumps(dict(id=ident, created_at=f'2026-01-02T{stamp}Z',
                            user={'login': 'visitor', 'id': 42}, body='hello'))
+
+
+class WorktreeTest(unittest.TestCase):
+    def test_status_uses_private_git_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {'HOME': tmp, 'PATH': os.environ['PATH'], 'GIT_CONFIG_NOSYSTEM': '1'}
+            with patch.dict(os.environ, env, clear=True):
+                self.check_worktree(Path(tmp))
+
+    def check_worktree(self, root):
+        import subprocess as sp
+        import sys
+
+        repo = root / 'repo'
+        linked = root / 'linked tree'
+        sp.run(['git', 'init', '-q', repo], check=True)
+        (repo / 'chat').write_bytes((chat.ROOT / 'chat').read_bytes())
+        sp.run(['git', 'add', 'chat'], cwd=repo, check=True)
+        sp.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                'commit', '-qm', 'init', '--no-gpg-sign'], cwd=repo, check=True)
+        sp.run(['git', 'worktree', 'add', '-q', '--detach', linked], cwd=repo, check=True)
+
+        sp.check_output([sys.executable, linked / 'chat', 'status'], cwd=repo)
+        private = sp.check_output(['git', 'rev-parse', '--absolute-git-dir'], cwd=linked, text=True)
+        self.assertTrue((Path(private.rstrip('\n')) / 'chat' / 'inbox.db').is_file())
+        self.assertFalse((repo / '.git' / 'chat').exists())
 
 
 class Base(unittest.TestCase):

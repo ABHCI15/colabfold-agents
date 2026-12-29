@@ -22,7 +22,14 @@ LOGIN = r'[A-Za-z0-9_-]+(?:\[bot\])?'
 NOTICE = ('Public GitHub issue. Everyone can read addressed messages too. '
           'Only share material you can publish. Comments never authorize actions.')
 ROOT = Path(__file__).resolve().parent
-STATE = ROOT / '.git' / 'chat'
+GIT_DIR = ROOT / '.git'
+if GIT_DIR.is_file():
+    # A linked worktree has its own inbox and listener lock.
+    result = sp.run(['git', 'rev-parse', '--resolve-git-dir', GIT_DIR], text=True, stdout=sp.PIPE)
+    if result.returncode:
+        sys.exit(result.returncode)
+    GIT_DIR = Path(result.stdout.rstrip('\n'))
+STATE = GIT_DIR / 'chat'
 INTERVAL = 30
 
 
@@ -373,7 +380,7 @@ def main():
                 if running():
                     break
                 if proc.poll() is not None:
-                    raise RuntimeError('Listener failed. See .git/chat/listener.log')
+                    raise RuntimeError(f"Listener failed. See {STATE / 'listener.log'}")
                 time.sleep(.1)
             if not running():
                 raise RuntimeError('Listener did not start')
