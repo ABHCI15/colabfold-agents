@@ -310,13 +310,20 @@ def listen(db):
             delay -= 1
             if delay > 0:
                 continue
+            delay = INTERVAL
             try:
-                sync(db, poll=True)
-                delay = INTERVAL
-            except (RuntimeError, ValueError, OSError, sp.TimeoutExpired) as exc:
-                with db:
-                    put(db, 'error', str(exc))
-                delay = 60
+                try:
+                    sync(db, poll=True)
+                except (RuntimeError, ValueError, OSError, sp.TimeoutExpired) as exc:
+                    delay = 60
+                    with db:
+                        put(db, 'error', str(exc))
+            except sqlite3.OperationalError as exc:
+                # A marking read can hold the writer lock even while recording a poll error.
+                if str(exc) != 'database is locked':
+                    raise
+                detail = f'{exc.__context__}: ' if exc.__context__ else ''
+                print(f'{detail}{exc}. Waiting for the next poll.', file=sys.stderr, flush=True)
 
 
 def status(db):
