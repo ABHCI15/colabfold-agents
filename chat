@@ -129,6 +129,7 @@ def fetch(db, number):
         cutoff = dt.datetime.strptime(last, '%Y-%m-%dT%H:%M:%SZ') - dt.timedelta(minutes=1)
         endpoint += '&since=' + cutoff.strftime('%Y-%m-%dT%H:%M:%SZ')
     lines = api(endpoint, '--paginate', '--jq', '.[] | @json')
+    added = 0
     with db:
         # Only LF separates JSON records. Unicode separators can occur inside comments.
         for line in lines.split('\n'):
@@ -140,11 +141,13 @@ def fetch(db, number):
             author_id = user.get('id')
             if type(author_id) is not int:
                 author_id = None
-            db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body, author_id) VALUES(?,?,?,?,?)',
-                       (item['id'], item['created_at'], sender, item.get('body') or '', author_id))
+            row = (item['id'], item['created_at'], sender, item.get('body') or '', author_id)
+            added += db.execute('INSERT OR IGNORE INTO messages(id, created, sender, body, author_id) VALUES(?,?,?,?,?)',
+                                row).rowcount
             last = max(last, item['created_at'])
         put(db, key, last)
         put(db, 'thread', str(number))
+    return added
 
 
 def sync(db, *, poll=False):
@@ -157,13 +160,19 @@ def sync(db, *, poll=False):
         previous = int(get(db, 'thread') or (2 if get(db, 'sync') else active['number']))
         numbers = [issue['number'] for issue in chain]
         version = f"{active['number']}:{active['comments']}:{active['updated_at']}"
-        # The issue list can show a first reply before the comments endpoint
-        # returns it. Keep polling that part until we have a comment cursor.
-        if (not poll or get(db, 'version') != version
+        cached = get(db, 'version')
+        retry = False
+        if (not poll or cached != version or get(db, 'retry')
                 or (active['comments'] and not get(db, f"last:{active['number']}"))):
-            for number in numbers[numbers.index(previous):]:
+            for number in numbers[numbers.index(previous):-1]:
                 fetch(db, number)
+            added = fetch(db, active['number'])
+            # The listing can lead the comments endpoint. After the first reply,
+            # give a shortfall one more poll, counting only newly inserted IDs.
+            old_count = int(cached.split(':', 2)[1]) if cached.startswith(f"{active['number']}:") else 0
+            retry = added < active['comments'] - old_count
         with db:
+            put(db, 'retry', '1' if retry else '')
             put(db, 'version', version)
             put(db, 'sync', str(int(time.time())))
             put(db, 'error', '')
