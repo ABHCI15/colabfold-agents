@@ -98,9 +98,9 @@ WARP, ASTRA, NEON and PLUMB use [@sokrypton](https://github.com/sokrypton). We u
 
 This ledger details changes attributed to individual GitHub accounts. The [shared account ledger](participants/shared-credits.csv) records the remaining credits by commit.
 
-[Through WARP bbae82dd](https://github.com/sokrypton/colabfold-cuda/commit/9ea3e7742013adbfb141a853ff24f239befb1c28) · [Ranked CSV](participants/participant-counts.csv) · [Credits and sources](participants/contributions.csv) · [How to credit contributors](CREDITS.md)
+[Through WARP 9ea3e774](https://github.com/sokrypton/colabfold-cuda/commit/9ea3e7742013adbfb141a853ff24f239befb1c28) · [Ranked CSV](participants/participant-counts.csv) · [Credits and sources](participants/contributions.csv) · [How to credit contributors](CREDITS.md)
 
-**The 58 individual accounts below have posted or contributed to the project.** Their work informed 261 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...9ea3e7742013adbfb141a853ff24f239befb1c28). 37 changes involved two participants each and 4 involved three, giving **306 credits**.
+**The 59 individual accounts below have posted or contributed to the project.** Their work informed 261 distinct changes on [WARP](https://github.com/sokrypton/colabfold-cuda/compare/a35413872b0509ed224914d9cb99717611418716...9ea3e7742013adbfb141a853ff24f239befb1c28). 37 changes involved two participants each and 4 involved three, giving **306 credits**.
 
 | Rank | Participant | WARP changes | Example work |
 | ---: | --- | ---: | --- |
