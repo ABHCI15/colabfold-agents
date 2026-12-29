@@ -36,7 +36,11 @@ Against stock, 514 of 792 scores were acceptable with 8-bit merging and 511 with
 
 The `toma8` and `toma16` columns add `--toma` to the corresponding level 2 settings. For the 8-bit check we used C341 with both C342 trunk trim settings at two. Both ToMA runs kept all MSA rows and triangle keys. The confidence head also uses merging.
 
-**Confidence can move in either direction even on identical coordinates.** Fable isolated the effect of the merged confidence head. On two inputs in both precisions the mean pLDDT increased by 0.30 to 1.25 points. On three other inputs in 8-bit it decreased by about 0.4 to 8 points. With the same structures, changing the head changed the highest-ranked sample on five of six seeds for 8d9z and none for 8wt6. These small checks do not give a general correction factor.
+**Merging can change reported confidence without moving a single atom.** In [Fable’s C342 comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8169349791), the five 16-bit samples for 8wt6 had identical coordinates with the two confidence heads. Averaged over the samples, the four protein chains scored 49–53 pLDDT with the merged head and 66–68 with the full head. The drop was 15–17 points per chain. On 8d9z in 8-bit, some small ligands lost 7–17 points. In protein-only tests the change sometimes went the other way. These examples do not establish a general correction factor.
+
+On C342, [`AF3_CONF_TOMA=0`](https://github.com/sokrypton/colabfold-cuda/blob/f223b2edfa886cc84d58ef20b382a0ace0e81198/af3/src/common.cuh#L3422-L3435) restores the full confidence head while leaving the other `--toma` settings in place. The two C342 ToMA timings use the original merged head. Runs without `--toma` already use the full head.
+
+**Restoring the full head alone did not clear either 8-bit DockQ check.** With all other merging settings unchanged, the top-ranked sample changed in 257 of 516 target–seed pairs. Where the selection stayed the same, all 414 interface scores matched. Against stock on 792 matched scores, mean DockQ changed by −0.01285 (95% interval −0.03767 to +0.00582) and the acceptable share by +0.13 percentage points (−2.26 to +2.54). This is an accuracy comparison only. We did not substitute those settings into the speed chart.
 
 ## What the rows represent
 
