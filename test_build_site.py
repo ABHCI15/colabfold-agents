@@ -38,6 +38,18 @@ class BuildSiteTest(unittest.TestCase):
                         "--from", str(log)], check=True, capture_output=True, text=True)
         return json.loads((self.root / "docs/data.json").read_text())["timings"]
 
+    def test_no_paired_timings_preserves_site(self):
+        base = self.run_row(commit="28175e1d")
+        self.build([base, self.run_row()])
+        dest = self.root / "docs/data.json"
+        saved = dest.read_bytes()
+        for rows in ([], [base], [base, self.run_row(samples=1)], [base, self.run_row(warm=False)]):
+            with self.subTest(rows=rows):
+                with self.assertRaises(subprocess.CalledProcessError) as err:
+                    self.build(rows)
+                self.assertIn("No paired timings", err.exception.stderr)
+                self.assertEqual(dest.read_bytes(), saved)
+
     def test_invalid_selected_duration_preserves_site(self):
         base = self.run_row(commit="28175e1d", total_ms=2000)
         self.build([base, self.run_row()])
