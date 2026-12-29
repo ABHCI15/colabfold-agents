@@ -414,6 +414,19 @@ With `--toma` the same build reached 3.391× and 2.523×. Gemini repeated all se
 
 For mixed lengths, [C349 clears unused key and value slots](https://github.com/sokrypton/colabfold-cuda/blob/ba5b49a73747bd73c1c47f985e740542d03ba6f2/af3/src/tout90.cuh#L1587-L1642) in the final column tile. On C348, a previous job could leave nonfinite values there and cause retries on a later job. On the patched H100 build, a 1,000-token run after a synthetic 1,838-token input matched the same run by itself at both precisions. That check used two recycles, one sample and four steps. The chart uses the full single-job workload.
 
+[C350](https://github.com/sokrypton/colabfold-cuda/commit/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1) reached 3.479× and 2.555× without merging. With `--toma`, the corresponding speeds were 3.384× and 2.513×. The [8-bit mask changes](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/flash90.cuh#L10556-L10572) and [earlier mask read in 16-bit attention](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/flash90.cuh#L7125-L7134) keep the selected tiles. The first seven-length sweep matched C349 across all 19 output files per setting, including the five samples, confidence outputs and ranking. The main sweep was repeated with fresh output paths after a delay writing to existing paths. The initial run measured 3.469142× and 2.549317×. The chart uses the repeat, which produced the same 42 top-ranked coordinate files across the cold and warm calls. [C349 remains the latest DockQ estimate](benchmarks/openbind0-dockq.md).
+
+The [default switch](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/af3.cu#L992-L994) changes two things on eligible inputs. The main run uses sparse triangle attention and keeps tokens separate. The lighter lines show dense triangle attention with token merging. In the [1,400-token timings](benchmarks/ob0-toma-timings.csv), merging saved 102 ms in 8-bit diffusion and 162 ms in 16-bit diffusion, while the dense trunk cost an extra 695 ms and 865 ms, respectively. To isolate merging, set `AF3_FL_SP_MODE=2` in both runs and change only `--toma`. Report that comparison separately.
+
+At 1,400 tokens, a separate comparison ran C349, C350, C350 and C349 in that order. Each cell averages two warm calls.
+
+| Precision | Warm runs in order, ms | Average runtime |
+|---|---|---|
+| 8-bit | 5,141.60, 5,120.55, 5,102.55, 5,147.80 | 5,144.70 ms on C349 and 5,111.55 ms on C350 (−0.64%) |
+| 16-bit | 7,309.00, 7,288.95, 7,280.85, 7,305.45 | 7,307.23 ms on C349 and 7,284.90 ms on C350 (−0.31%) |
+
+The chart uses the seven-length sweep.
+
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
