@@ -1,0 +1,868 @@
+[
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1000,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1000-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1000-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1000-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "193900cf40469fc74de3d25123f58998d14aab77e3b127b01fc0331ec3ca6d19",
+      "model.idx": "ab43dd8c108effe82ee7d7c76abfdfa76cd393b12f916da94366a6bb6cb393ed",
+      "template.pdb": "1504d454c5c163bb10aaf37dd3a9b95f5b584b62d9cdd7d0d1fe816f3cc48198",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1000,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000,$BENCH_ROOT/inputs/1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1000-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1000-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1000-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "193900cf40469fc74de3d25123f58998d14aab77e3b127b01fc0331ec3ca6d19",
+      "model.idx": "ab43dd8c108effe82ee7d7c76abfdfa76cd393b12f916da94366a6bb6cb393ed",
+      "template.pdb": "1504d454c5c163bb10aaf37dd3a9b95f5b584b62d9cdd7d0d1fe816f3cc48198",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1200,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/1200,$BENCH_ROOT/inputs/1200,$BENCH_ROOT/inputs/1200",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1200-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1200-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1200-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "692bcd8af48bf3e3f6ca5b7253cc563b82599c0defc634f1f247e718d438b0e7",
+      "model.idx": "7ff0ca3e9a2ec8400a20f0179247846b34629429fa658422d772580dfa7eb2b5",
+      "template.pdb": "db6a90be1b54b408160852eb5254d909f266f5b66395f8689fc2b8eebaeb48e4",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1200,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/1200,$BENCH_ROOT/inputs/1200,$BENCH_ROOT/inputs/1200",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1200-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1200-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1200-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "692bcd8af48bf3e3f6ca5b7253cc563b82599c0defc634f1f247e718d438b0e7",
+      "model.idx": "7ff0ca3e9a2ec8400a20f0179247846b34629429fa658422d772580dfa7eb2b5",
+      "template.pdb": "db6a90be1b54b408160852eb5254d909f266f5b66395f8689fc2b8eebaeb48e4",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1400,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/1400,$BENCH_ROOT/inputs/1400,$BENCH_ROOT/inputs/1400",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1400-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1400-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1400-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "d19667905405457be4d8af131ac825d29bb0ec416e972f72c19b523eed1418ed",
+      "model.idx": "c6351e50ed6e306c2d2eeabe5e04b7b5e22fcef6a8d919d80d51aab9d318abb7",
+      "template.pdb": "e95deb99e5e9e020ddc0f0d6ca9b77795f5beaf737dc17e20ac46dbc64161d6c",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 1400,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/1400,$BENCH_ROOT/inputs/1400,$BENCH_ROOT/inputs/1400",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/1400-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/1400-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/1400-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "d19667905405457be4d8af131ac825d29bb0ec416e972f72c19b523eed1418ed",
+      "model.idx": "c6351e50ed6e306c2d2eeabe5e04b7b5e22fcef6a8d919d80d51aab9d318abb7",
+      "template.pdb": "e95deb99e5e9e020ddc0f0d6ca9b77795f5beaf737dc17e20ac46dbc64161d6c",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 200,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/200,$BENCH_ROOT/inputs/200,$BENCH_ROOT/inputs/200",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/200-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/200-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/200-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "9b96c56fdd6a0509f591799b33ede9c11cd4c5a4c8a453ced1405bc2fec5d424",
+      "model.idx": "824a2ea94c7cfbbe86e1787a949f58f1f1a619982db3b3d4294a22b34b6a9417",
+      "template.pdb": "4c4ccc43a393256ab1fbb5f9c53a47face1f1362c45898247fa602269df2c570",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 200,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/200,$BENCH_ROOT/inputs/200,$BENCH_ROOT/inputs/200",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/200-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/200-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/200-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "9b96c56fdd6a0509f591799b33ede9c11cd4c5a4c8a453ced1405bc2fec5d424",
+      "model.idx": "824a2ea94c7cfbbe86e1787a949f58f1f1a619982db3b3d4294a22b34b6a9417",
+      "template.pdb": "4c4ccc43a393256ab1fbb5f9c53a47face1f1362c45898247fa602269df2c570",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 400,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/400-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/400-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/400-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "c1a51d911ff5c69119ab8825309bbcac728e8c66e6f4fd39c0cd1309925ef604",
+      "model.idx": "143f15a6cbb08695c31d42f1c615a2ffcce75abd4210722a7d0357ec62867042",
+      "template.pdb": "9bdd277670742f687fdb0a7c0d1b435de514ccdd37964eec3f55bbfa04905037",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 400,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400,$BENCH_ROOT/inputs/400",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/400-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/400-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/400-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "c1a51d911ff5c69119ab8825309bbcac728e8c66e6f4fd39c0cd1309925ef604",
+      "model.idx": "143f15a6cbb08695c31d42f1c615a2ffcce75abd4210722a7d0357ec62867042",
+      "template.pdb": "9bdd277670742f687fdb0a7c0d1b435de514ccdd37964eec3f55bbfa04905037",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 600,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/600,$BENCH_ROOT/inputs/600,$BENCH_ROOT/inputs/600",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/600-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/600-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/600-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "f2f5dc49c21e476c15da45a91725904d25b008e8da4d2c19c3d127d7677cf8e1",
+      "model.idx": "50f6267928baf87a4353cd20f6cd4652e3cac66c6fb5e2364f18be5d42a22b31",
+      "template.pdb": "d3a4ac4b9835329007e93d4f0876d7ec7df4d449be379135fdbe6a815ff65a46",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 600,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/600,$BENCH_ROOT/inputs/600,$BENCH_ROOT/inputs/600",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/600-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/600-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/600-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "f2f5dc49c21e476c15da45a91725904d25b008e8da4d2c19c3d127d7677cf8e1",
+      "model.idx": "50f6267928baf87a4353cd20f6cd4652e3cac66c6fb5e2364f18be5d42a22b31",
+      "template.pdb": "d3a4ac4b9835329007e93d4f0876d7ec7df4d449be379135fdbe6a815ff65a46",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 800,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/800,$BENCH_ROOT/inputs/800,$BENCH_ROOT/inputs/800",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/800-candidate/f0.cif,$BENCH_ROOT/results/20261228T173918Z/800-candidate/f1.cif,$BENCH_ROOT/results/20261228T173918Z/800-candidate/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "8459f3e216f9496675b12c2addc7667af77873066801d2556be1042a6688e110",
+      "model.idx": "20c837ba3dc3eeca16caf1d0074f659f163cf65cc9cabb645c03099ab3ae5a1a",
+      "template.pdb": "00f04bc226102a0d2844393a233247aaa1bd2836f88a2c4525af36784849749f",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T173918Z",
+    "model": "openbind0",
+    "tokens": 800,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/800,$BENCH_ROOT/inputs/800,$BENCH_ROOT/inputs/800",
+      "--bundle=$BENCH_ROOT/weights/af3am-openbind0",
+      "--family=openbind0",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T173918Z/800-stock/f0.cif,$BENCH_ROOT/results/20261228T173918Z/800-stock/f1.cif,$BENCH_ROOT/results/20261228T173918Z/800-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/openfold3/openbind0.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "8459f3e216f9496675b12c2addc7667af77873066801d2556be1042a6688e110",
+      "model.idx": "20c837ba3dc3eeca16caf1d0074f659f163cf65cc9cabb645c03099ab3ae5a1a",
+      "template.pdb": "00f04bc226102a0d2844393a233247aaa1bd2836f88a2c4525af36784849749f",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175153Z",
+    "model": "chai1",
+    "tokens": 1000,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/chai1-1000,$BENCH_ROOT/inputs/chai1-1000,$BENCH_ROOT/inputs/chai1-1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-chai1",
+      "--family=chai1",
+      "--recycles=11",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175153Z/1000-candidate/f0.cif,$BENCH_ROOT/results/20261228T175153Z/1000-candidate/f1.cif,$BENCH_ROOT/results/20261228T175153Z/1000-candidate/f2.cif",
+      "--esm-bundle=$BENCH_ROOT/weights/af3am-esm2",
+      "--fp8"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/409646dfb573f2b008a2c96537cf2d5aca82908a/chai1/chai1.int8.bin.zst",
+    "esm_weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/lm/esm2.bin.zst",
+    "inputs": {
+      "model.bin": "3aeadd5c1bb33653522b6257c19d2f2f81af2655c12dd03c0c237bf2884755c3",
+      "model.idx": "6375b4e9ca5eaa819417ae32d3710fce215b5057d5d41e789cdba9d383ccdc38",
+      "template.pdb": "1504d454c5c163bb10aaf37dd3a9b95f5b584b62d9cdd7d0d1fe816f3cc48198",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175153Z",
+    "model": "chai1",
+    "tokens": 1000,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/chai1-1000,$BENCH_ROOT/inputs/chai1-1000,$BENCH_ROOT/inputs/chai1-1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-chai1",
+      "--family=chai1",
+      "--recycles=11",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175153Z/1000-stock/f0.cif,$BENCH_ROOT/results/20261228T175153Z/1000-stock/f1.cif,$BENCH_ROOT/results/20261228T175153Z/1000-stock/f2.cif",
+      "--esm-bundle=$BENCH_ROOT/weights/af3am-esm2"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/409646dfb573f2b008a2c96537cf2d5aca82908a/chai1/chai1.int8.bin.zst",
+    "esm_weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/lm/esm2.bin.zst",
+    "inputs": {
+      "model.bin": "3aeadd5c1bb33653522b6257c19d2f2f81af2655c12dd03c0c237bf2884755c3",
+      "model.idx": "6375b4e9ca5eaa819417ae32d3710fce215b5057d5d41e789cdba9d383ccdc38",
+      "template.pdb": "1504d454c5c163bb10aaf37dd3a9b95f5b584b62d9cdd7d0d1fe816f3cc48198",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175153Z",
+    "model": "chai1",
+    "tokens": 400,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/chai1-400,$BENCH_ROOT/inputs/chai1-400,$BENCH_ROOT/inputs/chai1-400",
+      "--bundle=$BENCH_ROOT/weights/af3am-chai1",
+      "--family=chai1",
+      "--recycles=11",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175153Z/400-candidate/f0.cif,$BENCH_ROOT/results/20261228T175153Z/400-candidate/f1.cif,$BENCH_ROOT/results/20261228T175153Z/400-candidate/f2.cif",
+      "--esm-bundle=$BENCH_ROOT/weights/af3am-esm2",
+      "--fp8"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/409646dfb573f2b008a2c96537cf2d5aca82908a/chai1/chai1.int8.bin.zst",
+    "esm_weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/lm/esm2.bin.zst",
+    "inputs": {
+      "model.bin": "0d1706edf98e89c8dd86a4a187f8d235b91b47fa8a9cd5e31cb8d3cbefb4865c",
+      "model.idx": "29de150717fc856295447d23394238817885c5673013293d68dfb6599c611e8e",
+      "template.pdb": "9bdd277670742f687fdb0a7c0d1b435de514ccdd37964eec3f55bbfa04905037",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175153Z",
+    "model": "chai1",
+    "tokens": 400,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/chai1-400,$BENCH_ROOT/inputs/chai1-400,$BENCH_ROOT/inputs/chai1-400",
+      "--bundle=$BENCH_ROOT/weights/af3am-chai1",
+      "--family=chai1",
+      "--recycles=11",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175153Z/400-stock/f0.cif,$BENCH_ROOT/results/20261228T175153Z/400-stock/f1.cif,$BENCH_ROOT/results/20261228T175153Z/400-stock/f2.cif",
+      "--esm-bundle=$BENCH_ROOT/weights/af3am-esm2"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/409646dfb573f2b008a2c96537cf2d5aca82908a/chai1/chai1.int8.bin.zst",
+    "esm_weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/98f787eacd6e49cdba88e044622773a8702f03fe/lm/esm2.bin.zst",
+    "inputs": {
+      "model.bin": "0d1706edf98e89c8dd86a4a187f8d235b91b47fa8a9cd5e31cb8d3cbefb4865c",
+      "model.idx": "29de150717fc856295447d23394238817885c5673013293d68dfb6599c611e8e",
+      "template.pdb": "9bdd277670742f687fdb0a7c0d1b435de514ccdd37964eec3f55bbfa04905037",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175636Z",
+    "model": "opendde",
+    "tokens": 1000,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+      "--family=opendde",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175636Z/1000-candidate/f0.cif,$BENCH_ROOT/results/20261228T175636Z/1000-candidate/f1.cif,$BENCH_ROOT/results/20261228T175636Z/1000-candidate/f2.cif",
+      "--fp8"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/47c4b67e37ed606c959f91502bf260087de28a43/opendde/opendde.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "608b80c0df46dd70ca5fb001bfb0697cc5133d0238e481d4cd05cb58135f5ed8",
+      "model.idx": "f850bbc986fdb5b8d0c1decd770f341e588d6de192bce7c965b4e8bb772f91f5",
+      "template.pdb": "e7c35c741842f7486eb7c6d8bc4ac5174bdd6e9345026d30c60592e0e0cf317d",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175636Z",
+    "model": "opendde",
+    "tokens": 1000,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000",
+      "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+      "--family=opendde",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175636Z/1000-stock/f0.cif,$BENCH_ROOT/results/20261228T175636Z/1000-stock/f1.cif,$BENCH_ROOT/results/20261228T175636Z/1000-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/47c4b67e37ed606c959f91502bf260087de28a43/opendde/opendde.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "608b80c0df46dd70ca5fb001bfb0697cc5133d0238e481d4cd05cb58135f5ed8",
+      "model.idx": "f850bbc986fdb5b8d0c1decd770f341e588d6de192bce7c965b4e8bb772f91f5",
+      "template.pdb": "e7c35c741842f7486eb7c6d8bc4ac5174bdd6e9345026d30c60592e0e0cf317d",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175636Z",
+    "model": "opendde",
+    "tokens": 400,
+    "mode": "candidate",
+    "build": {
+      "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+      "cpp": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+      "binary": "$CUDA_SOURCE/cf-af3",
+      "sha256": "c5f3eb3d341fbd778018fb93ce4704ac920d424be3f2c82ca795450cf754f6ce",
+      "build_seconds": 416.9,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$CUDA_SOURCE/cf-af3",
+      "$BENCH_ROOT/inputs/opendde-400,$BENCH_ROOT/inputs/opendde-400,$BENCH_ROOT/inputs/opendde-400",
+      "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+      "--family=opendde",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175636Z/400-candidate/f0.cif,$BENCH_ROOT/results/20261228T175636Z/400-candidate/f1.cif,$BENCH_ROOT/results/20261228T175636Z/400-candidate/f2.cif",
+      "--fp8"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/47c4b67e37ed606c959f91502bf260087de28a43/opendde/opendde.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "d41d63fd22c28e66939350270bc15ab7a2be90e6199c8fccc2ff7fba2f1f9e1b",
+      "model.idx": "ebb3fed47bf43a652e17e9f314006ad492659faa16ea585bb5ee31c893af104e",
+      "template.pdb": "7c40a82b77dbce255ba9e0e42332d5ff4e09f593f14a3af38c56853b927541ef",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "session": "20261228T175636Z",
+    "model": "opendde",
+    "tokens": 400,
+    "mode": "stock",
+    "build": {
+      "commit": "28175e1d780f023daffaee7b6ae2b880ef017560",
+      "cpp": "0356327bb18325f7c4403c9d7d4f65bb9b63bbb0",
+      "binary": "$BENCH_ROOT/stock/cf-af3",
+      "sha256": "1144f5806046d825e3d06fab671c1f15b379c66d331707ccb5ea8657d77fd2c0",
+      "build_seconds": 141.1,
+      "command": [
+        "bash",
+        "build.sh",
+        "af3",
+        "--cuda-home=$BENCH_ROOT/cuda-12.8",
+        "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+      ]
+    },
+    "command": [
+      "$BENCH_ROOT/stock/cf-af3",
+      "$BENCH_ROOT/inputs/opendde-400,$BENCH_ROOT/inputs/opendde-400,$BENCH_ROOT/inputs/opendde-400",
+      "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+      "--family=opendde",
+      "--recycles=10",
+      "--samples=5",
+      "--steps=200",
+      "--seed=1",
+      "--out=$BENCH_ROOT/results/20261228T175636Z/400-stock/f0.cif,$BENCH_ROOT/results/20261228T175636Z/400-stock/f1.cif,$BENCH_ROOT/results/20261228T175636Z/400-stock/f2.cif"
+    ],
+    "weights": "https://huggingface.co/sokrypton/af3-any-model/resolve/47c4b67e37ed606c959f91502bf260087de28a43/opendde/opendde.int8.bin.zst",
+    "esm_weights": null,
+    "inputs": {
+      "model.bin": "d41d63fd22c28e66939350270bc15ab7a2be90e6199c8fccc2ff7fba2f1f9e1b",
+      "model.idx": "ebb3fed47bf43a652e17e9f314006ad492659faa16ea585bb5ee31c893af104e",
+      "template.pdb": "7c40a82b77dbce255ba9e0e42332d5ff4e09f593f14a3af38c56853b927541ef",
+      "components.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

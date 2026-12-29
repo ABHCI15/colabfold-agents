@@ -1,0 +1,16 @@
+{
+  "commit": "d9a8ab076d102e2d5558094f9987ca0b2e927a4f",
+  "binary": "$BENCH_ROOT/opendde-diag/cf-af3",
+  "command": [
+    "bash",
+    "build.sh",
+    "af3",
+    "--cuda-home=$BENCH_ROOT/cuda-12.8",
+    "--rpath=$BENCH_ROOT/cuda-12.8/lib"
+  ],
+  "sha256": "2cb17d431c33d266dd2724cff56e4b836f52e764499f2ac7cb11d2fa4c6174ba",
+  "build_seconds": 421.86150323699985,
+  "attribution": "Diagnostic-only host tracing and optional cap; no production change.",
+  "cpp_commit": "4bc4254b866c7856ce27d746a9377a29dfc9a2d4",
+  "diagnostic_patch_sha256": "7a648157476a340f755bc0122d753530fe9b5da1f805a41fbfda6edd98fb5766"
+}

@@ -1,0 +1,79 @@
+diff --git a/af3/src/af3.cu b/af3/src/af3.cu
+index 978df1ca..d91aef00 100644
+--- a/af3/src/af3.cu
++++ b/af3/src/af3.cu
+@@ -1405,6 +1405,10 @@ static int foldMain(int argc, char** argv) {
+     if (!TRUNK_PAIR16) pairToF32(t);  // (a bf16 trunk's pair, for the heads, the sampler and the confidence head)
+     else if (t.prevPair) { CK(cudaFreeAsync(t.prevPair, STREAM)); t.prevPair = nullptr; ++MEM_GEN; }   // (pairToF32's other half)
+     releaseConcatCopies(); memReport("trunk");
++    if (M.flag("trunk.dialect.structuralTokens")) {
++      ddeInvestigationHash("trunk.pair", t.pair, pairs * t.C * (TRUNK_PAIR16 ? 2 : 4));
++      ddeInvestigationHash("trunk.single", t.single, (size_t)t.n * t.Cs * 4);
++    }
+     auto f1 = clock();
+     if (STAGES) {     // the trunk's stages, then the diffusion's below
+       double total = 0; for (auto& [k, v] : STAGE_MS) total += v;
+diff --git a/af3/src/common.cuh b/af3/src/common.cuh
+index cbd8470d..c02f7559 100644
+--- a/af3/src/common.cuh
++++ b/af3/src/common.cuh
+@@ -2847,6 +2847,16 @@ inline void serveJobs(const std::string& dir, const char* name,
+   }
+ }
+ // --mem: device memory in use at a phase boundary, and the largest scratch buffers
++// Local diagnostic only: read bytes to host without allocating device storage.
++inline void ddeInvestigationHash(const std::string& name, const void* ptr, size_t bytes) {
++  if (!getenv("DDE_DIAG_HASH")) return;
++  CK(lfDeviceSynchronize());
++  std::vector<unsigned char> data(bytes);
++  CK(cudaMemcpy(data.data(), ptr, bytes, cudaMemcpyDeviceToHost));
++  unsigned long long h = 14695981039346656037ull;
++  for (unsigned char x : data) { h ^= x; h *= 1099511628211ull; }
++  fprintf(stderr, "DDE_HASH %s bytes=%zu fnv1a64=%016llx\n", name.c_str(), bytes, h);
++}
+ inline void memReport(const char* at) {
+   if (!proc().mem) return;
+   cudaStreamCaptureStatus capturing;                 // (a recycle pass being captured: no sync there)
+diff --git a/af3/src/pairtrack.cuh b/af3/src/pairtrack.cuh
+index 38bdd30e..35a7bc47 100644
+--- a/af3/src/pairtrack.cuh
++++ b/af3/src/pairtrack.cuh
+@@ -4297,6 +4297,16 @@ void gridAttention(float* pair, const float* mask, int n, int C, int heads, int
+   }
+ #endif
+   // (a Hopper card's chunks: a multiple of 16 rows each and a last one of 64 + total % 16, whatever R is. R follows the free memory
++  if (pre.rfind("refiner.blocks.", 0) == 0) {
++    const size_t originalR = R;
++    if (pre == "refiner.blocks.3.pairAttention2") {
++      const char* cap = getenv("DDE_DIAG_CAP");
++      if (cap && atoi(cap) > 0) R = std::min<size_t>(R, atoi(cap));
++    }
++    if (getenv("DDE_DIAG"))
++      fprintf(stderr, "DDE_GRID %s n=%d C=%d D=%d tr=%d budget=%zu chosen=%zu\n", pre.c_str(), n, C, D, (int)tr, originalR, R);
++  }
++  // Local diagnostic above is off unless its environment variables are present.
+   // to the row, and a last chunk under fl90::use's 64 rows, or a chunk off the 16, takes another kernel: OpenDDE at 400 tokens held
+   // to 10 GB gave other bytes after another job than alone. CODEX found the cause)
+   const size_t gridTotal = (size_t)(ghi - glo), lastRows = 64 + gridTotal % 16, evenR = R / 16 * 16;
+diff --git a/af3/src/structural.cuh b/af3/src/structural.cuh
+index 501896f2..6bee8fcb 100644
+--- a/af3/src/structural.cuh
++++ b/af3/src/structural.cuh
+@@ -439,6 +439,8 @@ inline Structural expandStructural(const float* trunkSingle, const float* trunkP
+   CK(cudaMemcpyAsync(s.seqMask, hSeqMask, n * sizeof(float), cudaMemcpyHostToDevice, STREAM));
+   outerMaskK<<<blocks(pairs), 256, 0, STREAM>>>(s.seqMask, s.pairMask, n);
+   stage("structural.expand");
++  ddeInvestigationHash("expanded.pair", s.pair, pairs * C * (s.pair16 ? 2 : 4));
++  ddeInvestigationHash("expanded.single", s.single, (size_t)n * Cs * 4);
+   if (expanded) CK(cudaEventRecord(expanded, STREAM));
+   // the refiner: four pairformer blocks, each adding the expander's attention bias
+   bool swap = M.flag("trunk.dialect.swapTransposedBias"), divide = M.flag("trunk.dialect.triangleMulDivideByLength");
+@@ -485,6 +487,8 @@ inline Structural expandStructural(const float* trunkSingle, const float* trunkP
+     if (fast) pairformerBlockAt<half>(s.pair, s.single, s.pairMask, s.seqMask, n, C, Cs, B, swap, divide, s.bias);
+     else pairformerBlockAt<float>(s.pair, s.single, s.pairMask, s.seqMask, n, C, Cs, B, swap, divide, s.bias);
+     structuralTap(("refiner.block" + std::to_string(k) + ".single").c_str(), s.single, n, Cs);
++    ddeInvestigationHash(B + ".pair", s.pair, pairs * C * (s.pair16 ? 2 : 4));
++    ddeInvestigationHash(B + ".single", s.single, (size_t)n * Cs * 4);
+   }
+ #if LF_ADA384_ON
+   ada384::loopStart();

@@ -1,0 +1,33 @@
+loaded 4832 entries in 1.8 s; 400 tokens
+trunk: 400 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 95.72  pTM 0.7457  ipTM 0.0000  ranking 0.1491 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0_sample0.cif
+  seed 1 sample 1: mean pLDDT 95.73  pTM 0.7478  ipTM 0.0000  ranking 0.1496 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0_sample1.cif
+  seed 1 sample 2: mean pLDDT 95.73  pTM 0.7459  ipTM 0.0000  ranking 0.1492 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0_sample2.cif
+  seed 1 sample 3: mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  ranking 0.1500 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0_sample3.cif
+  seed 1 sample 4: mean pLDDT 95.72  pTM 0.7471  ipTM 0.0000  ranking 0.1494 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0_sample4.cif
+  best: seed 1 sample 3
+mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f0.cif
+fold 1: trunk 9881.6 ms (11 passes), diffusion 3355.6 ms (200 steps x 5), confidence 368.5 ms, total 13941.0 ms
+loaded 4832 entries in 15.8 s; 400 tokens
+trunk: 400 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 95.72  pTM 0.7457  ipTM 0.0000  ranking 0.1491 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1_sample0.cif
+  seed 1 sample 1: mean pLDDT 95.73  pTM 0.7478  ipTM 0.0000  ranking 0.1496 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1_sample1.cif
+  seed 1 sample 2: mean pLDDT 95.73  pTM 0.7459  ipTM 0.0000  ranking 0.1492 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1_sample2.cif
+  seed 1 sample 3: mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  ranking 0.1500 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1_sample3.cif
+  seed 1 sample 4: mean pLDDT 95.72  pTM 0.7471  ipTM 0.0000  ranking 0.1494 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1_sample4.cif
+  best: seed 1 sample 3
+mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f1.cif
+fold 1: trunk 9858.7 ms (11 passes), diffusion 3351.7 ms (200 steps x 5), confidence 368.2 ms, total 13907.8 ms
+loaded 4832 entries in 29.8 s; 400 tokens
+trunk: 400 tokens, 1025 MSA rows, pair 384, single 384, msa 128; f16 path
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 95.72  pTM 0.7457  ipTM 0.0000  ranking 0.1491 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2_sample0.cif
+  seed 1 sample 1: mean pLDDT 95.73  pTM 0.7478  ipTM 0.0000  ranking 0.1496 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2_sample1.cif
+  seed 1 sample 2: mean pLDDT 95.73  pTM 0.7459  ipTM 0.0000  ranking 0.1492 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2_sample2.cif
+  seed 1 sample 3: mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  ranking 0.1500 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2_sample3.cif
+  seed 1 sample 4: mean pLDDT 95.72  pTM 0.7471  ipTM 0.0000  ranking 0.1494 -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2_sample4.cif
+  best: seed 1 sample 3
+mean pLDDT 95.68  pTM 0.7499  ipTM 0.0000  -> $BENCH_ROOT/results/20261228T175636Z/400-stock/f2.cif
+fold 1: trunk 9856.7 ms (11 passes), diffusion 3350.0 ms (200 steps x 5), confidence 368.0 ms, total 13905.1 ms

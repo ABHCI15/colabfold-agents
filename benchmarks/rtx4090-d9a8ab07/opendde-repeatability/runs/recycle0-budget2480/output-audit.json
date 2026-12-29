@@ -1,0 +1,121 @@
+{
+  "directory": "opendde-investigation/recycle0-budget2480",
+  "calls": [
+    {
+      "call": 1,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.43478541304887
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.41785289010173
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.48560282808236
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.42388489208635
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.50035351029521
+        }
+      ],
+      "best_sample": 2,
+      "ranking": [
+        0.09939451135098935,
+        0.09956954190135003,
+        0.09998989081978799,
+        0.09885729444026947,
+        0.0998342601954937
+      ]
+    },
+    {
+      "call": 2,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.43478541304887
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.41785289010173
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.48560282808236
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.42388489208635
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.50035351029521
+        }
+      ],
+      "best_sample": 2,
+      "ranking": [
+        0.09939451135098935,
+        0.09956954190135003,
+        0.09998989081978799,
+        0.09885729444026947,
+        0.0998342601954937
+      ]
+    },
+    {
+      "call": 3,
+      "samples": [
+        {
+          "sample": 0,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.43478541304887
+        },
+        {
+          "sample": 1,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.41785289010173
+        },
+        {
+          "sample": 2,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.48560282808236
+        },
+        {
+          "sample": 3,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.42388489208635
+        },
+        {
+          "sample": 4,
+          "atoms": 8062,
+          "mean_atom_plddt": 93.50035351029521
+        }
+      ],
+      "best_sample": 2,
+      "ranking": [
+        0.09939451135098935,
+        0.09956954190135003,
+        0.09998989081978799,
+        0.09885729444026947,
+        0.0998342601954937
+      ]
+    }
+  ],
+  "repeat_mismatches": [],
+  "all_outputs_repeat_after_header_normalization": true
+}

@@ -1,0 +1,39 @@
+loaded 4508 entries in 0.6 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 128, single 384, msa 64; f16 path
+trunk: the 1024 MSA rows drawn from 1025 afresh each pass (slot)
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 86.40  pTM 0.4008  ranking 0.4008 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0_sample0.cif
+  seed 1 sample 1: mean pLDDT 86.18  pTM 0.3814  ranking 0.3814 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0_sample1.cif
+  seed 1 sample 2: mean pLDDT 85.86  pTM 0.3934  ranking 0.3934 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0_sample2.cif
+  seed 1 sample 3: mean pLDDT 86.51  pTM 0.4489  ranking 0.4489 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0_sample3.cif
+  seed 1 sample 4: mean pLDDT 86.51  pTM 0.4602  ranking 0.4602 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0_sample4.cif
+  best: seed 1 sample 4
+mean pLDDT 86.51  pTM 0.4602  -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f0.cif
+fold 1: trunk 9656.1 ms (11 passes), diffusion 2660.0 ms (200 steps x 5), confidence 309.9 ms, total 12671.2 ms
+loaded 4508 entries in 13.3 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 128, single 384, msa 64; f16 path
+trunk: the 1024 MSA rows drawn from 1025 afresh each pass (slot)
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 86.40  pTM 0.4008  ranking 0.4008 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1_sample0.cif
+  seed 1 sample 1: mean pLDDT 86.18  pTM 0.3814  ranking 0.3814 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1_sample1.cif
+  seed 1 sample 2: mean pLDDT 85.86  pTM 0.3934  ranking 0.3934 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1_sample2.cif
+  seed 1 sample 3: mean pLDDT 86.51  pTM 0.4489  ranking 0.4489 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1_sample3.cif
+  seed 1 sample 4: mean pLDDT 86.51  pTM 0.4602  ranking 0.4602 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1_sample4.cif
+  best: seed 1 sample 4
+mean pLDDT 86.51  pTM 0.4602  -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f1.cif
+fold 1: trunk 9644.1 ms (11 passes), diffusion 2659.9 ms (200 steps x 5), confidence 310.0 ms, total 12652.3 ms
+loaded 4508 entries in 25.9 s; 1000 tokens (8-bit kernels)
+trunk: 1000 tokens, 1024 MSA rows, pair 128, single 384, msa 64; f16 path
+trunk: the 1024 MSA rows drawn from 1025 afresh each pass (slot)
+sampler: exponential/geometric
+trunk: the pair in bf16
+  seed 1 sample 0: mean pLDDT 86.40  pTM 0.4008  ranking 0.4008 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2_sample0.cif
+  seed 1 sample 1: mean pLDDT 86.18  pTM 0.3814  ranking 0.3814 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2_sample1.cif
+  seed 1 sample 2: mean pLDDT 85.86  pTM 0.3934  ranking 0.3934 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2_sample2.cif
+  seed 1 sample 3: mean pLDDT 86.51  pTM 0.4489  ranking 0.4489 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2_sample3.cif
+  seed 1 sample 4: mean pLDDT 86.51  pTM 0.4602  ranking 0.4602 -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2_sample4.cif
+  best: seed 1 sample 4
+mean pLDDT 86.51  pTM 0.4602  -> $BENCH_ROOT/contact-results/20261228T181402Z/1000/1-trial/f2.cif
+fold 1: trunk 9648.6 ms (11 passes), diffusion 2664.5 ms (200 steps x 5), confidence 310.8 ms, total 12662.5 ms

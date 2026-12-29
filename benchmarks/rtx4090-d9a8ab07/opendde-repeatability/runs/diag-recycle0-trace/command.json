@@ -1,0 +1,16 @@
+[
+  "stdbuf",
+  "-oL",
+  "-eL",
+  "$BENCH_ROOT/opendde-diag/cf-af3",
+  "$BENCH_ROOT/inputs/opendde-1000,$BENCH_ROOT/inputs/opendde-1000",
+  "--bundle=$BENCH_ROOT/weights/af3am-opendde",
+  "--family=opendde",
+  "--recycles=0",
+  "--samples=5",
+  "--steps=200",
+  "--seed=1",
+  "--fp8",
+  "--out=$BENCH_ROOT/opendde-investigation/diag-recycle0-trace/f0.cif,$BENCH_ROOT/opendde-investigation/diag-recycle0-trace/f1.cif",
+  "--mem"
+]

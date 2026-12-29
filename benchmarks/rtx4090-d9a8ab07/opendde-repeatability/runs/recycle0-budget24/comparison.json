@@ -1,0 +1,151 @@
+{
+  "within_process": [
+    {
+      "a": "opendde-investigation/recycle0-budget24/f0",
+      "b": "opendde-investigation/recycle0-budget24/f1",
+      "files_compared": 19,
+      "changed_files": [],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        }
+      ]
+    },
+    {
+      "a": "opendde-investigation/recycle0-budget24/f0",
+      "b": "opendde-investigation/recycle0-budget24/f2",
+      "files_compared": 19,
+      "changed_files": [],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        }
+      ]
+    }
+  ],
+  "warm_calls": [
+    {
+      "a": "opendde-investigation/recycle0-budget24/f1",
+      "b": "opendde-investigation/recycle0-budget24/f2",
+      "files_compared": 19,
+      "changed_files": [],
+      "samples": [
+        {
+          "sample": 0,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 1,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 2,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 3,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        },
+        {
+          "sample": 4,
+          "coordinates_identical": true,
+          "plddt_identical": true,
+          "unaligned_all_atom_rms_angstrom": 0.0,
+          "max_atom_displacement_angstrom": 0.0,
+          "max_plddt_delta": 0.0
+        }
+      ]
+    }
+  ],
+  "reference": []
+}
