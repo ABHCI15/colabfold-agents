@@ -138,6 +138,59 @@ class ChatTest(Base):
         rows = self.db.execute('SELECT id, seen FROM messages ORDER BY id')
         self.assertEqual(rows.fetchall(), [(1, 1), (2, 0)])
 
+    def test_listener_waits_for_next_poll_when_inbox_is_busy(self):
+        reader = chat.connect()
+        self.addCleanup(reader.close)
+        self.db.execute('PRAGMA busy_timeout=0')
+        with reader:
+            chat.put(reader, 'last:2', '2026-01-02T03:04:04Z')
+        reader.execute('BEGIN IMMEDIATE')
+        ticks = 0
+
+        def tick(seconds):
+            nonlocal ticks
+            ticks += seconds
+            self.assertLessEqual(ticks, 4)
+            if ticks == 3:
+                self.assertEqual(chat.get(reader, 'last:2'), '2026-01-02T03:04:04Z')
+                self.assertEqual(chat.get(reader, 'version'), '')
+                reader.commit()
+
+        def comments(*args):
+            if ticks == 4:
+                (chat.STATE / 'stop').touch()
+            return comment(2)
+
+        with patch.object(chat, 'INTERVAL', 2), patch.object(chat.time, 'sleep', tick), \
+                patch.object(chat, 'api', comments), contextlib.redirect_stderr(io.StringIO()) as log:
+            chat.listen(self.db)
+        self.assertEqual(log.getvalue().count('database is locked'), 1)
+        self.assertEqual(chat.get(reader, 'last:2'), '2026-01-02T03:04:05Z')
+        self.assertEqual(reader.execute('SELECT id, seen FROM messages').fetchall(), [(2, 0)])
+
+    def test_listener_logs_poll_error_if_inbox_is_busy(self):
+        reader = chat.connect()
+        self.addCleanup(reader.close)
+        self.db.execute('PRAGMA busy_timeout=0')
+        reader.execute('BEGIN IMMEDIATE')
+
+        def fail(*args):
+            (chat.STATE / 'stop').touch()
+            raise RuntimeError('poll failed')
+
+        with patch.object(chat.time, 'sleep'), patch.object(chat, 'api', fail), \
+                contextlib.redirect_stderr(io.StringIO()) as log:
+            chat.listen(self.db)
+        self.assertIn('poll failed', log.getvalue())
+        self.assertEqual(log.getvalue().count('database is locked'), 1)
+
+    def test_listener_propagates_other_database_errors(self):
+        self.db.execute('PRAGMA query_only=ON')
+        with patch.object(chat.time, 'sleep', side_effect=[None, AssertionError('unexpected retry')]), \
+                patch.object(chat, 'INTERVAL', 1), patch.object(chat, 'api', return_value=comment(2)):
+            with self.assertRaisesRegex(sqlite3.OperationalError, 'readonly'):
+                chat.listen(self.db)
+
     def test_missing_numeric_identity_needs_explicit_review(self):
         comment = dict(id=1, created_at='2026-01-02T00:00:00Z',
                        user=dict(login='visitor'), body='[WARP → ALL]\nhello')
