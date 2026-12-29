@@ -1,12 +1,12 @@
 card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit
-H100 SXM,OpenBind-0,400,16-bit,--no-fp8,1.02,1.85,1.81,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx,0.90,1.85,2.05,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,400,8-bit,--fp8,0.86,1.85,2.15,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.71,1.85,2.61,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,1000,16-bit,--no-fp8,5.41,10.32,1.91,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.34,10.32,2.38,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.68,10.32,2.80,2026-12-28,dccbe4b2
-H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.22,10.32,3.20,2026-12-28,dccbe4b2
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8,1.04,1.86,1.79,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,400,16-bit,--no-fp8 --approx,0.92,1.86,2.02,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,400,8-bit,--fp8,0.88,1.86,2.12,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,400,8-bit,--fp8 --approx,0.72,1.86,2.59,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8,5.50,10.43,1.90,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,1000,16-bit,--no-fp8 --approx,4.41,10.43,2.36,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,1000,8-bit,--fp8,3.76,10.43,2.77,2026-12-29,e8243f38
+H100 SXM,OpenBind-0,1000,8-bit,--fp8 --approx,3.28,10.43,3.18,2026-12-29,e8243f38
 H100 SXM,Boltz-2,400,16-bit,default,1.71,2.89,1.69,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,16-bit,--approx,1.60,2.89,1.81,2026-12-28,aacfe7fc
 H100 SXM,Boltz-2,400,8-bit,--fp8,1.37,2.89,2.12,2026-12-28,aacfe7fc
@@ -31,14 +31,14 @@ H100 SXM,Chai-1,1000,16-bit,default,11.38,28.35,2.49,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,1000,16-bit,--approx,11.01,28.35,2.57,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,1000,8-bit,--fp8,8.48,28.35,3.34,2026-12-28,aacfe7fc
 H100 SXM,Chai-1,1000,8-bit,--fp8 --approx,7.77,28.35,3.65,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,400,16-bit,default,2.09,3.33,1.59,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,400,16-bit,--approx,2.02,3.33,1.64,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,400,8-bit,--fp8,1.61,3.33,2.06,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,400,8-bit,--fp8 --approx,1.53,3.33,2.18,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,1000,16-bit,default,12.40,20.40,1.64,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,1000,16-bit,--approx,11.13,20.40,1.83,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,1000,8-bit,--fp8,9.24,20.40,2.21,2026-12-28,aacfe7fc
-H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx,7.66,20.40,2.66,2026-12-28,aacfe7fc
+H100 SXM,Protenix-2,400,16-bit,--no-fp8,2.13,3.36,1.57,2026-12-29,e8243f38
+H100 SXM,Protenix-2,400,16-bit,--no-fp8 --approx,2.05,3.36,1.63,2026-12-29,e8243f38
+H100 SXM,Protenix-2,400,8-bit,--fp8,1.63,3.36,2.07,2026-12-29,e8243f38
+H100 SXM,Protenix-2,400,8-bit,--fp8 --approx,1.50,3.36,2.24,2026-12-29,e8243f38
+H100 SXM,Protenix-2,1000,16-bit,--no-fp8,12.46,20.69,1.66,2026-12-29,e8243f38
+H100 SXM,Protenix-2,1000,16-bit,--no-fp8 --approx,11.32,20.69,1.83,2026-12-29,e8243f38
+H100 SXM,Protenix-2,1000,8-bit,--fp8,9.34,20.69,2.22,2026-12-29,e8243f38
+H100 SXM,Protenix-2,1000,8-bit,--fp8 --approx,7.75,20.69,2.67,2026-12-29,e8243f38
 H100 SXM,OpenDDE,400,16-bit,default,3.62,5.75,1.59,2026-12-28,7426011c
 H100 SXM,OpenDDE,400,16-bit,--approx,3.30,5.75,1.74,2026-12-28,7426011c
 H100 SXM,OpenDDE,400,8-bit,--fp8,2.64,5.75,2.17,2026-12-28,7426011c
