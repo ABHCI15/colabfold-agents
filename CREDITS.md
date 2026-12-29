@@ -461,3 +461,11 @@ NAEV95 found, by reading, overflow checks that watched padded rows or missed a N
 ```text
 Co-authored-by: NAEV95 <63109284+NAEV95@users.noreply.github.com>
 ```
+
+### Osyden · [@Osyden](https://github.com/Osyden)
+
+Osyden found better tile shapes and block counts for the RTX 5090 and RTX PRO 6000 in the denoiser and the pair transition, with the same outputs. For work that uses them, include the following:
+
+```text
+Co-authored-by: Osyden <165409849+Osyden@users.noreply.github.com>
+```
