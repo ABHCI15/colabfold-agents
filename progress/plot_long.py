@@ -18,6 +18,8 @@ sec = lambda *k: float(last[k]["seconds"]) if k in last and last[k]["seconds"] e
 models = list(dict.fromkeys(k[0] for k in last)); lengths = sorted({k[1] for k in last})
 top = max(float(r["seconds"]) for r in last.values() if r["seconds"])
 new = max((r for k, r in last.items() if k[2] != "stock"), key=lambda r: r["measured"])
+# (the builds shown, newest first: a model is timed again only when a change touches its long inputs)
+builds = "faster " + ", ".join(dict.fromkeys(r["commit"] for r in sorted((r for k, r in last.items() if k[2] != "stock" and r["seconds"]), key=lambda r: r["measured"], reverse=True)))
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
 n = len(models); W = 6.3 if n < 3 else 4.9; H = 1.75 + 0.36 * 3.7 * len(lengths)
@@ -45,7 +47,7 @@ for ax, m in zip(axes[0], models):
     ax.axvline(0, color="#b7c3cf", lw=1.2, zorder=3)
 fig.text(0.02, 1 - 0.30 / H, "Long inputs: seconds per prediction", fontsize=20, fontweight="bold", va="center")
 fig.text(0.02, 1 - 0.66 / H, "One warm prediction on H100 SXM (80 GB), 10 recycles, five samples. Bold is the speedup over stock at the same length.", fontsize=11.5, color=SOFT, va="center")
-fig.text(0.985, 1 - 0.30 / H, f"{new['measured'][:10]}, faster {new['commit']}", fontsize=11.5, color=SOFT, ha="right", va="center")
+fig.text(0.985, 1 - 0.30 / H, f"{new['measured'][:10]}, {builds}", fontsize=11.5, color=SOFT, ha="right", va="center")
 if notes: fig.text(0.985, 1 - 0.92 / H, " ".join(notes), fontsize=11.5, color=SOFT, ha="right", va="center")
 fig.legend(handles=[Patch(color=h, label=l) for _, h, l in MODES], loc="lower center", bbox_to_anchor=(0.5, 0.02 / H), ncol=3, frameon=False, fontsize=11.5)
 fig.savefig(os.path.join(HERE, "long-inputs.png"), facecolor="white")

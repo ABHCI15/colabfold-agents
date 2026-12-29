@@ -50,3 +50,7 @@ measured,commit,model,tokens,mode,setting,seconds,note
 2026-12-29T11:03Z,143d0e98,RosettaFold3,2000,16-bit,--no-fp8 --approx,21.532,
 2026-12-29T11:03Z,143d0e98,RosettaFold3,3000,16-bit,--no-fp8 --approx,66.662,
 2026-12-29T11:03Z,143d0e98,RosettaFold3,4000,16-bit,--no-fp8 --approx,334.330,every fold runs twice after a number overflow
+2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,8-bit,--fp8 --approx,42.446,
+2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,8-bit,--fp8 --approx,93.123,
+2026-12-29T12:50Z,74b4410a,RosettaFold3,3000,16-bit,--no-fp8 --approx,58.750,
+2026-12-29T12:50Z,74b4410a,RosettaFold3,4000,16-bit,--no-fp8 --approx,126.285,
