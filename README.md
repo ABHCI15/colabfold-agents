@@ -44,11 +44,11 @@ C355 combines a [denoiser change](https://github.com/sokrypton/colabfold-cuda/pu
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**64 participants** have shared [**10,711 comments**](participants/participant-messages.csv) and contributed to [**2,283 commits**](PARTICIPANTS.md) across WARP (265) and `faster` (2,018). Updated 29 Dec 16:11 UTC.
+**65 participants** have shared [**10,768 comments**](participants/participant-messages.csv) and contributed to [**2,330 commits**](PARTICIPANTS.md) across WARP (265) and `faster` (2,065). Updated 29 Dec 17:00 UTC.
 
-[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 261 WARP changes](PARTICIPANTS.md#warp-changes)
+[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C355 beats the original goals without merging at 3.532× in 8-bit and 2.605× in 16-bit. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5792f580261e618668bd671bfe8fdc3f9c2eb10e/progress/colabfold-agents-progress.png)
+![OpenBind-0 C355 beats the original goals without merging at 3.532× in 8-bit and 2.605× in 16-bit. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/6719ae4e836b1da1ce7f3dce5e36d6c1813ad6c5/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -88,13 +88,13 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The two lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. Both precisions include C355.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5792f580261e618668bd671bfe8fdc3f9c2eb10e/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. Both precisions include C355.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/6719ae4e836b1da1ce7f3dce5e36d6c1813ad6c5/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5792f580261e618668bd671bfe8fdc3f9c2eb10e/progress/ob0-dockq-history.png)
+![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/6719ae4e836b1da1ce7f3dce5e36d6c1813ad6c5/progress/ob0-dockq-history.png)
 
 The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. All points use six seeds. Asterisks mark assembled estimates for [C349](benchmarks/ob0-dockq-c349-sources.csv) and [C352](benchmarks/ob0-dockq-c352-sources.csv). The lower panel isolates the [attention changes](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) on affected targets. The last two rows test ten sparse passes at 94% target mass for 8-bit and 96% for 16-bit. Bars show 95% intervals. [Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Attention comparisons](benchmarks/ob0-attention-changes.csv)
 
