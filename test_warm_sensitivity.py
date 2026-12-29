@@ -64,6 +64,37 @@ class WarmSensitivity(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, 'incomplete pair'):
                             warm_sensitivity.read_csv(path, 'trial', 'stock')
 
+    def test_duplicate_session_column_cannot_hide_unpaired_runs(self):
+        data = rows(200, (4, 4), (2, 2))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'calls.csv'
+            with path.open('w', encoding='utf-8-sig', newline='') as f:
+                writer = csv.writer(f)
+                writer.writerow(['session', *data[0], 'session'])
+                for row in data:
+                    session = 'a' if row['mode'] == 'stock' else 'b'
+                    writer.writerow([session, *row.values(), 'same'])
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                warm_sensitivity.read_csv(path, 'trial', 'stock')
+
+    def test_records_must_match_header_width(self):
+        data = rows(200, (4, 4), (2, 2))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'calls.csv'
+            for suffix in ([], ['extra', 'value'], ['quoted, note']):
+                with path.open('w', encoding='utf-8', newline='') as f:
+                    writer = csv.writer(f)
+                    writer.writerow([*data[0], 'note'])
+                    for row in data:
+                        writer.writerow([*row.values(), *suffix])
+                with self.subTest(suffix=suffix):
+                    if len(suffix) == 1:
+                        result = warm_sensitivity.read_csv(path, 'trial', 'stock')
+                        self.assertEqual(result['unspecified', 'example'][1][0], 2)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'field count'):
+                            warm_sensitivity.read_csv(path, 'trial', 'stock')
+
     def test_invalid_sweeps(self):
         data = rows(200, (3, 8), (5, 4))
         for bad in ([], data[:-1], data[:3], data + data[:1]):

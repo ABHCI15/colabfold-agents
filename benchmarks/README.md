@@ -62,7 +62,8 @@ python3 -m unittest test_warm_sensitivity
 ```
 
 Use a CSV with columns `tokens,mode,call,in_warm_mean,total_ms` and optional
-`model` and `session`. Each session and model is summarized separately.
+`model` and `session`. Use unique column names and the same number of fields in
+each record as in the header. Each session and model is summarized separately.
 Without session labels, supply only one sweep per model. Each selected pair needs cold call 1 and warm calls 2 and 3 (flags 0,1,1).
 Other modes are ignored. Check the printed lengths and verify that builds, inputs
 and settings are comparable before interpreting the ratios. Missing lengths on

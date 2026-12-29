@@ -43,9 +43,21 @@ def summarize(rows, candidate, baseline='stock'):
     return results
 
 
+def _checked_rows(source):
+    reader = csv.DictReader(source, strict=True)
+    fields = reader.fieldnames or []
+    # DictReader keeps only the last value of a repeated key, even for session.
+    if len(set(fields)) != len(fields):
+        raise ValueError('duplicate CSV column name')
+    for row in reader:
+        if None in row or None in row.values():
+            raise ValueError(f'field count differs from header at line {reader.line_num}')
+        yield row
+
+
 def read_csv(path, candidate, baseline):
     with open(path, newline='', encoding='utf-8-sig') as source:
-        return summarize(csv.DictReader(source), candidate, baseline)
+        return summarize(_checked_rows(source), candidate, baseline)
 
 
 def main():
