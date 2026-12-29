@@ -479,6 +479,20 @@ Each cell averages calls 2 and 3 in one process. All 14 cases had identical repe
 
 Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The seven 16-bit cases and three smaller 8-bit cases also matched C353 byte for byte. Differences on those inputs illustrate timing variability. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
 
+[C355](https://github.com/sokrypton/colabfold-cuda/commit/b622648d71bf8fdeaaed00bfbee5836bda4f28df) reached **3.532059× in 8-bit and 2.605025× in 16-bit**. The denoiser uses FP16 accumulation for one FP8 projection from [PR #1113](https://github.com/sokrypton/colabfold-cuda/pull/1113). Both modes skip [unused log-sum-exp calculations](https://github.com/sokrypton/colabfold-cuda/pull/1206) and avoid [an unused copy](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8189826019) when the diffusion loop has precomputed the products. The 16-bit path extends sparse attention to eligible final blocks while preserving the wider numerical range used there.
+
+| Tokens | C355 8-bit, ms | Saved vs C354, ms | C355 16-bit, ms | Saved vs C354, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 272.10 | −0.15 | 328.75 | −1.15 |
+| 400 | 606.85 | −1.30 | 799.85 | 2.30 |
+| 600 | 1,124.50 | 2.45 | 1,524.65 | 8.05 |
+| 800 | 1,789.30 | 11.05 | 2,487.90 | 2.15 |
+| 1,000 | 2,606.40 | 6.05 | 3,652.00 | 15.30 |
+| 1,200 | 3,742.00 | 1.85 | 5,271.45 | 7.95 |
+| 1,400 | 4,951.50 | −2.45 | 7,038.95 | 50.65 |
+
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
