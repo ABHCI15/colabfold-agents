@@ -19,6 +19,8 @@ python3 progress/plot_gpu_timings.py
 
 The [GPU timing script](plot_gpu_timings.py) also updates [the table below](#seconds-per-card). Its optional `--from runs.jsonl` argument replaces the timing CSV using a complete benchmark log. The [model comparison script](plot_all_models.py) reads its CSV directly. The [chart over time](plot_over_time.py) reads the same CSV and takes each commit's time from [this list](faster-commits.csv), so add new commits there.
 
+For new `faster` timings, record `--fp8` or `--no-fp8` explicitly. The [Hopper default changed](https://github.com/sokrypton/colabfold-cuda/commit/1664aa28d11213ef2a85b477aa8e7469e77a370a) to 8-bit. Both importers still read unmarked H100 and H200 timings as 16-bit for historical logs. Keep the stock baseline at its defaults.
+
 After updating the chart CSVs and the page, run `python3 progress/build_site.py --check-history`. It checks the three history series in `docs/data.json` against their CSVs in order. It needs no timing log and writes no files. It does not check the per-card measurements.
 
 ## Seconds per card

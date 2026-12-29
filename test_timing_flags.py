@@ -14,6 +14,12 @@ class TimingFlagsTest(unittest.TestCase):
             with self.subTest(flags=flags):
                 self.assertEqual(scored_level(flags), level)
 
+    def test_float32_reference_is_outside_both_precision_series(self):
+        for flags in ("--exact", "--f32 --fp8", "--no-fp8 --exact", "--f32 --approx=0"):
+            with self.subTest(flags=flags):
+                self.assertIsNone(scored_level(flags))
+        self.assertEqual(scored_level("--no-fp8 --out=--exact"), 0)
+
     def test_token_merging_is_a_separate_series(self):
         for flags in ("--toma --approx=2", "--approx=2 --toma", "--toma=0 --approx=2"):
             with self.subTest(flags=flags):
