@@ -543,20 +543,38 @@ Use the original stock executable and its defaults for the reference. Keep accur
 
 Warm calls 2 and 3 scored 2.64298× and 2.65199× separately in 16-bit. All three calls matched across 19 files for every setting. All dense outputs and all 8-bit sparse outputs matched C357. At 600, 1,000 and 1,400 tokens, restoring threshold 40 in C358 reproduced C357. Setting 60 in C357 reproduced C358. The [stock accuracy panel](benchmarks/openbind0-dockq.md) ends at C352. These timing and rollback checks do not measure accuracy against experimental structures.
 
+[C359](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b) reached **3.625500× in 8-bit and 2.659753× in 16-bit**. On the [final selection pass](https://github.com/sokrypton/colabfold-cuda/blob/0ac87a5354a88bc8061db321f888736167e0736b/af3/src/flash90.cuh#L144-L158) the 16-bit path samples two rows per four. It probes different query positions on the two rows and raises the selection threshold to 80. Reuse of the resulting mask saved the most time at the largest lengths.
+
+| Tokens | C359 8-bit, ms | Saved vs C358, ms | C359 16-bit, ms | Saved vs C358, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 272.50 | -0.30 | 327.50 | +0.25 |
+| 400 | 598.20 | +0.35 | 800.85 | -2.20 |
+| 600 | 1,104.30 | -1.40 | 1,502.50 | +4.95 |
+| 800 | 1,728.90 | -4.50 | 2,427.50 | +9.85 |
+| 1,000 | 2,513.90 | +3.15 | 3,564.20 | +19.85 |
+| 1,200 | 3,600.25 | +5.80 | 5,075.60 | +50.80 |
+| 1,400 | 4,744.65 | -9.40 | 6,752.35 | +78.40 |
+
+Warm calls 2 and 3 scored 2.65417× and 2.66537× separately in 16-bit. All three calls matched across 19 files for every setting. All dense outputs and all 8-bit sparse outputs matched C358. Restoring one-row selection reproduced C358 at 600, 1,000 and 1,400 tokens. The 1,000-token result also repeated between two runs of the 1,838-token 8wt6 complex in a single process.
+
+The [six-seed check on 32 eligible targets](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b) compared 16-bit sparse attention with dense attention. It found a mean DockQ change of +0.0058 with a 95% interval of −0.022 to +0.027. That interval includes losses larger than 0.02. The [comparison against stock](benchmarks/openbind0-dockq.md) ends at C352.
+
 ### Dense and sparse attention
 
-At [C358](https://github.com/sokrypton/colabfold-cuda/commit/b6313746be6ad4d1336c7d8d766aaf6ee432d428), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
+At [C359](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
 
 | Precision | Dense | Sparse | Warm time saved by sparsity |
 |---|---:|---:|---:|
-| 8-bit | 3.349287× | 3.627319× | 7.66% |
-| 16-bit | 2.450580× | 2.647468× | 7.44% |
+| 8-bit | 3.346994× | 3.625500× | 7.68% |
+| 16-bit | 2.451395× | 2.659753× | 7.83% |
 
 The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average warm calls 2 and 3 within each length before taking the geometric mean. The two sweeps run separately, so small differences can reflect timing noise. Some lengths use the same kernels in both sweeps.
 
-* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/af3.cu#L2379-L2396).
-* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C358 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
+* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/0ac87a5354a88bc8061db321f888736167e0736b/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/0ac87a5354a88bc8061db321f888736167e0736b/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/0ac87a5354a88bc8061db321f888736167e0736b/af3/src/af3.cu#L2379-L2396).
+* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C359 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/0ac87a5354a88bc8061db321f888736167e0736b/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
 * **For both**, start a new process with `--approx=2`, no `--toma`, ten recycles, five samples, 200 steps, seed 1 and the full alignment. Add `--no-fp8` for 16-bit. Keep all other flags and inputs fixed. Run traces separately from scored calls.
+
+**To reproduce C358 in 16-bit**, launch C359 in a fresh process with `--no-fp8 --approx=2` and `AF3_FL_SP_NR_LAST=0`. Leave the variable unset for ordinary scores.
 
 **To reproduce C357 in 16-bit**, launch C358 in a fresh process with `--no-fp8 --approx=2` and `AF3_FL_SP_THR=40`. Leave the variable unset for the 8-bit control and ordinary scores. As [KITE noted](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8197548018), [the selector](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L94) reads this override once per process. A global override of 40 would also replace the 8-bit default of 75.
 
