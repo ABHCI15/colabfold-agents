@@ -98,7 +98,7 @@ A result on the seven reference inputs is useful for tracking progress. To check
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C355](https://github.com/sokrypton/colabfold-cuda/commit/b622648d71bf8fdeaaed00bfbee5836bda4f28df) reached [3.532× in 8-bit and 2.605× in 16-bit](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. The new targets require another 8.73% cut in 8-bit runtime and 0.19% in 16-bit. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
+**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) reached [3.584× in 8-bit and 2.614× in 16-bit](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. This run also cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 7.38% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
 ### A measured example
 
@@ -232,7 +232,7 @@ Give `run.py` the absolute path to `warp/cf-af3` with `--binary`. Use the same f
 | --- | --- | --- |
 | WARP main | `-- --no-fp8 --approx=2` | `-- --approx=2` |
 
-On [WARP](https://github.com/sokrypton/colabfold-cuda/commit/b622648d71bf8fdeaaed00bfbee5836bda4f28df), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and the full confidence head. The [`faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) accepts these commands on Hopper since [d9a8ab07](https://github.com/sokrypton/colabfold-cuda/commit/d9a8ab07).
+On [WARP](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and the full confidence head. The [`faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) accepts these commands on Hopper since [d9a8ab07](https://github.com/sokrypton/colabfold-cuda/commit/d9a8ab07).
 
 ## When a synthetic complex moves
 

@@ -493,6 +493,22 @@ Each timing averages calls 2 and 3. Positive differences mean faster runs. All t
 
 Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
 
+[C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) reached **3.584439× in 8-bit and 2.614000× in 16-bit**. The [sparse attention selector](https://github.com/sokrypton/colabfold-cuda/pull/1218) now uses Hopper matrix instructions in both modes. In 8-bit mode the cutoff rose from 50% to 75% of a uniform tile’s probability. The selector refreshes on the first, second and fifth sparse passes. The probability floor stays at 70%. All examples ran with token merging off and approximation level 2.
+
+| Tokens | C356 8-bit, ms | Saved vs C355, ms | C356 16-bit, ms | Saved vs C355, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 271.00 | 1.10 | 327.65 | 1.10 |
+| 400 | 607.25 | −0.40 | 798.05 | 1.80 |
+| 600 | 1,126.10 | −1.60 | 1,517.35 | 7.30 |
+| 800 | 1,757.45 | 31.85 | 2,478.50 | 9.40 |
+| 1,000 | 2,546.65 | 59.75 | 3,649.35 | 2.65 |
+| 1,200 | 3,638.35 | 103.65 | 5,238.90 | 32.55 |
+| 1,400 | 4,796.35 | 155.15 | 7,018.10 | 20.85 |
+
+The two warm calls scored 2.61002× and 2.61800× separately in 16-bit. The combined result cleared 2.61× by 0.15%, a margin small enough to warrant another independent measurement. The [binary fingerprint](benchmarks/ob0-toma-sweeps.csv) starts with `cc65fa94c8ce`. The seven stock times match the recorded warm calls for [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
