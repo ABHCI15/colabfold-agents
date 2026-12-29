@@ -23,7 +23,7 @@ for r in read("faster-all-models.csv"):
 for v in series.values(): v.sort()
 models = sorted({m for m, _ in series}, key=lambda m: -series[(m, "8-bit")][-1][1])
 t0, t1 = min(v[0][0] for v in series.values()), max(v[-1][0] for v in series.values())
-newest = max(series[(models[0], "8-bit")])[3]
+newest = max(v[-1] for v in series.values())[3]
 span = t1 - t0
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
