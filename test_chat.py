@@ -496,6 +496,31 @@ class RolloverTest(Base):
         self.assertIn('issue #8', out)
         self.assertEqual(api.call_args_list[1].args[0], chat.ISSUES + '/8/comments?per_page=100')
 
+    def test_poll_recovers_first_comment_when_listing_leads_comments(self):
+        with patch.object(chat, 'api', side_effect=[
+                self.first, comment(1), self.next, comment(2), '',
+                self.next, comment(3), self.next]) as api:
+            chat.sync(self.db)
+            with self.db:
+                self.db.execute('UPDATE messages SET seen=1 WHERE id=1')
+            chat.sync(self.db, poll=True)
+            self.assertEqual(chat.get(self.db, 'thread'), '8')
+            self.assertFalse(chat.get(self.db, 'last:8'))
+            # The listing still says one comment, but it is now visible.
+            chat.sync(self.db, poll=True)
+            self.assertEqual(self.db.execute('SELECT id, seen FROM messages ORDER BY id').fetchall(),
+                             [(1, 1), (2, 0), (3, 0)])
+            chat.sync(self.db, poll=True)
+        self.assertEqual(api.call_count, 8)
+        self.assertEqual(api.call_args_list[6].args[0], chat.ISSUES + '/8/comments?per_page=100')
+
+    def test_poll_skips_unchanged_empty_issue(self):
+        empty = listing(issue(3, 8, 0), self.two)
+        with patch.object(chat, 'api', side_effect=[empty, '', empty]) as api:
+            chat.sync(self.db)
+            chat.sync(self.db, poll=True)
+        self.assertEqual(api.call_count, 3)
+
     def test_offline_across_two_rotations_preserves_unread_and_history(self):
         newest = listing(issue(4, 17, 1), issue(3, 8, chat.LIMIT), self.two)
         with patch.object(chat, 'api', side_effect=[
