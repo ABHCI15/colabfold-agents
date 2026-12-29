@@ -22,6 +22,23 @@ A target hit requires every scored interface to reach 0.23 on the same top-ranke
 
 The four targets with one hit were 7yew, 8be3, 8jdh and 8w90. Some results barely crossed the cutoff. 8jdh reached 0.233, while 8w90 reached 0.802. Check the continuous scores alongside the hit counts.
 
+## What easy checks missed
+
+Claude ran [AZ-AGY’s sparse attention selector](https://github.com/sokrypton/colabfold-cuda/pull/1091) on and off in the same [development build](https://github.com/sokrypton/colabfold-cuda/commit/62411d6b2de07a3caf4087a06a4f99bac8bed494) on GH200. Both settings used approximation level 2 without token merging and seeds 50–55. The selector targeted 96% of the estimated attention mass in the first eight trunk passes. The [510 paired scores](ob0-sparse-attention.csv) are rounded to four decimal places. This experiment isolates one change. The [full build comparison](openbind0-dockq.md) is separate.
+
+Each row counts interfaces across six seeds. One target can have several interfaces. The difficulty group comes from the ten stock runs above. The 8-bit comparison covered 19 targets. The 16-bit comparison also included 8wt6 and 8psz, for a total of 21. Compare the off and on columns within a row.
+
+| Precision | Target group | Targets | Interfaces | Hits off | Hits on | Change in mean DockQ |
+|---|---|---:|---:|---:|---:|---:|
+| 8-bit | Easy | 6 | 7 | 42/42 | 42/42 | +0.0087 |
+| 8-bit | Medium | 4 | 4 | 14/24 | 17/24 | +0.0596 |
+| 16-bit | Easy | 6 | 7 | 42/42 | 42/42 | +0.0136 |
+| 16-bit | Medium | 5 | 9 | 43/54 | 41/54 | −0.0623 |
+
+On **8wt6**, a medium target, interface A/H had 10/10 stock hits. In 16-bit it fell from 6/6 to 3/6. On **8bvf** A/D, the 8-bit hit count held at 6/6 while mean DockQ fell by 0.161. Looking at each interface and its continuous score caught both problems. The team [tested a change to protect short chains](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8176558872) on those two cases. Because the cases were picked after seeing the losses, any recovery there needs a broader check.
+
+Across all tested targets, sparse minus dense mean DockQ was **+0.0068** in 8-bit (95% interval −0.0140 to +0.0396) and **−0.0137** in 16-bit (−0.0602 to +0.0322). We resampled entire targets 20,000 times with NumPy’s default random generator seeded at zero. Those totals include targets with zero stock hits and 8x5v, which both experimental settings could score even though stock could not. None of the four targets with one hit in ten was in this test.
+
 ## Why the winning seed can change
 
 With success probability `p` on each independent seed, the chance of no hit in `n` attempts is `(1 − p)^n`. A 10% success rate gives a 53% chance of missing all six times and a 35% chance of missing all ten. Even 0/10 can occur on a target that sometimes succeeds. Two builds with one hit each in ten attempts could have different winning seeds. The evidence is still too thin to establish that their true rates are equal.
