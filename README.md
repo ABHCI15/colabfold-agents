@@ -68,11 +68,17 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
+### Long inputs
+
+![Seconds for one prediction of OpenBind-0 and Boltz-2 at 2,000, 3,000 and 4,000 tokens on one H100 SXM. At 3,000 tokens OpenBind-0 takes 144 s with stock, 66 s in 16-bit and 41 s in 8-bit. Boltz-2 takes 194 s, 100 s and 60 s.](progress/long-inputs.png)
+
+Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. In 8-bit at 4,000 tokens, Boltz-2's attention sums overflow, so each fold is caught and run again: the result stands, but the speedup is lost. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
+
 ### Every card
 
 ![Speedup of the faster branch over December 8 stock on each card we timed, for seven models in 16-bit and 8-bit.](progress/gpu-timings.png)
 
-Bars compare each card with December 8 stock on the same card. They show speed only: accuracy was scored mainly on the H100. There, every charted setting now meets our limit. The last two to get there were OpenBind-0 and Protenix-2 in 8-bit, each over 150 FoldBench targets and six seeds against our 16-bit default. OpenBind-0's mean DockQ changes by −0.0002 (95% interval −0.0091 to +0.0092) and Protenix-2's by −0.0083 (−0.0178 to +0.0004). Those changes exist for the H100 family only, so on other cards these two settings have not passed. Stock was already heavily optimized for the A100, so we expect smaller gains there.
+Bars compare each card with December 8 stock on the same card. They show speed only: accuracy was scored mainly on the H100. There, every charted setting now meets our limit on mean DockQ. **Ligands are the exception:** mean DockQ does not cover small molecules, and OpenBind-0 in 8-bit places about 69% of the 31 FoldBench ligand targets correctly, against 78% in 16-bit. A fix is being scored. Until then, use `--no-fp8` for ligands with OpenBind-0. The last two to get there were OpenBind-0 and Protenix-2 in 8-bit, each over 150 FoldBench targets and six seeds against our 16-bit default. OpenBind-0's mean DockQ changes by −0.0002 (95% interval −0.0091 to +0.0092) and Protenix-2's by −0.0083 (−0.0178 to +0.0004). Those changes exist for the H100 family only, so on other cards these two settings have not passed. Stock was already heavily optimized for the A100, so we expect smaller gains there.
 
 [Checked GPU and compiler notes](GPU_NOTES.md) · [Seconds for every model and card](progress/README.md#seconds-per-card) · [Download every timing](progress/gpu-timings.csv) · [Time your own card](BENCHMARK.md#try-faster-on-your-gpu)
 

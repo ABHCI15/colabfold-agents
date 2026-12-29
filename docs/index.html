@@ -40,6 +40,7 @@ svg{display:block;width:100%;overflow:visible}svg text{fill:var(--soft);font-siz
 #rows{width:100%;font-size:13px}#rows th{position:sticky;top:0;background:var(--panel);text-align:right;padding:0;border-bottom:1px solid var(--line)}#rows th button{font:inherit;font-weight:600;color:var(--soft);background:none;border:0;padding:6px 8px;cursor:pointer;white-space:nowrap}
 #rows td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}#rows .l{text-align:left}
 .tall{max-height:460px;overflow:auto}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}.pair[hidden]{display:none}.pair>div{min-width:0}h3{font-size:14px;font-weight:600;margin:0 0 6px}
 #tip{position:absolute;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.45;max-width:290px;white-space:pre-line}
 details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
 </style>
@@ -61,7 +62,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 </section>
 <div class="two">
 <section class="card">
-  <div class="head"><div><h2><span class="mname"></span> over time, H100</h2><p class="soft small">Average over all lengths at each commit we timed.</p></div><button class="btn" id="all" aria-pressed="false">Show all models</button></div>
+  <div class="head"><div><h2><span class="mname"></span> over time, H100</h2><p class="soft small">Average over the timed lengths up to 1,400 tokens at each commit.</p></div><button class="btn" id="all" aria-pressed="false">Show all models</button></div>
   <div id="time"></div><div class="key" id="timekey"></div>
 </section>
 <section class="card">
@@ -69,6 +70,12 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
   <div id="length"></div><div class="key" id="lengthkey"></div>
 </section>
 </div>
+<section class="card">
+  <div class="head"><div><h2>Long inputs: <span class="mname"></span>, <span class="cname"></span></h2><p class="soft small">Above 1,400 tokens. These timings are not part of any average on this page.</p></div></div>
+  <p class="soft" id="longnone" hidden></p>
+  <div class="pair" id="longcharts"><div><h3>Speedup over December 8 stock</h3><div id="longspeed"></div></div><div><h3>Seconds for one prediction</h3><div id="longsec"></div></div></div>
+  <div class="key" id="longkey"></div>
+</section>
 <section class="card">
   <div class="head"><div><h2>Where the time goes: <span class="mname"></span>, <span class="cname"></span></h2><p class="soft small">Seconds for one prediction in each part of the model.</p></div><label class="tools soft small" style="display:flex">Length <select id="tokens"></select></label></div>
   <div id="stages"></div><div class="key" id="stagekey"></div>
@@ -142,6 +149,8 @@ function scoredLevel(flags) {
 }
 const at = (c, m, mode, n) => NOW.get([c, m, mode, n].join("|"));
 const lengths = (c, m) => [...new Set(D.timings.filter(r => r.card === c && r.model === m).map(r => r.tokens))].sort((a, b) => a - b);
+// Long inputs have their own chart and stay out of every average (the paper's lengths end at 1,400).
+const LONG = 1400, short = (c, m) => lengths(c, m).filter(n => n <= LONG), long = (c, m) => lengths(c, m).filter(n => n > LONG);
 const workload = r => [r.recycles, r.steps, r.samples].join("|");
 const published = m => ({"Chai-1": "11|200|5", "Mol-1": "19|200|5", "RosettaFold3": "10|50|5",
   "ESMFold2": "20|200|5", "ESMFold2-Fast": "20|200|5", "ColabFold (AlphaFold 2)": "20|0|1"}[m] || "10|200|5");
@@ -269,18 +278,30 @@ function time() {
   key("#timekey", k);
 }
 function byLength() {
-  const ns = lengths(S.c, S.m), box = $("#length"), series = [], k = []; box.dataset.label = `${S.m} on ${S.c}: ${S.u} at each length`;
+  const ns = short(S.c, S.m), box = $("#length");
   if (!ns.length) { box.replaceChildren(h("p", {class: "soft"}, `${S.m} has not been timed on this card.`)); $("#lengthkey").replaceChildren(); return; }
-  const y = r => S.u === "speedup" ? r.speedup : r.seconds, say = v => S.u === "speedup" ? x2(v) : sec(v) + " s";
-  if (S.u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
+  perLength(box, "#lengthkey", ns, S.u);
+}
+function longInputs() {
+  const ns = long(S.c, S.m), none = !ns.length; $("#longcharts").hidden = none; $("#longkey").hidden = none; $("#longnone").hidden = !none;
+  if (none) {
+    const have = [...new Set(D.timings.filter(r => r.tokens > LONG).map(r => `${r.model} on ${r.card}`))];
+    $("#longnone").textContent = `${S.m} has not been timed above ${num(LONG)} tokens on the ${S.c} yet.` + (have.length ? ` Timed so far: ${have.join(", ")}.` : ""); return;
+  }
+  perLength($("#longspeed"), null, ns, "speedup"); perLength($("#longsec"), "#longkey", ns, "seconds");
+}
+function perLength(box, keyId, ns, u) {
+  const series = [], k = []; box.dataset.label = `${S.m} on ${S.c}: ${u} at each length`;
+  const y = r => u === "speedup" ? r.speedup : r.seconds, say = v => u === "speedup" ? x2(v) : sec(v) + " s";
+  if (u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
   for (const mode of MODES) {
     const r = ns.map(n => at(S.c, S.m, mode, n)).filter(Boolean); if (!r.length) continue; const dash = mode.endsWith("approx=2") ? "6 3" : mode.endsWith("approx") ? null : "1.5 4";
     series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash, label: say(y(r[r.length - 1]))});
     k.push([swatch(COLOR[prec(mode)], dash), mode]);
   }
   const all = series.flatMap(q => q.pts.map(p => p[1])), lo = Math.min(...all), pad = ns.length < 2 ? 100 : 0;
-  lines(box, {series, x: [ns[0] - pad, ns[ns.length - 1] + pad], y0: S.u === "speedup" ? (lo < 1 ? Math.floor(lo * 10) / 10 : 1) : 0, ticks: ns.map(n => [n, num(n)]), fmt: (v, q) => axis(v, q) + (S.u === "speedup" ? "×" : ""), right: 64});
-  key("#lengthkey", k);
+  lines(box, {series, x: [ns[0] - pad, ns[ns.length - 1] + pad], y0: u === "speedup" ? (lo < 1 ? Math.floor(lo * 10) / 10 : 1) : 0, ticks: ns.map(n => [n, num(n)]), fmt: (v, q) => axis(v, q) + (u === "speedup" ? "×" : ""), right: 64});
+  if (keyId) key(keyId, k);
 }
 function stages() {
   const ns = lengths(S.c, S.m), pick = $("#tokens"), box = $("#stages"); if (!ns.length) { pick.replaceChildren(); box.replaceChildren(h("p", {class: "soft"}, `${S.m} has not been timed on this card.`)); $("#stagekey").replaceChildren(); return; }
@@ -318,7 +339,7 @@ function rows(revealSort = false) {
   }
 }
 function say() {
-  const p = $("#say"), all = lengths(S.c, S.m), a = best(S.c, S.m, "8-bit", all), b = best(S.c, S.m, "16-bit", all);
+  const p = $("#say"), all = short(S.c, S.m), a = best(S.c, S.m, "8-bit", all), b = best(S.c, S.m, "16-bit", all);
   if (!a && !b) { p.replaceChildren(h("b", {}, S.m), ` has not been timed on the ${S.c} yet. The grid shows which cards have it.`); return; }
   const span = r => r.rows.length === 1 ? `at ${num(r.rows[0].tokens)} tokens` : `averaged over ${r.rows.length} lengths from ${num(r.rows[0].tokens)} to ${num(r.rows[r.rows.length - 1].tokens)} tokens`;
   const lengthsOf = r => r.rows.map(q => q.tokens).join(",");
@@ -341,7 +362,7 @@ function draw() {
   $$(".mname").forEach(e => e.textContent = S.m); $$(".cname").forEach(e => e.textContent = S.c); $$(".pname").forEach(e => e.textContent = S.p); $("#model").value = S.m; $("#card").value = S.c;
   $$("#prec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.p)); $$("#unit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.u));
   $("#all").setAttribute("aria-pressed", S.all); $("#all").textContent = S.all ? "Only this model" : "Show all models"; $("#every").setAttribute("aria-pressed", S.every); $("#every").textContent = S.every ? "Only this model and card" : "All models and cards";
-  hideTip(); say(); matrix(); time(); byLength(); stages(); rows();
+  hideTip(); say(); matrix(); time(); byLength(); longInputs(); stages(); rows();
 }
 function set(o) { Object.assign(S, o); history.replaceState(null, "", "#" + new URLSearchParams({model: S.m, card: S.c, precision: S.p, unit: S.u, tokens: S.n})); draw(); }
 function fromLink() {
