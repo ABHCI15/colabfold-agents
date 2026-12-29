@@ -94,6 +94,33 @@ def warp_line(f): return [dict(time=r["commit_time_utc"], commit=r["sha"][:8], n
         for r in table(f) if r["phase"] == "OpenBind-0 · 10 recycles" and r["speedup"]]
 warp = warp_line(BEST)
 warp_merged = warp_line(TOMA) if os.path.exists(os.path.join(HERE, TOMA)) else []
+# C344 first enabled sparse triangle attention. Only add measured dense reruns.
+def dense_reruns():
+    name = "ob0-attention.csv"
+    if not os.path.isfile(os.path.join(HERE, name)): return []
+    known = {(r["commit"], r["precision_bits"]): r for r in table(BEST)
+             if r["phase"] == "OpenBind-0 · 10 recycles"}
+    points, seen = [], set()
+    for r in table(name):
+        key = r["commit"], r["precision_bits"]
+        base = known.get(key)
+        if (not base or key in seen or key[1] not in ("8", "16") or not re.fullmatch(r"C[0-9]+", key[0])
+                or int(key[0][1:]) < 344 or r["level"] != "2" or base["level"] != "2"
+                or (r["sha"], r["commit_time_utc"]) != (base["sha"], base["commit_time_utc"])):
+            raise SystemExit(f"Invalid or duplicate dense attention checkpoint {key}")
+        dense, sparse = float(r["dense_geomean"]), float(r["sparse_geomean"])
+        if not (0 < dense <= sys.float_info.max and 0 < sparse <= sys.float_info.max
+                and abs(sparse - float(base["speedup"])) < 1e-8
+                and abs(100 * (1 - dense / sparse) - float(r["time_saved_pct"])) < 1e-5):
+            raise SystemExit(f"Invalid paired attention scores for {key}")
+        seen.add(key)
+        points.append(dict(time=r["commit_time_utc"], commit=r["sha"][:8], name=key[0],
+                           precision=key[1] + "-bit", speedup=dense))
+    if any((c, b) not in seen for c, _ in seen for b in ("8", "16")):
+        raise SystemExit("Expected both attention precisions for each checkpoint")
+    return sorted(points, key=lambda p: (p["time"], p["precision"] != "8-bit"))
+
+warp_dense = dense_reruns()
 dest = os.path.join(HERE, "..", "docs", "data.json")
 if "--check-history" in sys.argv:
     if sys.argv[1:] != ["--check-history"]: raise SystemExit(__doc__)
@@ -102,8 +129,8 @@ if "--check-history" in sys.argv:
     # Compare values in order, ignoring object key order and distinguishing true from 1.
     def record(row): return json.dumps(row, sort_keys=True, allow_nan=False)
     errors = []
-    for key, expected in (("history", history), ("warp", warp), ("warp_merged", warp_merged)):
-        actual = published.get(key, [] if key == "warp_merged" and not expected else None)
+    for key, expected in (("history", history), ("warp", warp), ("warp_merged", warp_merged), ("warp_dense", warp_dense)):
+        actual = published.get(key, [] if key in ("warp_merged", "warp_dense") and not expected else None)
         if not isinstance(actual, list):
             errors.append(f"{key} missing or invalid in docs/data.json")
         elif len(actual) != len(expected):
@@ -120,7 +147,8 @@ if "--from" not in sys.argv: raise SystemExit(__doc__)
 rows = timings(sys.argv[sys.argv.index("--from") + 1])
 if not rows: raise SystemExit("No paired timings to publish")
 data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
-            cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}))
+            cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}),
+            **(dict(warp_dense=warp_dense) if warp_dense else {}))
 payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 if os.path.exists(dest):
     with open(dest, encoding="utf-8") as f: old = json.load(f)

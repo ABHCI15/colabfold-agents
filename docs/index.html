@@ -194,7 +194,7 @@ function lines(box, {series, x, y0, ticks, unit, fmt, right = 56}) {   // series
   const ends = [];
   for (const q of series) {
     const d = q.pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
-    g.append(s("path", {d, "stroke-dasharray": q.dash, style: `fill:none;stroke:${q.color};stroke-width:${q.faint ? 1.5 : 2.3};opacity:${q.faint ? .55 : 1};stroke-linejoin:round`}));
+    g.append(s("path", {d, "stroke-dasharray": q.dash, style: `fill:none;stroke:${q.color};stroke-width:${q.faint ? 1.5 : 2.3};opacity:${q.opacity ?? (q.faint ? .55 : 1)};stroke-linejoin:round`}));
     if (q.pick) { const w = hover(s("path", {d, style: "fill:none;stroke:transparent;stroke-width:14;cursor:pointer"}), q.name); w.addEventListener("click", () => set({m: q.pick})); g.append(w); }
     if (!q.bare) for (const p of q.pts) { g.append(s("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.2, style: `fill:${p[3] ? "var(--panel)" : q.color};stroke:${q.color};stroke-width:2`})); }
     if (q.label) { const p = q.pts[q.pts.length - 1]; ends.push([Y(p[1]), q.label, X(p[0]) + 9]); }
@@ -255,8 +255,23 @@ function time() {
   const warp = S.m === "OpenBind-0" && !S.all;
   if (warp) for (const p of ["16-bit", "8-bit"]) {
     const r = D.warp.filter(q => q.precision === p); if (!r.length) continue;
-    const pts = r.map(q => [T(q), q.speedup, `WARP's branch, ${p}: ${x2(q.speedup)}\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
-    series.push({pts, color: COLOR[p], faint: true, bare: true});
+    const dense = (D.warp_dense || []).filter(q => q.precision === p);
+    function path(rows, setting, opacity) {
+      const pts = rows.map(q => [T(q), q.speedup, `WARP · ${p}${setting ? " · " + setting : ""} · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
+      series.push({pts, color: COLOR[p], faint: true, bare: true, opacity});
+    }
+    const last = r.findIndex(q => q.name === "C343");
+    if (dense.length && last >= 0) {
+      // The shared point joins the paths. Only the sparse path owns the later default results.
+      const earlier = r.slice(0, last + 1);
+      const sparse = r.slice(last + 1);
+      if (sparse.length) {
+        const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}`]);
+        pts.unshift([T(r[last]), r[last].speedup]);
+        series.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
+      }
+      path(earlier.concat(dense), "dense attention", .89);
+    } else path(r, "", .55);
     x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T));
   }
   for (const p of ["16-bit", "8-bit"]) {
@@ -270,7 +285,10 @@ function time() {
   if (own.some(r => r.accuracy !== "pass")) k.push([swatch("var(--soft)", null, true), "Missed our accuracy limit, or not scored"]);
   if (warp) {
     const csv = "https://github.com/sokrypton/colabfold-agents/blob/main/progress/af3-ob0-speedup-";
-    k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
+    if (D.warp_dense?.length) {
+      k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin dark lines before C344 and on dense reruns")]);
+      k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/ob0-attention.csv"}, "WARP · light lines with sparse attention from C344")]);
+    } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
   key("#timekey", k);

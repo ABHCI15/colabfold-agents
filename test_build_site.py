@@ -94,6 +94,25 @@ class BuildSiteTest(unittest.TestCase):
         for runs in ([base, old, valid], [valid, old, base]):
             self.assertEqual(self.build(runs)[0]["stages"], [None, 0.3, 0.0])
 
+    def test_dense_uses_only_matching_pairs(self):
+        f = self.root / "progress/ob0-attention.csv"
+        with f.open(encoding="utf-8", newline="") as src:
+            rows = list(csv.DictReader(src))
+        inputs = [self.run_row(commit="28175e1d"), self.run_row()]
+        self.build(inputs)
+        page = self.root / "docs/data.json"
+        previous = page.read_bytes()
+        self.assertEqual(len(json.loads(previous)["warp_dense"]), len(rows))
+        for bad in (rows + [rows[0]], rows[:-1], [dict(rows[0], dense_geomean="nan"), *rows[1:]],
+                    [dict(rows[0], sha="0" * 40), *rows[1:]], [dict(rows[0], sparse_geomean="1"), *rows[1:]]):
+            with f.open("w", encoding="utf-8", newline="") as dst:
+                w = csv.DictWriter(dst, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(bad)
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.build(inputs)
+            self.assertEqual(page.read_bytes(), previous)
+
     def test_history_check_needs_no_log_and_preserves_the_page(self):
         self.build([self.run_row(commit="28175e1d"), self.run_row()])
         (self.root / "runs.jsonl").unlink()
@@ -117,6 +136,12 @@ class BuildSiteTest(unittest.TestCase):
         check(dict(data, history=data["history"][1:]), "history differs")
         changed = [dict(data["warp"][0], source="edited"), *data["warp"][1:]]
         check(dict(data, warp=changed), "warp differs at row 1")
+        if data.get("warp_dense"):
+            check(dict(data, warp_dense=[]), "warp_dense differs")
+            (self.root / "progress/ob0-attention.csv").unlink()
+            check(data, "warp_dense differs")
+            del data["warp_dense"]
+            check(data)
         if data.get("warp_merged"):
             check(dict(data, warp_merged=data["warp_merged"][:-1]), "warp_merged differs")
             (self.root / "progress/af3-ob0-speedup-toma.csv").unlink()

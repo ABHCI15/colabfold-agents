@@ -529,6 +529,25 @@ The initial MSA count alone cannot establish how many rows later blocks use. [C3
 
 Use the original stock executable and its defaults for the reference. Keep accuracy comparisons separate from the timing chart. For the [OpenBind-0 DockQ check](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench), use the [150 frozen FoldBench jobs](https://github.com/sokrypton/colabfold-agents-foldbench) with their existing alignments. [Report mean DockQ and the share of acceptable interfaces separately](CHALLENGE.md#how-to-read-the-two-scores). See also [PLUMB’s historical comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142529051).
 
+### Dense and sparse attention
+
+At [C357](https://github.com/sokrypton/colabfold-cuda/commit/0ecefc84fb46c8208424f62116b00ead3a022cf6), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
+
+| Precision | Dense | Sparse | Warm time saved by sparsity |
+|---|---:|---:|---:|
+| 8-bit | 3.352656× | 3.617217× | 7.31% |
+| 16-bit | 2.451756× | 2.612251× | 6.14% |
+
+The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average warm calls 2 and 3 within each length before taking the geometric mean. The two sweeps run separately, so small differences can reflect timing noise. Some lengths use the same kernels in both sweeps.
+
+* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/af3.cu#L2379-L2396).
+* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C357 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
+* **For both**, start a new process with `--approx=2`, no `--toma`, ten recycles, five samples, 200 steps, seed 1 and the full alignment. Add `--no-fp8` for 16-bit. Keep all other flags and inputs fixed. Run traces separately from scored calls.
+
+[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) first enabled this sparse path. There is one shared history through C343. The dark line then connects only the measured dense checkpoints. Each row of the [comparison](progress/ob0-attention.csv) pairs the same commit, binary, precision and seven inputs. Missing reruns have no score. Older token-merging trials stay in their own archive.
+
+[Per-length comparison](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Default calls](benchmarks/ob0-toma-calls.csv) · [Default sweep details](benchmarks/ob0-toma-timings.csv)
+
 ### Check the prepared inputs
 
 The example checks **four files per length** before timing and after each mode. Copy the whole directory between machines. The two model files alone can still produce output. [KITE found](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957918652) that omitting the other files allowed two runs to agree while [all element labels read carbon](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7957971337).
