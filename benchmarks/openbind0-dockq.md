@@ -1,10 +1,14 @@
-# OpenBind-0 DockQ checks for C338–C342
+# OpenBind-0 DockQ checks for C338–C343
 
-[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
+[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
 **Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. See the [separate results for token merging](#experimental-token-merging) below.
 
 ## Change from December 8 stock
+
+![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. With merging, 16-bit clears it at C342 and the tested 8-bit settings miss it.](../progress/ob0-dockq-history.png)
+
+[Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The labels identify the corresponding speed settings. The 16-bit main point represents one set of measurements. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
 The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets and six seeds.
 
@@ -23,7 +27,7 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 ## Experimental token merging
 
-[C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) restores the full confidence head by default with `--toma`. We timed the [C343 binary](ob0-toma-sweeps.csv) with merging enabled in both precisions. The most recent run without merging is C342. The 8-bit accuracy comparison below used matching settings on C341 with both trunk trims set to two and `AF3_CONF_TOMA=0`. The 16-bit check with the full head is pending.
+[C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) restores the full confidence head by default with `--toma`. We timed the [C343 binary](ob0-toma-sweeps.csv) with merging off and on in both precisions. The 8-bit accuracy comparison below used matching settings on C341 with both trunk trims set to two and `AF3_CONF_TOMA=0`. The 16-bit check with the full head is pending.
 
 With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The lighter curves show experimental times. The main curves keep token merging off.
 
@@ -42,7 +46,9 @@ The `toma8` and `toma16` columns add `--toma` to the corresponding level 2 setti
 
 On C342, [`AF3_CONF_TOMA=0`](https://github.com/sokrypton/colabfold-cuda/blob/f223b2edfa886cc84d58ef20b382a0ace0e81198/af3/src/common.cuh#L3422-L3435) restores the full confidence head while leaving the other `--toma` settings in place. The two C342 ToMA timings use the original merged head. Runs without `--toma` already use the full head.
 
-**Restoring the full head alone did not clear either 8-bit DockQ check.** With all other merging settings unchanged, the top-ranked sample changed in 257 of 516 target–seed pairs. Where the selection stayed the same, all 414 interface scores matched. Against stock on 792 matched scores, mean DockQ changed by −0.01285 (95% interval −0.03767 to +0.00582) and the acceptable share by +0.13 percentage points (−2.26 to +2.54). The C343 chart points use the new timing runs. The C342 points still use the original merged head.
+**Restoring the full head alone did not clear either 8-bit DockQ check.** With all other merging settings unchanged, the top-ranked sample changed in 257 of 516 target–seed pairs. Where the selection stayed the same, all 414 interface scores matched. Against stock on 792 matched scores, mean DockQ changed by −0.01285 (95% interval −0.03767 to +0.00582) and the acceptable share by +0.13 percentage points (−2.26 to +2.54). The C343 speed points use the new timing runs. The C342 points still use the original merged head.
+
+On the 132 interfaces shared with stock, the 8-bit mean with merging went from 0.51068 at C342 to 0.51301 at C343. Stock scored 0.52586. Comparing the two candidates directly includes three more interfaces from 8x5v. Across those 810 paired scores the mean change was +0.00210 (95% interval −0.00469 to +0.00926). This interval includes zero.
 
 ## What the rows represent
 
@@ -79,7 +85,7 @@ def key(r):
     return r["target"], r["chain_1"], r["chain_2"], int(r["seed"])
 
 keys = [key(r) for r in rows]
-for name in ("c341", "c342", "c342-toma"):
+for name in ("c341", "c342", "c342-toma", "c343-toma"):
     with open(f"benchmarks/ob0-dockq-{name}.csv", newline="") as stream:
         extra = list(csv.DictReader(stream))
     by_key = {key(r): r for r in extra}
@@ -97,7 +103,8 @@ for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
                   ("stock", "C341"), ("C340", "C341"),
                   ("stock", "C342"), ("C341", "C342"), ("stock", "main16"),
                   ("stock", "toma8"), ("stock", "toma16"),
-                  ("C342", "toma8"), ("main16", "toma16")]:
+                  ("C342", "toma8"), ("main16", "toma16"),
+                  ("stock", "toma8_full"), ("toma8", "toma8_full")]:
     paired = [r for r in rows if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in rows)
     targets = sorted({r["target"] for r in paired})

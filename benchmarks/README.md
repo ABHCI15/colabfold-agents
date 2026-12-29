@@ -6,7 +6,7 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
-| H100 SXM, paired C322–C342 and [C343 with `--toma` only](openbind0-dockq.md#experimental-token-merging) | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
+| H100 SXM, paired C322–C343 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
 | H100 SXM, WARP C312 | [December 27 sweep](bench7-c312.csv) | [Calls](bench7-c312-calls.csv) · [Baseline and build](../BENCHMARK.md#measured-example) |
 | H100 SXM, WARP C219 | [Reported sweep](bench7-c219.csv) · [First sweep](bench7-c219-first.csv) | [Reported](bench7-c219-calls.csv) · [First](bench7-c219-first-calls.csv) |
 | H100 SXM, earlier WARP runs | [C211](bench7-c211.csv) · [C204](bench7-c204.csv) · [C177](bench7-c177.csv) | [C211 calls](bench7-c211-calls.csv) |
@@ -21,7 +21,7 @@ For checks beyond the seven scored lengths, see the [C232](../lengths/c232/READM
 
 ## OpenBind-0 accuracy
 
-[Reproduce the corrected C338–C342 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv) and [their ToMA comparisons](ob0-dockq-c342-toma.csv). The tables include unscored interfaces and the selected sample for each target and seed.
+[Reproduce the corrected C338–C343 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv) and [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv). [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each target and seed.
 
 ## L40 call files
 
