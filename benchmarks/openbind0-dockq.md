@@ -4,6 +4,8 @@
 
 **Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. See the [separate results for token merging](#experimental-token-merging) below.
 
+[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) has new [timings](ob0-toma-comparison.csv) and changes the main settings. Its combined DockQ result is pending. We also track [PLUMB’s separate ligand check](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8175693664) on earlier builds. An interface DockQ result alone cannot establish ligand accuracy.
+
 ## Change from December 8 stock
 
 ![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. With merging, 16-bit clears it at C342 and the tested 8-bit settings miss it.](../progress/ob0-dockq-history.png)
