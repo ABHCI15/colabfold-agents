@@ -2,7 +2,7 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
 
-**C345 is provisional.** The first three seeds give a mean DockQ change of +0.00067 in 8-bit and −0.00046 in 16-bit against stock. Both 95% intervals include zero and stay above −0.02. In 16-bit, the interval for the share of acceptable interfaces still extends below −2 percentage points. We will update these estimates after all six seeds.
+**C345 cleared the mean DockQ check in both precisions across six seeds.** Mean DockQ changed by +0.00122 in 8-bit and +0.00182 in 16-bit against stock. Both 95% intervals extend above and below zero. Both lower limits for the share of acceptable interfaces also exceed −2 percentage points.
 
 **Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. See the [separate results for token merging](#experimental-token-merging) below.
 
@@ -10,11 +10,11 @@
 
 ## Change from December 8 stock
 
-![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 uses three seeds so far. Both mean changes are near zero.](../progress/ob0-dockq-history.png)
+![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check in both precisions across six seeds.](../progress/ob0-dockq-history.png)
 
 [Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The labels identify the corresponding speed settings. The asterisk marks the three-seed C345 comparison against the same stock seeds. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
-The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. C345 uses seeds 50–52 and all other rows use 50–55.
+The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. All rows use seeds 50–55.
 
 | Setting without merging | Mean DockQ change | 95% interval | Acceptable share change | 95% interval, points |
 |---|---:|---:|---:|---:|
@@ -24,10 +24,10 @@ The intervals below are paired 95% confidence intervals. A positive change favor
 | 8-bit [C341](https://github.com/sokrypton/colabfold-cuda/commit/24f9759d5b273ff00e041b519418ae3a0849a0cb) | −0.00136 | −0.01438 to +0.01194 | +0.51 pp | −2.17 to +3.91 |
 | 8-bit [C342](https://github.com/sokrypton/colabfold-cuda/commit/f223b2edfa886cc84d58ef20b382a0ace0e81198) | −0.00213 | −0.01529 to +0.01113 | +0.76 pp | −1.73 to +4.13 |
 | 16-bit C342 | +0.00080 | −0.00804 to +0.00944 | −0.13 pp | −1.87 to +1.57 |
-| 8-bit [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) (three seeds) | +0.00067 | −0.01352 to +0.01592 | +0.76 pp | −1.77 to +3.97 |
-| 16-bit [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) (three seeds) | −0.00046 | −0.01283 to +0.01251 | −0.51 pp | −3.12 to +2.21 |
+| 8-bit [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) | +0.00122 | −0.01305 to +0.01454 | +1.14 pp | −1.46 to +4.13 |
+| 16-bit [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) | +0.00182 | −0.00854 to +0.01246 | +0.51 pp | −1.53 to +2.56 |
 
-For the first three seeds, 261 of 396 stock scores reached DockQ 0.23. C345 had 264 in 8-bit and 259 in 16-bit. These figures use the released build with the default attention and diffusion settings for approximation level 2 and merging off.
+Across six seeds, 518 of 792 stock scores reached DockQ 0.23. C345 had 527 in 8-bit and 522 in 16-bit. These figures use the released build with the default attention and diffusion settings for approximation level 2 and merging off.
 
 C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
@@ -82,7 +82,7 @@ On the 132 interfaces shared with stock, the 8-bit mean with merging went from 0
 
 ## What the rows represent
 
-WARP screened the 88 interface targets in the [FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829). All runs used 10 recycles, 200 diffusion steps and five samples per seed. The six-seed runs cover 50–55. The interim C345 run covers 50–52. The model ranking selected a single sample for each target, seed and build. Every interface of that prediction uses the selected sample, even if one of the other four would score better. Sample indices start at zero.
+WARP screened the 88 interface targets in the [FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829). All runs used 10 recycles, 200 diffusion steps and five samples per seed. All runs cover seeds 50–55. The model ranking selected a single sample for each target, seed and build. Every interface of that prediction uses the selected sample, even if one of the other four would score better. Sample indices start at zero.
 
 The stock column uses the [published reference](https://github.com/sokrypton/colabfold-agents-foldbench/tree/69b8fde8825e7d89fa8ba16f299d22e9b3286829/reference) for [28175e1d](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560), default 16-bit on H100 SXM. WARP ran equivalent candidate settings on GH200 with `--approx=2`, using `--no-fp8` for 16-bit. The column names identify the corresponding changes on the timed branch. The timing chart uses separate H100 SXM runs. The hardware differs across the two accuracy arms, and these targets and seeds have informed tuning. Treat this as a development check. Use fresh seeds and the same GPU type for an independent test.
 
@@ -92,11 +92,11 @@ The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-f
 
 | Coverage | Interface and seed rows | Treatment |
 |---|---:|---|
-| `paired` | 792 | All six-seed columns scored. The three-seed C345 comparison uses the corresponding 396 scores. |
+| `paired` | 792 | Stock and each candidate have scores on all six seeds. |
 | `candidate_only` | 18 | Stock did not fold 8x5v. Include its three interfaces only when comparing two candidates. |
 | `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Keep sample indices and leave scores blank. |
 
-That accounts for all 139 requested DockQ interfaces per seed. The C345 file contains 417 rows, including nine candidate-only scores and twelve unscored rows. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/69b8fde8825e7d89fa8ba16f299d22e9b3286829/compare.py). It also handles missing candidate scores.
+That accounts for all 139 requested DockQ interfaces per seed. The C345 file contains 834 rows, including 18 candidate-only scores and 24 unscored rows. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/69b8fde8825e7d89fa8ba16f299d22e9b3286829/compare.py). It also handles missing candidate scores.
 
 ## Reproduce the estimates
 
@@ -119,10 +119,10 @@ for name in ("c341", "c342", "c342-toma", "c343-toma", "c345"):
     with open(f"benchmarks/ob0-dockq-{name}.csv", newline="") as stream:
         extra = list(csv.DictReader(stream))
     by_key = {key(r): r for r in extra}
-    expected = {k for k in keys if name != "c345" or k[3] <= 52}
+    expected = set(keys)
     assert len(by_key) == len(extra) and set(by_key) == expected
     for r in rows:
-        r.update(by_key.get(key(r), {}))
+        r.update(by_key[key(r)])
 assert len(keys) == len(set(keys)) == 834
 assert Counter(r["coverage"] for r in rows) == {
     "paired": 792, "candidate_only": 18, "unscored": 24
@@ -140,8 +140,7 @@ for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
     selected = [r for r in rows if test in r]
     paired = [r for r in selected if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in selected)
-    if test.startswith("C345_"):
-        assert len(paired) == 396
+    assert len(paired) == (792 if ref == "stock" else 810)
     targets = sorted({r["target"] for r in paired})
     totals = np.zeros((len(targets), 3))
     for r in paired:
