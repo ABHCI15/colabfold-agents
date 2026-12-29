@@ -8,7 +8,7 @@ recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample
 import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
-from timing_flags import scored_level
+from timing_flags import precision_flag, scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
 CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B200": "B200", "NVIDIA A100-SXM4-40GB": "A100", "NVIDIA A30": "A30", "NVIDIA A40": "A40",
@@ -18,12 +18,13 @@ CARDS = {"NVIDIA H100 80GB HBM3": "H100 SXM", "NVIDIA H200": "H200", "NVIDIA B20
          "NVIDIA A10G": "A10G", "Tesla T4": "T4"}
 MODELS = {"openbind0": "OpenBind-0", "boltz2": "Boltz-2", "chai1": "Chai-1", "mol1": "Mol-1", "opendde": "OpenDDE", "protenix2": "Protenix-2",
           "rosettafold3": "RosettaFold3", "intellifold2": "IntelliFold-2", "af2": "ColabFold (AlphaFold 2)", "ef2": "ESMFold2", "ef2-fast": "ESMFold2-Fast"}
-SIXTEEN = re.compile("H[12]00|A100|A30|A10G|A40|T4|3050|3090")        # (cards that run in 16-bit unless asked: on the others the default is 8-bit)
+SIXTEEN = re.compile("H[12]00|A100|A30|A10G|A40|T4|3050|3090")        # Historical defaults for runs without a precision flag
 
 def mode(r):
     level = scored_level(r["flags"])
     if level is None: return None
-    f = r["flags"].split(); eight = "--fp8" in f or ("--no-fp8" not in f and not SIXTEEN.search(r["gpu"]))
+    flag = precision_flag(r["flags"])
+    eight = flag == "--fp8" or (flag is None and not SIXTEEN.search(r["gpu"]))
     return ("8-bit" if eight else "16-bit") + ("", " approx", " approx=2")[level]
 stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 

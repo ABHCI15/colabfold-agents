@@ -7,7 +7,7 @@ A row is one warm prediction: a card, a model, a length and a setting, beside De
 card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
 import csv, io, json, math, os, re, shutil, sys, tempfile
 from pathlib import Path
-from timing_flags import scored_level
+from timing_flags import precision_flag, scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
@@ -46,9 +46,9 @@ if "--from" in sys.argv:
             continue
         level = scored_level(r["flags"])
         if level is None: continue
-        eight = "--fp8" in r["flags"].split()       # (16-bit: the default on H100 and A100, --no-fp8 on the cards that take FP8 by themselves)
-        if not eight and "--no-fp8" not in r["flags"] and not re.search("H[12]00|A100|A30|A10G|A40|T4", r["gpu"]): continue
-        rows.append((k, k[:3] + ("8-bit" if eight else "16-bit", level), r))
+        flag = precision_flag(r["flags"])
+        if flag is None and not re.search("H[12]00|A100|A30|A10G|A40|T4", r["gpu"]): continue
+        rows.append((k, k[:3] + ("8-bit" if flag == "--fp8" else "16-bit", level), r))
     for b, k, r in rows:
         if b in base and (k not in new or stamp(r) >= stamp(new[k])): new[k] = r
     if not new: raise SystemExit("No paired timings to plot")

@@ -109,6 +109,13 @@ class BuildSiteTest(unittest.TestCase):
                 self.assertEqual([r["samples"] for r in rows], [1, 5])
                 self.assertEqual({r["samples"]: r["speedup"] for r in rows}, {1: 2, 5: 3})
 
+    def test_explicit_precision_flags(self):
+        stock = self.run_row(commit="28175e1d", total_ms=2000)
+        runs = [self.run_row(flags=f) for f in ("--fp8 --no-fp8", "--no-fp8 --fp8", "--f32", "--fp8 --exact")]
+        expected = {"--fp8 --no-fp8": "16-bit", "--no-fp8 --fp8": "8-bit"}
+        for order in (runs, runs[::-1]):
+            self.assertEqual({r["flags"]: r["mode"] for r in self.build([stock, *order])}, expected)
+
     def test_toma_does_not_replace_a_regular_timing(self):
         stock = self.run_row(commit="28175e1d", total_ms=2000)
         regular = self.run_row(flags="--fp8 --approx=2")
