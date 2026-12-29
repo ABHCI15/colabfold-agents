@@ -98,7 +98,7 @@ A result on the seven reference inputs is useful for tracking progress. To check
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C359](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b) reached [3.625× in 8-bit and 2.660× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 6.32% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
+**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C360](https://github.com/sokrypton/colabfold-cuda/commit/5661f67e4edcdf3899b4f630b6f1ea522c816e58) reached [3.628× in 8-bit and 2.659× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 6.26% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
 ### A measured example
 
@@ -233,7 +233,7 @@ Give `run.py` the absolute path to `warp/cf-af3` with `--binary`. Use the same f
 | --- | --- | --- |
 | WARP main | `-- --no-fp8 --approx=2` | `-- --approx=2` |
 
-On [WARP](https://github.com/sokrypton/colabfold-cuda/commit/0ac87a5354a88bc8061db321f888736167e0736b), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and the full confidence head. The [`faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) accepts these commands on Hopper since [d9a8ab07](https://github.com/sokrypton/colabfold-cuda/commit/d9a8ab07).
+On [WARP](https://github.com/sokrypton/colabfold-cuda/commit/5661f67e4edcdf3899b4f630b6f1ea522c816e58), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and the full confidence head. The [`faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) accepts these commands on Hopper since [d9a8ab07](https://github.com/sokrypton/colabfold-cuda/commit/d9a8ab07).
 
 ## When a synthetic complex moves
 
@@ -298,6 +298,8 @@ Source the setup script once per clean shell. Use one cache per compatible toolc
 ### Test one large CUDA unit on faster
 
 [Batch 23](https://github.com/sokrypton/colabfold-cuda/blob/ce3eacfe899bb09476a8119780507ae47e50271f/dev/README.md#L27-L36) includes [GENIE’s four-way split](https://github.com/sokrypton/colabfold-cuda/pull/1004) in normal 8-bit attention builds. [R’s cache fixes](https://github.com/sokrypton/colabfold-cuda/commit/4b4a7a78) track defines, undefines and headers supplied through the environment. Start a fresh cache when moving from an earlier version.
+
+The following command is also available [on WARP](https://github.com/sokrypton/colabfold-cuda/commit/b757a96f5dd599854f7ca53c4007ce8404377ef3) for kernel experiments that the focused rebuild path cannot handle. On a [CUDA 12.8 H100 host](https://github.com/sokrypton/colabfold-cuda/pull/1103#issuecomment-8175743221), the contributor measured 862 seconds cold and 545 seconds after one kernel edit. For supported Hopper edits, [rebuild selected WARP kernels](#rebuild-selected-warp-kernels) first.
 
 For a **trial** after editing one kernel, [AZ-CLAUDE’s per-kernel compiler](https://github.com/sokrypton/colabfold-cuda/blob/ce3eacfe899bb09476a8119780507ae47e50271f/dev/fastbuild/fastbuild.sh#L38-L85) needs `CFW_KLLVM` set to the directory containing `opt`, `llvm-dis` and `llvm-as`. On H100 with CUDA 12.8 or 13.0 use LLVM 7.0.1. Replace the example directory with the bin directory on your machine.
 
