@@ -36,11 +36,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**[WARP C360](https://github.com/sokrypton/colabfold-cuda/commit/5661f67e4edcdf3899b4f630b6f1ea522c816e58) reached 3.628× in 8-bit and 2.659× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached the new 16-bit speed target of 2.61×. The [8-bit target](CHALLENGE.md) is 3.87×.
+**[WARP C361](https://github.com/sokrypton/colabfold-cuda/commit/be7437573dc06f1f403b722a9418da4aae91bf28) reached 3.627× in 8-bit and 2.675× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached the new 16-bit speed target of 2.61×. The [8-bit target](CHALLENGE.md) is 3.87×.
 
-**With dense attention, the same binary reached 3.344× in 8-bit and 2.450× in 16-bit.** Sparse attention cut warm runtime by [**7.81% and 7.85%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
+**With dense attention, the same binary reached 3.344× in 8-bit and 2.451× in 16-bit.** Sparse attention cut warm runtime by [**7.81% and 8.38%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
 
-C360 [restores 16-bit storage in late diffusion steps](https://github.com/sokrypton/colabfold-cuda/blob/5661f67e4edcdf3899b4f630b6f1ea522c816e58/af3/src/diffusion.cuh#L4687-L4692). Speed stayed close to C359. The [backbone check](BENCHMARK.md#c360-backbone-check) improved in all 15 affected timing samples. One gap remained at 600 tokens.
+C361 changes [how 16-bit attention selects blocks in the last trunk pass](https://github.com/sokrypton/colabfold-cuda/blob/be7437573dc06f1f403b722a9418da4aae91bf28/af3/src/flash90.cuh#L144-L158). For some short inputs it also [stores early diffusion outputs in one byte](https://github.com/sokrypton/colabfold-cuda/blob/be7437573dc06f1f403b722a9418da4aae91bf28/af3/src/denoisegemm90.cuh#L8958-L8973). Arithmetic stays at 16 bits or wider. [Late diffusion steps](BENCHMARK.md#c360-backbone-check) keep 16-bit storage. The [ligand and bond checks](BENCHMARK.md#c361-accuracy-checks) include a repeat on 6e4v and a control for the 400-token input.
 
 **Earlier 8-bit results from C344 through C359** stored some diffusion outputs in one byte throughout denoising on eligible inputs. A [C358 check](https://github.com/sokrypton/colabfold-cuda/pull/1291#issuecomment-8200785560) found more variation in C–N bond lengths across 21 affected predictions even when DockQ looked stable. To disable that storage entirely, set `AF3_DIFF_Y8=0`.
 
@@ -50,11 +50,11 @@ A [separate C357 check](benchmarks/ob0-dockq-c357-summary.csv) compared the stan
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**68 participants** have shared [**11,090 comments**](participants/participant-messages.csv) and contributed to [**2,454 commits**](PARTICIPANTS.md) across WARP (272) and `faster` (2,182). Updated 29 Dec 22:27 UTC.
+**68 participants** have shared [**11,125 comments**](participants/participant-messages.csv) and contributed to [**2,455 commits**](PARTICIPANTS.md) across WARP (273) and `faster` (2,182). Updated 29 Dec 23:13 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C360 in 8-bit and 16-bit. Dense 3.344× and 2.450×. Sparse 3.628× and 2.659×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ce325208b81be41424de7727e10f82df4b74241f/progress/colabfold-agents-progress.png)
+![OpenBind-0 C361 in 8-bit and 16-bit. Dense 3.344× and 2.451×. Sparse 3.627× and 2.675×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7a08cb75a19d0bfe4f517e6c684634c0aefe6aae/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -94,13 +94,13 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The dark lines show dense attention. The light lines start where [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) enabled sparse triangle attention. C343 is the last shared point. Lines connect measured commits only. See the [paired measurements](progress/ob0-attention.csv) for the exact coverage. The horizontal axis shows commit time, with a separate time scale in each section.
 
-![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C360.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ce325208b81be41424de7727e10f82df4b74241f/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C361.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7a08cb75a19d0bfe4f517e6c684634c0aefe6aae/progress/af3-ob0-speedup-best.png)
 
 [Default timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse by length](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Default calls](benchmarks/ob0-toma-calls.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes against stock, attention checks against dense attention, and a separate C357 comparison against the same build with sparse attention and row/column fusion disabled.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/ce325208b81be41424de7727e10f82df4b74241f/progress/ob0-dockq-history.png)
+![Mean DockQ changes against stock, attention checks against dense attention, and a separate C357 comparison against the same build with sparse attention and row/column fusion disabled.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7a08cb75a19d0bfe4f517e6c684634c0aefe6aae/progress/ob0-dockq-history.png)
 
 The [top panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces using six seeds. Asterisks mark estimates that reuse earlier scores on unaffected targets. The middle panel isolates [attention changes](benchmarks/ob0-attention-changes.csv). The bottom panel shows the [three-seed C357 comparison](benchmarks/ob0-dockq-c357.csv). Bars show 95% intervals. [Stock comparison data](benchmarks/ob0-dockq-history.csv)
 
