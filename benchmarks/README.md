@@ -26,7 +26,7 @@ For checks beyond the seven scored lengths, see the [C232](../lengths/c232/READM
 
 [Reproduce the corrected C338–C345 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv), [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv) and [the first three C345 seeds](ob0-dockq-c345.csv). [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each target and seed.
 
-[Compare the C344 and C345 attention settings](openbind0-dockq.md#attention-settings-on-affected-targets) with [per-interface scores](ob0-attention-screen.csv) and [changes against dense attention](ob0-attention-changes.csv).
+[Compare eight and ten sparse attention passes](openbind0-dockq.md#attention-settings-on-affected-targets) with [per-interface scores](ob0-attention-screen.csv) and [changes against dense attention](ob0-attention-changes.csv).
 
 ## L40 call files
 
