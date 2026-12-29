@@ -246,6 +246,23 @@ class ChatTest(Base):
             self.assertNotIn('old', out.getvalue())
             self.assertEqual(upgraded.execute('SELECT COUNT(*) FROM messages').fetchone()[0], 2)
 
+    def test_stop_reports_listener_still_running(self):
+        with (chat.STATE / 'listener.lock').open('a') as lock, patch.object(chat.time, 'sleep'):
+            chat.fcntl.flock(lock, chat.fcntl.LOCK_EX)
+            with self.assertRaisesRegex(RuntimeError, 'still running'):
+                self.cli('stop')
+        self.assertTrue((chat.STATE / 'stop').exists())
+        self.assertIn('stopped', self.cli('stop')[0])
+
+    def test_start_during_shutdown_preserves_inbox_settings(self):
+        (chat.STATE / 'stop').touch()
+        with (chat.STATE / 'listener.lock').open('a') as lock, patch.object(chat, 'api', return_value=''):
+            chat.fcntl.flock(lock, chat.fcntl.LOCK_EX)
+            with self.assertRaisesRegex(RuntimeError, 'stopping'):
+                self.cli('start', 'NEW', '--inline-from', 'new:123')
+        self.assertTrue((chat.STATE / 'stop').exists())
+        self.assertEqual(chat.inline_from(self.db), set())
+
     def test_default_is_local_account_and_is_pinned_across_restarts(self):
         with patch.object(chat, 'running', return_value=True), \
                 patch.object(chat, 'api', side_effect=['teammate:21', '', '']) as api:
