@@ -79,7 +79,7 @@ The comparison uses 9cf3582b with selector changes. It excludes the 8-bit diffus
 
 [C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) restores the full confidence head by default with `--toma`. We timed the [C343 binary](ob0-toma-sweeps.csv) with merging off and on in both precisions. The 8-bit accuracy comparison below used matching settings on C341 with both trunk trims set to two and `AF3_CONF_TOMA=0`. The 16-bit check with the full head is pending.
 
-With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The lighter curves show experimental times. The main curves keep token merging off.
+With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The charts now show only runs without token merging. The experimental results remain available in the tables.
 
 | C342 with merging | Mean DockQ change | 95% interval | Change in acceptable share | 95% interval in pp |
 |---|---:|---:|---:|---:|

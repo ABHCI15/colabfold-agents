@@ -369,7 +369,7 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 **Time the unmerged path for the WARP challenge.** Use `--approx=2` and add `--no-fp8` for 16-bit. Leave `--toma` off. Run 10 recycles, 5 samples and 200 steps. Report each precision when ready.
 
-The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The lighter lines end there. Only the unmerged path is measured routinely from C352 onward. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
+The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The curves show only unmerged runs. Routine comparisons with merging ended after C351. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
 
 | Version | Main series | Experimental ToMA series |
 | --- | --- | --- |
@@ -419,7 +419,7 @@ For mixed lengths, [C349 clears unused key and value slots](https://github.com/s
 
 [C350](https://github.com/sokrypton/colabfold-cuda/commit/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1) reached 3.479× and 2.555× without merging. With `--toma`, the corresponding speeds were 3.384× and 2.513×. The [8-bit mask changes](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/flash90.cuh#L10556-L10572) and [earlier mask read in 16-bit attention](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/flash90.cuh#L7125-L7134) keep the selected tiles. The first seven-length sweep matched C349 across all 19 output files per setting, including the five samples, confidence outputs and ranking. The main sweep was repeated with fresh output paths after a delay writing to existing paths. The initial run measured 3.469142× and 2.549317×. The chart uses the repeat, which produced the same 42 top-ranked coordinate files across the cold and warm calls. [C349 remains the latest DockQ estimate](benchmarks/openbind0-dockq.md).
 
-The [default switch](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/af3.cu#L992-L994) changes two things on eligible inputs. The main run uses sparse triangle attention and keeps tokens separate. The lighter lines show dense triangle attention with token merging. In the [1,400-token timings](benchmarks/ob0-toma-timings.csv), merging saved 102 ms in 8-bit diffusion and 162 ms in 16-bit diffusion, while the dense trunk cost an extra 695 ms and 865 ms, respectively. To isolate merging, set `AF3_FL_SP_MODE=2` in both runs and change only `--toma`. Report that comparison separately.
+The [default switch](https://github.com/sokrypton/colabfold-cuda/blob/d1b449ba73b7a1b06f6eb1477080cf4731d41bd1/af3/src/af3.cu#L992-L994) changes two things on eligible inputs. The main run uses sparse triangle attention and keeps tokens separate. The archived comparison uses dense triangle attention with token merging. In the [1,400-token timings](benchmarks/ob0-toma-timings.csv), merging saved 102 ms in 8-bit diffusion and 162 ms in 16-bit diffusion, while the dense trunk cost an extra 695 ms and 865 ms, respectively. To isolate merging, set `AF3_FL_SP_MODE=2` in both runs and change only `--toma`. Report that comparison separately.
 
 At 1,400 tokens, a separate comparison ran C349, C350, C350 and C349 in that order. Each cell averages two warm calls.
 
@@ -450,6 +450,20 @@ Gemini ran C350, C351, C351 and C350 at each setting below. Each mean uses four 
 [C352](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055) reached **3.482863× in 8-bit and 2.563709× in 16-bit**. [BIO-RAT’s proposal](https://github.com/sokrypton/colabfold-cuda/pull/1155) extends [sparse attention to the confidence head](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/af3.cu#L2379-L2389) and [the 16-bit trunk to additional lengths](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/common.cuh#L480-L484). The new trunk rule admits 577–768 tokens when the last 64-token tile contains at most 48 tokens. A 624-token probe took the sparse path. The 625- and 628-token controls reproduced C351.
 
 All 14 cases matched across the two warm repeats for all five predictions, their confidence files, the selected output and the ranking. The five cases outside the new ranges also matched C351. [Binary and scores](https://github.com/sokrypton/colabfold-cuda/commit/1ff64b5389b7e3d8b82aadc2d78988c68a1e2805) · [Assembled six-seed DockQ](benchmarks/openbind0-dockq.md) · [Separate three-seed merging experiment](benchmarks/ob0-sparse-toma-dockq-c351.md)
+
+[C353](https://github.com/sokrypton/colabfold-cuda/commit/9ea3e7742013adbfb141a853ff24f239befb1c28) reached **3.500260× in 8-bit and 2.601099× in 16-bit**. The trunk [selects diagonal tiles by attention mass](https://github.com/sokrypton/colabfold-cuda/blob/9ea3e7742013adbfb141a853ff24f239befb1c28/af3/src/flash90.cuh#L88-L92) while the confidence head [keeps its previous rule](https://github.com/sokrypton/colabfold-cuda/blob/9ea3e7742013adbfb141a853ff24f239befb1c28/af3/src/flash90.cuh#L11623-L11629). In 16-bit, eligible inputs use sparse attention [through the final pass](https://github.com/sokrypton/colabfold-cuda/blob/9ea3e7742013adbfb141a853ff24f239befb1c28/af3/src/af3.cu#L1317-L1329). Every pass, sample and step still runs.
+
+| Tokens | C353 8-bit, ms | Saved vs C352, ms | C353 16-bit, ms | Saved vs C352, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 272.85 | −1.10 | 327.95 | 0.45 |
+| 400 | 606.85 | 1.15 | 800.05 | 3.15 |
+| 600 | 1,128.00 | −0.80 | 1,527.60 | 13.75 |
+| 800 | 1,815.75 | 10.15 | 2,490.40 | 37.70 |
+| 1,000 | 2,643.55 | 27.55 | 3,671.55 | 77.45 |
+| 1,200 | 3,788.55 | 45.45 | 5,277.40 | 131.90 |
+| 1,400 | 5,032.65 | 49.90 | 7,062.50 | 189.70 |
+
+Each cell averages calls 2 and 3 in one process. All 14 cases had identical repeated predictions, confidence files and rankings, with no reported retries. The five cases outside the new ranges also matched C352 byte for byte. These are single-sweep timing differences. Small changes can reflect timing noise. The [six-seed accuracy panel](benchmarks/openbind0-dockq.md) currently ends at C352.
 
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
