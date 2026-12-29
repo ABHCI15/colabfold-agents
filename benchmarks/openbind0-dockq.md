@@ -23,6 +23,8 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 ## Experimental token merging
 
+[C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) restores the full confidence head by default with `--toma`. We timed the [C343 binary](ob0-toma-sweeps.csv) with merging enabled in both precisions. The most recent run without merging is C342. The 8-bit accuracy comparison below used matching settings on C341 with both trunk trims set to two and `AF3_CONF_TOMA=0`. The 16-bit check with the full head is pending.
+
 With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The lighter curves show experimental times. The main curves keep token merging off.
 
 | C342 with merging | Mean DockQ change | 95% interval | Change in acceptable share | 95% interval in pp |
@@ -40,7 +42,7 @@ The `toma8` and `toma16` columns add `--toma` to the corresponding level 2 setti
 
 On C342, [`AF3_CONF_TOMA=0`](https://github.com/sokrypton/colabfold-cuda/blob/f223b2edfa886cc84d58ef20b382a0ace0e81198/af3/src/common.cuh#L3422-L3435) restores the full confidence head while leaving the other `--toma` settings in place. The two C342 ToMA timings use the original merged head. Runs without `--toma` already use the full head.
 
-**Restoring the full head alone did not clear either 8-bit DockQ check.** With all other merging settings unchanged, the top-ranked sample changed in 257 of 516 target–seed pairs. Where the selection stayed the same, all 414 interface scores matched. Against stock on 792 matched scores, mean DockQ changed by −0.01285 (95% interval −0.03767 to +0.00582) and the acceptable share by +0.13 percentage points (−2.26 to +2.54). This is an accuracy comparison only. We did not substitute those settings into the speed chart.
+**Restoring the full head alone did not clear either 8-bit DockQ check.** With all other merging settings unchanged, the top-ranked sample changed in 257 of 516 target–seed pairs. Where the selection stayed the same, all 414 interface scores matched. Against stock on 792 matched scores, mean DockQ changed by −0.01285 (95% interval −0.03767 to +0.00582) and the acceptable share by +0.13 percentage points (−2.26 to +2.54). The C343 chart points use the new timing runs. The C342 points still use the original merged head.
 
 ## What the rows represent
 
