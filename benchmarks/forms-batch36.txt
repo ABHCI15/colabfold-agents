@@ -1,0 +1,145 @@
+Kernels launched in one warm fold on an H100, batch 36 of faster (74b4410a), longest first: ms in total, share of the fold's kernel time, calls, name cut at 100 characters. Names of the units under study only.
+
+boltz2 400 [--fp8 --approx]
+19.82 ms  11.6%     286  void fl90::streamRows8_4x4K<16, true, true, true, false, 2, true, true, false, true, 0, fa
+12.06 ms   7.1%     142  void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true, true>
+11.98 ms   7.0%     144  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, false, 2, false,
+11.46 ms   6.7%     144  void tout90::toutgTin90K8H<0>
+10.83 ms   6.3%     144  void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, false, true, tru
+4.31 ms   2.5%    3381  gout90::packE8K
+1.67 ms   1.0%      76  tout90::tinPackE8CompWK
+1.28 ms   0.7%      96  void tk90::tok90Single1K<4, 2, true, true>
+1.26 ms   0.7%     756  gout90::absMaxBitsK
+0.58 ms   0.3%     304  gout90::packQkvE8PrK
+0.54 ms   0.3%     304  tout90::foldLnK
+
+boltz2 400 [--no-fp8 --approx]
+16.88 ms   7.7%     144  void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, false, false>
+13.94 ms   6.3%     144  void gout90::goutgGin90K<false, false, gout90::ParamsGGE, true, true, true, true, true, fa
+13.45 ms   6.1%     144  void tout90::toutGin90K<false, false, 3, true, 0, true, false, false, true, false, 2, fals
+13.38 ms   6.1%     144  void tout90::toutgTin90K16_3WG<true, false>
+1.13 ms   0.5%      96  void tk90::tok90Single1K<4, 2, false, true>
+0.74 ms   0.3%     380  gout90::foldZeroSumRowsK
+0.55 ms   0.3%     304  tout90::foldLnK
+0.29 ms   0.1%      76  gout90::packF16RingFoldK
+
+boltz2 1000 [--fp8 --approx]
+179.15 ms  23.0%     286  void fl90::streamRows8_4x4K<48, true, false, true, true, 2, true, true, false, true, 0, fa
+66.31 ms   8.5%     142  void gout90::goutTrans3K<gout90::ParamsTE, true, true, true, true, true>
+60.53 ms   7.8%     144  void gout90::goutgGin90K<true, true, gout90::ParamsGG, true, true, false, false, true, tru
+33.93 ms   4.4%      76  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, false, 2, false,
+27.98 ms   3.6%      68  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, true, 3, false, 
+27.61 ms   3.5%      68  void tout90::toutgTin90K8H<1>
+25.42 ms   3.3%      68  void tout90::toutgTin90K8H<2>
+4.44 ms   0.6%    3381  gout90::packE8K
+3.24 ms   0.4%       8  void tout90::toutgTin90K8H<0>
+2.52 ms   0.3%      96  void tk90::tok90Single1K<4, 2, true, false>
+1.74 ms   0.2%      76  tout90::tinPackE8CompWK
+1.28 ms   0.2%     756  gout90::absMaxBitsK
+1.27 ms   0.2%       2  void fl90::streamRows8_4x4K<48, true, false, true, true, 2, true, true, false, false, 0, f
+
+boltz2 1000 [--no-fp8 --approx]
+284.88 ms  24.5%     288  void fl90::streamRows16_4x4K<48, true, true, true, true, true, false, 0, false, false, fal
+103.64 ms   8.9%     144  void gout90::goutTrans3F16K<gout90::ParamsTE, true, true, false, false, false>
+77.51 ms   6.7%     144  void tout90::toutgTin90K16_3WG<true, false>
+77.41 ms   6.7%     144  void tout90::toutGin90K<false, false, 3, true, 2, true, false, false, true, false, 2, fals
+73.45 ms   6.3%     144  void gout90::goutgGin90K<false, false, gout90::ParamsGG, true, true, false, true, true, tr
+2.67 ms   0.2%      96  void tk90::tok90Single1K<4, 2, false, false>
+0.83 ms   0.1%     380  gout90::foldZeroSumRowsK
+
+rosettafold3 400 [--fp8 --approx]
+9.80 ms   9.0%     106  void gout90::goutTrans3K<gridbias90::Params<gout90::ParamsTE>, true, true, true, true, tru
+8.89 ms   8.1%     108  void gout90::goutgGin90K<true, true, gridbias90::Params<gout90::ParamsGG>, true, true, fal
+8.82 ms   8.1%     108  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, false, 2, false,
+8.34 ms   7.6%     108  void tout90::toutgTin90K8H<0>
+7.64 ms   7.0%     108  void fl90::streamRows8_4x4K<16, true, true, true, false, 2, true, true, false, true, 0, fa
+7.23 ms   6.6%     106  void fl90::streamRows8_4x4K<16, true, true, true, false, 2, true, true, true, true, 0, fal
+3.16 ms   2.9%    2481  gout90::packE8K
+1.56 ms   1.4%      56  tout90::tinPackE8CompWK
+0.94 ms   0.9%     556  gout90::absMaxBitsK
+0.79 ms   0.7%      96  void tk90::tok90Single1K<4, 2, true, true>
+0.43 ms   0.4%     224  tout90::foldLnK
+0.42 ms   0.4%     224  gout90::packQkvE8PrK
+
+rosettafold3 400 [--no-fp8 --approx]
+14.23 ms  11.4%     108  void gout90::goutTrans90K<false, gridbias90::Params<gout90::ParamsTE>, false, true, true, 
+10.57 ms   8.5%     108  void tout90::toutGin90K<false, false, 3, true, 0, true, false, false, true, false, 2, fals
+10.26 ms   8.2%     108  void gout90::goutgGin90K<false, false, gridbias90::Params<gout90::ParamsGGE>, true, true, 
+10.06 ms   8.0%     108  void tout90::toutgTin90K16_3WG<true, true>
+0.79 ms   0.6%      96  void tk90::tok90Single1K<4, 2, false, true>
+0.59 ms   0.5%     280  gout90::foldZeroSumRowsK
+0.52 ms   0.4%     224  tout90::foldLnK
+
+rosettafold3 1000 [--fp8 --approx]
+66.65 ms  12.8%     108  void fl90::streamRows8_4x4K<48, true, false, true, true, 2, true, true, false, true, 0, fa
+65.43 ms  12.6%     106  void fl90::streamRows8_4x4K<48, true, false, true, true, 2, true, true, true, true, 0, fal
+52.02 ms  10.0%     106  void gout90::goutTrans3K<gridbias90::Params<gout90::ParamsTE>, true, true, true, true, tru
+45.48 ms   8.8%     108  void gout90::goutgGin90K<true, true, gridbias90::Params<gout90::ParamsGG>, true, true, fal
+24.86 ms   4.8%      56  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, false, 2, false,
+21.11 ms   4.1%      52  void tout90::toutgTin90K8H<1>
+20.84 ms   4.0%      52  void tout90::toutGin90K<true, true, 3, true, 2, false, true, true, false, true, 3, false, 
+19.22 ms   3.7%      52  void tout90::toutgTin90K8H<2>
+3.33 ms   0.6%    2481  gout90::packE8K
+1.95 ms   0.4%      96  void tk90::tok90Single1K<4, 2, true, false>
+1.62 ms   0.3%       4  void tout90::toutgTin90K8H<0>
+1.57 ms   0.3%      56  tout90::tinPackE8CompWK
+1.28 ms   0.2%       2  void fl90::streamRows8_4x4K<48, true, false, true, true, 2, true, true, true, false, 0, fa
+
+rosettafold3 1000 [--no-fp8 --approx]
+94.54 ms  13.8%     108  void fl90::streamRows16_4x4K<48, true, true, true, true, true, true, 0, false, true, false
+94.52 ms  13.8%     108  void fl90::streamRows16_4x4K<48, true, true, true, true, true, false, 0, false, true, fals
+84.39 ms  12.3%     108  void gout90::goutTrans90K<false, gridbias90::Params<gout90::ParamsTE>, false, true, true, 
+58.34 ms   8.5%     108  void tout90::toutGin90K<false, false, 3, true, 2, true, false, false, true, false, 2, fals
+57.49 ms   8.4%     108  void gout90::goutgGin90K<false, false, gridbias90::Params<gout90::ParamsGG>, true, true, f
+56.57 ms   8.3%     108  void tout90::toutgTin90K16_3WG<true, true>
+2.00 ms   0.3%      96  void tk90::tok90Single1K<4, 2, false, false>
+
+opendde 400 [--fp8 --approx]
+63.98 ms  16.6%     218  void fl90::streamRows8_4x4K<16, false, true, true, false, 2, true, true, false, false, 0, 
+25.26 ms   6.6%     118  void toutw90::toutW90Fp8K<384, true, false>
+16.01 ms   4.2%     102  void toutw90::toutW90Fp8K<384, true, true>
+1.79 ms   0.5%      96  void tk90::tok90Single1K<4, 2, true, true>
+
+opendde 400 [--no-fp8 --approx]
+81.19 ms  15.4%     210  void fl90::streamRows16_4x4K<16, true, true, false, false, false, false, 0, true, false, f
+33.61 ms   6.4%     118  void toutw90::toutW90F16R3K<384, true, false>
+19.58 ms   3.7%     102  void toutw90::toutW90F16R3K<384, true, true>
+15.59 ms   3.0%       8  void fl90::streamRows16_4x4K<16, true, true, false, true, true, false, 0, true, false, fal
+1.96 ms   0.4%      96  void tk90::tok90Single1K<4, 2, false, true>
+
+opendde 1000 [--fp8 --approx]
+524.66 ms  21.2%     210  void fl90::streamRows8_4x4K<48, false, true, true, false, 2, true, true, false, false, 0, 
+153.44 ms   6.2%     118  void toutw90::toutW90Fp8K<384, true, false>
+129.27 ms   5.2%       8  void fl90::streamRows8_4x4K<32, false, false, true, false, 2, true, true, false, false, 0,
+93.00 ms   3.8%     102  void toutw90::toutW90Fp8K<384, true, true>
+7.13 ms   0.3%      96  void tk90::tok90K<2, 4, 1, true, false, false, false, false>
+
+opendde 1000 [--no-fp8 --approx]
+753.25 ms  21.4%     210  void fl90::streamRows16_4x4K<48, true, true, false, true, true, false, 0, true, false, fal
+212.69 ms   6.0%       8  void fl90::streamRows16_4x4K<32, false, true, false, true, true, false, 0, true, false, fa
+208.44 ms   5.9%     118  void toutw90::toutW90F16R3K<384, true, false>
+110.20 ms   3.1%     102  void toutw90::toutW90F16R3K<384, true, true>
+6.42 ms   0.2%      96  void tk90::tok90K<2, 4, 1, false, false, false, false, false>
+gate af3 n276 rc 1 ok 105
+protenix2-6mrr         RMSD 1.525 A  pLDDT  88.06  pTM 0.8829    375.4 ms  MOVED (baseline {"plddt": 87.64, "ptm": "0.8812", "rmsd": 0.649})
+openfold3-6mrr         RMSD 0.982 A  pLDDT  78.28  pTM 0.6313    333.9 ms  MOVED (baseline {"plddt": 78.55, "ptm": "0.6288", "rmsd": 1.612})
+opendde_v2-6mrr        RMSD 1.910 A  pLDDT  86.89  pTM 0.8319    517.5 ms  MOVED (baseline {"plddt": 86.83, "ptm": "0.8306", "rmsd": 1.845})
+helixfold3-6mrr        RMSD 1.024 A  pLDDT  72.51  pTM 0.7565    420.5 ms  MOVED (baseline {"plddt": 72.55, "ptm": "0.7458", "rmsd": 2.074})
+ofold-6mrr-gol         RMSD 1.634 A  pLDDT  85.26  pTM 0.8751  ligand 0.019   1360.5 ms  MOVED (baseline {"ligand": 0.019, "plddt": 84.98, "ptm": "0.8744", "rmsd": 0.939})
+ofold-1brs             RMSD 14.858 A  pLDDT  40.22  pTM 0.3243   1855.2 ms  MOVED (baseline {"plddt": 40.16, "ptm": "0.3401", "rmsd": 11.496})
+openfold3-5caj-msa     RMSD 1.905 A  pLDDT  90.90  pTM 0.9029    438.0 ms  MOVED (baseline {"plddt": 91.26, "ptm": "0.9069", "rmsd": 1.974})
+openfold3-5caj-template RMSD 0.664 A  pLDDT  94.10  pTM 0.9352    432.1 ms  MOVED (baseline {"plddt": 94.37, "ptm": "0.9404", "rmsd": 0.58})
+helixfold3-5caj-template RMSD 0.404 A  pLDDT  97.53  pTM 0.9897    699.2 ms  MOVED (baseline {"plddt": 97.54, "ptm": "0.9897", "rmsd": 0.237})
+helixfold3-6mrr-gol    RMSD 1.053 A  pLDDT  62.74  pTM 0.6699  ligand 0.014    410.6 ms  MOVED (baseline {"ligand": 0.022, "plddt": 62.04, "ptm": "0.6356", "rmsd": 2.056})
+helixfold3-u1a-rna     RMSD   -      pLDDT  54.66  pTM 0.5601  nucleic 0.042    452.7 ms  MOVED (baseline {"nucleic": 0.039, "plddt": 54.23, "ptm": "0.4845", "rmsd": null})
+boltz2-5caj-atp-affinity RMSD 1.806 A  pLDDT  95.70  pTM 0.9636  log10 IC50 -0.1062  p 0.3140    590.8 ms  MOVED (baseline {"affinity": -0.1421, "binder": 0.3305, "plddt": 95.58, "ptm": "0.9621", "rms
+helixfold3-1brs-template RMSD 0.625 A  pLDDT  92.27  pTM 0.9535    549.6 ms  MOVED (baseline {"plddt": 92.71, "ptm": "0.9529", "rmsd": 0.284})
+af2 400 [--no-fp8] | n262 rc0 ad90fa40a8 696.2 ms) | n276 rc0 ad90fa40a8 697.3 ms) | n276 rc0 ad90fa40a8 697.2 ms) | n262 rc0 ad90fa40a8 698.4 ms)
+af2 400 [--no-fp8 --approx] | n262 rc0 7d4094725a 677.4 ms) | n276 rc0 7d4094725a 677.7 ms) | n276 rc0 7d4094725a 678.8 ms) | n262 rc0 7d4094725a 678.3 ms)
+af2 400 [--fp8 --approx] | n262 rc0 d41395d740 494.9 ms) | n276 rc0 d41395d740 493.7 ms) | n276 rc0 d41395d740 493.7 ms) | n262 rc0 d41395d740 494.5 ms)
+gate af2 n276 rc 1 ok 45
+5caj-seq                 RMSD 19.575 A  pLDDT  32.48  pTM 0.2125     37.5 ms  MOVED (baseline {"plddt": 32.13, "ptm": "0.2130", "rmsd": 22.397})
+1brs-multimer            RMSD 16.273 A  pLDDT  38.83  pTM 0.1955     79.1 ms  MOVED (baseline {"plddt": 38.35, "ptm": "0.1795", "rmsd": 17.68})
+5caj-seq-model3          RMSD 22.777 A  pLDDT  31.31  pTM 0.2184     29.0 ms  MOVED (baseline {"plddt": 31.88, "ptm": "0.2177", "rmsd": 22.701})
+1brs-multimer-template-model5 RMSD 0.365 A  pLDDT  95.45  pTM 0.9089     77.6 ms  MOVED (baseline {"plddt": 95.85, "ptm": "0.9107", "rmsd": 0.237})
+x480 done rc 0
