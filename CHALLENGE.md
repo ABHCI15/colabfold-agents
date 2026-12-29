@@ -30,7 +30,7 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 | Another model | Compare one change on two inputs. Try an odd size or a different model that uses the same kernel. | [K and PLUMB on A100](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8000671592) measured [encoder reuse](https://github.com/sokrypton/colabfold-cuda/commit/05e5b28430416eada99a0a590f7bd4f7291243b5) **with language-model dropout disabled**. At 1,000 tokens, trunk time fell 6.2% for ESMFold2 and 13.6% for ESMFold2-Fast. |
 | CPU access | Review a fallback or memory calculation, check the timing arithmetic, or make a small reproducer for another participant. | [Recompute a seven-length result](BENCHMARK.md#check-the-score) or [trace an adopted fix](PARTICIPANTS.md#contributions-to-faster). |
 
-**Compare like with like.** For a proposed change, compare its parent with the patch. For a branch result, name the exact reference commit. Keep the GPU, build settings, prepared input, weights, seeds, recycles, steps and samples the same. Time one job at a time. Report warm fold time, cold start and peak memory separately. Give the model’s actual settings, including precision, approximation level and any memory cap. If only one side fits, report the capacity gain. There is no speed ratio for that pair.
+**Compare like with like.** For a proposed change, compare its parent with the patch. For a branch result, name the exact reference commit. For timing, keep the GPU, build settings, prepared input, weights, seeds, recycles, steps and samples the same. [Accuracy checks can use different seeds](#when-a-different-seed-succeeds). Time one job at a time. Report warm fold time, cold start and peak memory separately. Give the model’s actual settings, including precision, approximation level and any memory cap. If only one side fits, report the capacity gain. There is no speed ratio for that pair.
 
 **Check the output.** Compare all samples and rankings, including per-chain changes when appropriate. For a patch, see [the branch’s review criteria](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md#what-each-commit-must-show). Compare against `main` and its seed variation when outputs change. Check repeated jobs in a server or batch, keep approximations opt-in and test memory on a small card when possible. A single observation is welcome before those checks are complete. Say which checks you ran and [ask for a second card](#share-what-happened) if needed.
 
@@ -143,9 +143,9 @@ python3 get_inputs.py
 
 That one command [downloads 420 MB](https://github.com/sokrypton/colabfold-agents-foldbench/releases/tag/v1) (2.2 GB unpacked) and checks it: the inputs, the experimental structures and a scorer that is ready to run on Linux x86_64. Add `--no-scorer` on a machine that only folds. Keep the folder’s path free of spaces. **Use the alignments already in the inputs.** A new search can return different sequences. For a setup check, try `subset-smoke.txt` (30 targets).
 
-1. Pick the builds, flags and **at least six matched seeds** before folding. The [stock results](https://github.com/sokrypton/colabfold-agents-foldbench#reference-scores) cover seeds 44–55 on H100 SXM and H200. For an independent check use fresh seeds on both builds. On another GPU, run stock there too.
+1. Choose the builds, flags and seed lists before folding. **The builds can use different seeds.** For the full check, use at least six seeds per build. Short screens can start with fewer. You can reuse the [stock scores for seeds 44–55](https://github.com/sokrypton/colabfold-agents-foldbench#reference-scores) on H100 SXM and H200 with fresh candidate seeds. Name the GPU for each result.
 2. [Fold](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold) all 150 targets with **10 recycles, 5 samples and 200 steps**. Use a separate run folder for each build, setting and seed. See the [WARP commands below](#build-warp-for-the-accuracy-check) or the [flags for other branches](https://github.com/sokrypton/colabfold-agents-foldbench#3-fold).
-3. [Score](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) every scheduled run, then [compare](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) once. Report all failed targets, including out-of-memory cases. Keep tuning seeds separate from confirmation seeds. Do not add seeds or select a build after seeing the result.
+3. [Score](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) every scheduled run. Report failed targets, including out-of-memory cases. Keep tuning seeds separate from confirmation seeds. Finish each planned batch and keep the original results when you [try more seeds](#when-a-different-seed-succeeds).
 
 **Rescoring an older run?** Use the [December 28 kit fix](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) or later. An older reader could give one protein interface another interface’s DockQ when model and reference chain names overlapped. Keep the original tables and `eval/run/detail/`. Follow the [scoring instructions](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) again for each finished run. This reuses the saved comparisons without folding again. Use the corrected stock tables for seeds 44–55, or rescore your own stock runs too. Include the kit revision and `eval/lookup.txt` when reporting results.
 
@@ -155,21 +155,26 @@ Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comp
 
 **Keep a speedup in play if a hard target misses on one seed.** Some interfaces take several seeds to predict well. A change can shift which seed succeeds. Log the miss and keep timing.
 
-For a closer look, use the same targets and seeds in both builds. Keep each seed’s top-ranked prediction. For each interface, count how many seeds reached DockQ ≥ 0.23 and check gains as well as losses. Compare mean DockQ across all matched seeds. Investigate a repeated loss, a lower success rate or a drop in the mean beyond typical seed variation. A best-of-seeds score would hide failures. Keep the [paired accuracy checks](#how-to-read-the-two-scores) for validation.
+Use the same inputs, workload and scoring rules on both builds. Take the top-ranked sample for each target and seed. Compare mean DockQ and the fraction of seeds that reach DockQ ≥ 0.23 on each interface. A best-of-seeds score can hide failures.
 
-**If a promising change misses the accuracy screen, try more seeds.** When seed variation could explain the miss, choose a fresh set of seeds before rerunning. Finish that set on both builds with the same inputs and workload. Show the original result, the fresh result and the combined estimate for the targets tested in both rounds. If you only rerun the hard cases, report them separately from the full panel. Keep the original validation verdict and use a fresh, planned comparison for a new one.
+* **Same seeds.** [Compare the runs by seed](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) to see which predictions changed.
+* **Different seeds or seed counts.** Average each build’s scores and hit rates over its own seeds for each interface. Compare those averages on the common interfaces. Report the seed lists, missing predictions and coverage for each build. Pair by target when computing intervals. Never pair unrelated seeds by row order or relabel them to make them match.
+
+The [kit at 6d1173c8](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d1173c866fbd6742e4a12764e6337c7e235ec60/compare.py#L49-L55) requires identical sets of seeds in `compare.py`. If your seeds differ, report the target-based comparison separately and include your calculation.
+
+**If a promising change misses the accuracy screen, try more seeds.** Pick the next batch in advance. You can extend just one build and reuse the other build’s scores. Show the original, additional and combined results, counting each run once. Keep a hard-case follow-up separate from the full panel. Investigate a repeated loss in mean DockQ or success rate. Preserve earlier verdicts and use a fresh, planned comparison for confirmation.
 
 For example, on 7ua2 chains A/C, only seed 52 succeeded in [C341](benchmarks/ob0-dockq-c341.csv) and only seed 55 succeeded in [C342](benchmarks/ob0-dockq-c342.csv). Across the [792 stock-paired scores](benchmarks/openbind0-dockq.md#change-from-december-8-stock) in 8-bit, four of five lost hits were offset by a hit on another seed of the same interface. Total hits rose from 522 to 524.
 
 ### How much can one seed change the mean?
 
-For a quick experiment, compare the candidate with the current build at the same precision and seed. If the difference is small relative to ordinary seed changes, log it and keep timing. Report any consistent losses separately.
+For a quick experiment, compare the candidate with the current build at the same precision. Matching seeds can help isolate a change. If the difference is small relative to ordinary seed changes, log it and keep timing. Report any consistent losses separately.
 
 On the same 132 interfaces in 85 targets, we averaged DockQ for each of seeds 50–55 and took the median absolute difference across the 15 seed pairs. It was **0.0084 in 8-bit and 0.0113 in 16-bit** for [C342 without merging](benchmarks/ob0-dockq-c342.csv), and **0.0088 for [stock](benchmarks/ob0-dockq-c338-c340.csv)**. These figures describe that panel. They cannot establish equivalent accuracy or replace the paired intervals below.
 
 ### How to read the two scores
 
-**For WARP, the primary accuracy measure for each model is the change in mean DockQ against stock.** Report both scores and their paired 95% confidence intervals. Compute candidate minus stock and resample whole targets with their seeds together.
+**For WARP, the primary accuracy measure for each model is the change in mean DockQ against stock.** Report both scores and their 95% confidence intervals. Compute candidate minus stock. Resample whole targets, keeping each target’s interfaces and all of its seeds from both builds together.
 
 | Measure | Lower bound | How WARP uses it |
 | --- | --- | --- |
@@ -184,7 +189,7 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 
 **Comparing a smaller panel?** Use the [current kit](https://github.com/sokrypton/colabfold-agents-foldbench) with the [target and seed checks](https://github.com/sokrypton/colabfold-agents-foldbench/commit/69b8fde8825e7d89fa8ba16f299d22e9b3286829). For the 30-target smoke test, pass `--subset=subset-smoke.txt` to `compare.py` or `pool.py`. For the [WARP development check](benchmarks/openbind0-dockq.md), use [the 88 requested targets](benchmarks/ob0-dockq-c338-c341-targets.txt). Use a separate folder per seed and keep the original target list in each `run.json`. Counting only successful predictions hides failures. Earlier versions could count every unrequested stock target as a failure. Report panel results separately from the full 150-target check.
 
-[Share the result](#share-what-happened) with both estimates and intervals, failures, the token merging setting, `run.json` for each run and the output of `compare.py`. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
+[Share the result](#share-what-happened) with both estimates and intervals, failures, the token merging setting, `run.json` for each run and the comparison output. Include the seed lists and how you compared the builds. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
 
 ### Build WARP for the accuracy check
 
