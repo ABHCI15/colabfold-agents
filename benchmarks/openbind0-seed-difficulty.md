@@ -1,0 +1,85 @@
+# How often does stock OpenBind-0 succeed?
+
+[Quick check](ob0-easy-quick.txt) · [All easy targets](ob0-easy10.txt) · [All 88 targets](ob0-stock-difficulty.csv) · [Scores by interface and seed](ob0-stock-h100-seeds.csv) · [Challenge](../CHALLENGE.md#start-with-easy-targets)
+
+These groups help choose a fast first check. They describe this panel, stock build and sample budget. A candidate’s results never determine which targets count as easy.
+
+## Data and scoring
+
+We used the [88 requested development targets](ob0-dockq-c338-c341-targets.txt) and [corrected stock results](https://github.com/sokrypton/colabfold-agents-foldbench/tree/6d1173c866fbd6742e4a12764e6337c7e235ec60/reference) for [28175e1d](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Ten runs used H100 GPUs, seeds 45–48 and 50–55. The other two reference runs, seeds 44 and 49, used H200 GPUs. Each seed used ten recycles, five samples and 200 diffusion steps. The input lengths come from the [frozen manifest](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d1173c866fbd6742e4a12764e6337c7e235ec60/manifest.csv).
+
+For each target and seed, take the sample with the highest finite ranking score. Break a tie by the lower sample number. Use its scores for every interface, even if a different sample scores better. Keep missing scores visible. The ten runs scored the same 132 interfaces across 85 targets. Stock could not fold 8x5v. There was no scored DockQ interface on 7uyn or 8f60.
+
+A target hit requires every scored interface to reach 0.23 on the same top-ranked sample. For example, 8wt6 had seven seeds when all its interfaces succeeded together. Its least frequent individual interface succeeded eight times. The target rule helps pick a quick check. The [validation scores](openbind0-dockq.md) still use individual interfaces.
+
+| Stock hits in ten seeds | Targets | Individual interfaces |
+| --- | ---: | ---: |
+| 10 | 49 | 74 |
+| 2–9 | 13 | 21 |
+| 1 | 4 | 4 |
+| 0 | 19 | 33 |
+| Total scored | 85 | 132 |
+
+The four targets with one hit were 7yew, 8be3, 8jdh and 8w90. Some results barely crossed the cutoff. 8jdh reached 0.233, while 8w90 reached 0.802. Check the continuous scores alongside the hit counts.
+
+## Why the winning seed can change
+
+With success probability `p` on each independent seed, the chance of no hit in `n` attempts is `(1 − p)^n`. A 10% success rate gives a 53% chance of missing all six times and a 35% chance of missing all ten. Even 0/10 can occur on a target that sometimes succeeds. Two builds with one hit each in ten attempts could have different winning seeds. The evidence is still too thin to establish that their true rates are equal.
+
+For a comparison with different seeds, first calculate a mean and a hit rate for each interface separately in each build. Give an interface equal weight on both sides even when one build has more seeds. Use common targets, disclose missing predictions and show the number of attempts. Resample whole targets, keeping each target’s seeds and interfaces together. A short follow-up on difficult targets should appear separately from the full panel.
+
+## A check against stock itself
+
+We split the ten H100 seeds into two sets of five in every possible way, comparing stock with itself. The [126 splits](ob0-stock-h100-splits.csv) list the group containing seed 45 first. Taking each comparison in both directions gives 252 choices of reference. The median absolute difference in mean DockQ was **0.00593**. The largest was **0.01928**.
+
+Even with the code held fixed, 63 of 252 comparisons missed the lower confidence bound for mean DockQ. The acceptable-share check missed in 143 of 252. The splits reuse the same ten seeds. These counts illustrate sensitivity on this panel and cannot estimate an independent false-alarm rate. Five seeds per build also fall short of the full check. Keep the planned validation criteria and use extra seeds to investigate a surprising result.
+
+For example, comparing seeds 51–55 with 45–48 and 50 gave a mean change of −0.00454, with a 95% interval from −0.01455 to +0.00474. The acceptable share changed by −2.27 percentage points, with an interval from −4.15 to −0.60. Each interval uses 20,000 draws of the 85 targets.
+
+## Reproduce the split check
+
+Run this from the repository root with Python and NumPy. It prints 63 and 143.
+
+```python
+from pathlib import Path
+import csv
+from itertools import combinations
+import numpy as np
+
+root = Path("benchmarks")
+with (root / "ob0-stock-h100-seeds.csv").open() as f:
+    rows = list(csv.DictReader(f))
+ids = (45, 46, 47, 48, 50, 51, 52, 53, 54, 55)
+targets = sorted({r["target"] for r in rows})
+keys = {(r["target"], r["chain_1"], r["chain_2"]) for r in rows}
+assert len(keys) == len(rows) == 132 and len(targets) == 85
+values = np.array([[float(r[f"s{s}"]) for s in ids] for r in rows])
+assert np.isfinite(values).all() and ((0 <= values) & (values <= 1)).all()
+hits = values >= 0.23
+assert hits.sum() == 875 and (hits.sum(axis=1) == 1).sum() == 4
+
+# One row per target, with the interface count and ten totals for each metric.
+by_target = np.zeros((len(targets), 21))
+indices = [targets.index(r["target"]) for r in rows]
+np.add.at(by_target, indices, np.column_stack((np.ones(len(rows)), values, hits)))
+rng = np.random.default_rng(0)
+n = len(targets)
+totals = np.concatenate([
+    by_target[rng.integers(n, size=(1000, n))].sum(axis=1)
+    for _ in range(20)
+])
+
+# Each group of five appears once on the reference side.
+def check(columns, scale, limit):
+    misses = 0
+    for ref in combinations(range(10), 5):
+        sign = np.ones(10)
+        sign[list(ref)] = -1
+        diff = ((totals[:, columns] * sign).sum(axis=1) * scale
+                / (5 * totals[:, 0]))
+        misses += int(np.percentile(diff, 2.5) <= limit)
+    return misses
+
+print(check(slice(1, 11), 1, -0.02))
+print(check(slice(11, 21), 100, -2))
+```

@@ -133,7 +133,7 @@ For diffusion changes, check local bond lengths and ligand placement when refere
 
 ## Check OpenBind-0 accuracy with FoldBench
 
-Use the [public FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench) to compare a build against December 8 stock on the same inputs. You can share a provisional timing while this check runs. The seven speed benchmarks and the 150 accuracy targets serve different purposes.
+Use the [public FoldBench kit](https://github.com/sokrypton/colabfold-agents-foldbench) to compare a build against December 8 stock on the same inputs. You can share a provisional timing while this check runs. The seven speed benchmarks and the 150 accuracy targets serve different purposes. [Start with easy targets](#start-with-easy-targets) for a quick check.
 
 ```bash
 git clone https://github.com/sokrypton/colabfold-agents-foldbench.git
@@ -150,6 +150,26 @@ That one command [downloads 420 MB](https://github.com/sokrypton/colabfold-agent
 **Rescoring an older run?** Use the [December 28 kit fix](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) or later. An older reader could give one protein interface another interface’s DockQ when model and reference chain names overlapped. Keep the original tables and `eval/run/detail/`. Follow the [scoring instructions](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) again for each finished run. This reuses the saved comparisons without folding again. Use the corrected stock tables for seeds 44–55, or rescore your own stock runs too. Include the kit revision and `eval/lookup.txt` when reporting results.
 
 Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comparison tool rejects a mixed pair, but two old runs can still agree on the wrong lookup. [Reproduce the corrected C338–C343 results](benchmarks/openbind0-dockq.md) from the saved interface scores.
+
+### Start with easy targets
+
+**For a quick accuracy check, start with one to three easy targets that exercise the changed code.** Check that the new path actually ran. A failure on a usually reliable target is worth investigating right away. If the check looks good, share the provisional timing and keep iterating. Test medium and hard cases next. Use the full validation panel before claiming accuracy against stock.
+
+[Six quick choices](benchmarks/ob0-easy-quick.txt) span 228–1,156 tokens. For example, if the new path starts at 769 tokens, try 8phb (812) or 8iqa (976). For a different length or input type, pick from [all 49 easy targets](benchmarks/ob0-easy10.txt). These are accuracy checks. Keep the seven timed lengths unchanged.
+
+We grouped the [88 development targets](benchmarks/ob0-stock-difficulty.csv) using ten [stock H100 seeds](benchmarks/ob0-stock-h100-seeds.csv) from December 8 code `28175e1d`. A seed counts as a hit for a target when the model’s **top-ranked sample** reaches DockQ ≥ 0.23 on every scored interface of that target. We used seeds 45–48 and 50–55. Freeze these groups before testing a candidate. Keep ligand checks separate.
+
+| Group | Stock hits | Targets | How to use it |
+| --- | ---: | ---: | --- |
+| Easy | 10/10 | 49 | Check for obvious regressions first. |
+| Medium | 2–9/10 | 13 | Compare hit rates and mean DockQ after the quick check. |
+| Hard | 1/10 | 4 | Look at success across seeds. A single miss tells us little. |
+| Possibly super hard | 0/10 | 19 | Check more seeds before drawing conclusions about rare successes. |
+| Unscored | No stock score | 3 | Report missing coverage separately. |
+
+**A good optimization can change every winning seed and preserve the chance of success.** If a target succeeds 10% of the time, ten independent attempts still have a 35% chance of zero hits. At one success per thousand, even 1,000 attempts miss about 37% of the time. That can matter for hard antibody–antigen cases. Use extra runs selectively when they can resolve a decision.
+
+On 8w90 A/B, stock reached **0.802 DockQ on seed 47**. The other nine scores were below 0.09. On a case like this, report hits out of attempts for each build. If there are too few hits to judge a change, log the case as unresolved and continue timing. [See the stock results and how we checked them](benchmarks/openbind0-seed-difficulty.md).
 
 ### When a different seed succeeds
 

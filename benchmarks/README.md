@@ -21,6 +21,8 @@ For checks beyond the seven scored lengths, see the [C232](../lengths/c232/READM
 
 ## OpenBind-0 accuracy
 
+[Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
+
 [Reproduce the corrected C338–C343 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv) and [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv). [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each target and seed.
 
 ## L40 call files
