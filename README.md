@@ -42,6 +42,8 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 C358 [raises the 16-bit threshold for skipping attention tiles](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L94) from 40 to 60. Both 16-bit warm calls cleared 2.61×. The 8-bit path is unchanged. The seven timing inputs are single chains, so they do not measure the cost of protecting short chains in complexes.
 
+**8-bit geometry warning.** Since C344, both attention settings use one-byte storage for some diffusion outputs. In a [C358 check at 500–983 tokens](https://github.com/sokrypton/colabfold-cuda/pull/1291#issuecomment-8200785560), 21 of 25 predictions changed. In those 21, the reported within-chain standard deviation of backbone C–N bond lengths rose from 0.0194 to 0.0425 Å. DockQ missed this change. Use `AF3_DIFF_Y8=0` to disable that storage while we test a fix.
+
 **The latest comparison against stock covers C352.** In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 at 8-bit and −0.00519 at 16-bit. The 8-bit result cleared both historical checks. The 16-bit interval extends to −0.02470, below the −0.02 limit.
 
 A [separate C357 check](benchmarks/ob0-dockq-c357-summary.csv) compared the standard settings with sparse attention and row/column fusion disabled together. On 64 targets, mean DockQ changed by +0.0129 at 8-bit and +0.0137 at 16-bit. The baseline and seeds differ from the stock comparison.
