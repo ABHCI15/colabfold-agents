@@ -427,6 +427,23 @@ At 1,400 tokens, a separate comparison ran C349, C350, C350 and C349 in that ord
 
 The chart uses the seven-length sweep.
 
+<a id="c351"></a>
+
+[C351](https://github.com/sokrypton/colabfold-cuda/commit/52f2c2ede47b89fec5598a0c9b35d3c57df761a3) reached 3.477× in 8-bit and 2.560× in 16-bit without merging. The standard `--toma` settings reached 3.387× and 2.519× with dense triangle attention. Host scoring jobs overlapped the first main sweep and part of 8-bit ToMA. That run measured 3.439943× and 2.543171× on main and 3.341861× on 8-bit ToMA. We repeated those three complete tracks after scoring stopped and kept the unaffected 16-bit ToMA track. All 63 repeated top-ranked coordinates matched the initial run.
+
+The [separate comparison with both optimizations](benchmarks/ob0-sparse-toma-c351.md) retained sparse attention with `--toma` by setting `AF3_FL_SP_MODE=2`. It reached 3.564× and 2.631×. These measurements are separate from the main and lighter chart lines.
+
+C351 rotates the work assigned to each thread block. In [16-bit](https://github.com/sokrypton/colabfold-cuda/blob/52f2c2ede47b89fec5598a0c9b35d3c57df761a3/af3/src/flash90.cuh#L6831-L6844) and [8-bit](https://github.com/sokrypton/colabfold-cuda/blob/52f2c2ede47b89fec5598a0c9b35d3c57df761a3/af3/src/flash90.cuh#L9979-L9993) sparse attention, active blocks can differ in cost. Rotating the query groups spreads expensive work across the GPU. A [second change](https://github.com/sokrypton/colabfold-cuda/blob/52f2c2ede47b89fec5598a0c9b35d3c57df761a3/af3/src/flash90.cuh#L8619-L8626) prevents long runs on the same attention head. The [16-bit kernel](https://github.com/sokrypton/colabfold-cuda/blob/52f2c2ede47b89fec5598a0c9b35d3c57df761a3/af3/src/flash90.cuh#L5958-L5966) also starts fetching a mask earlier.
+
+Gemini ran C350, C351, C351 and C350 at each setting below. Each mean uses four warm calls per build. The two means and their difference are rounded independently. All 608 warm output files matched across builds at the same setting, including coordinates, confidence and rankings. [C349 remains the latest DockQ estimate](benchmarks/openbind0-dockq.md).
+
+| Precision | Tokens | C350, ms | C351, ms | Time saved, ms |
+|---|---:|---:|---:|---:|
+| 16-bit | 800 | 2,544.60 | 2,525.60 | 19.00 |
+| 16-bit | 1,000 | 3,772.72 | 3,752.20 | 20.53 |
+| 16-bit | 1,200 | 5,456.75 | 5,428.30 | 28.45 |
+| 8-bit | 1,000 | 2,682.80 | 2,673.20 | 9.60 |
+
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
