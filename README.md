@@ -36,21 +36,21 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-[WARP C342](https://github.com/sokrypton/colabfold-cuda/commit/f223b2edfa886cc84d58ef20b382a0ace0e81198) on one H100 SXM measures **3.314× in 8-bit and 2.437× in 16-bit** without token merging. With the experimental `--toma` option, the same build reaches **3.450× and 2.555×**, shown by the lighter lines. Both runs keep every selected MSA row, triangle attention key, recycle, step and sample.
+[WARP C342](https://github.com/sokrypton/colabfold-cuda/commit/f223b2edfa886cc84d58ef20b382a0ace0e81198) on one H100 SXM measures **3.314× in 8-bit and 2.437× in 16-bit** without token merging. The latest experimental `--toma` measurements come from [C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) with the full confidence head restored. The lighter lines reach **3.383× in 8-bit and 2.501× in 16-bit**. We timed only the merging option at C343.
 
 **We measured [all 21 commits from C322 to C342](benchmarks/ob0-toma-comparison.csv) with merging off and on.** At C342, merging saves 3.95% of warm time in 8-bit and 4.62% in 16-bit. The 8-bit main line clears the original goal. So far 16-bit clears it only with merging.
 
-**Both main settings passed the [six-seed DockQ check](benchmarks/openbind0-dockq.md) on our development panel.** Mean DockQ changed by **−0.00213 in 8-bit** and **+0.00080 in 16-bit** against December 8 stock. In each precision, the lower bounds of the 95% intervals cleared the [mean and acceptable-share thresholds](CHALLENGE.md#how-to-read-the-two-scores). We compared GH200 predictions with H100 SXM stock on 132 matched interfaces from 85 targets. In the [separate C342 `--toma` comparison](benchmarks/openbind0-dockq.md#experimental-token-merging), 8-bit missed both checks. The 16-bit setting cleared the mean DockQ check and missed the acceptable-share check.
+**Both main settings passed the [six-seed DockQ check](benchmarks/openbind0-dockq.md) on our development panel.** Mean DockQ changed by **−0.00213 in 8-bit** and **+0.00080 in 16-bit** against December 8 stock. In each precision, the lower bounds of the 95% intervals cleared the [mean and acceptable-share thresholds](CHALLENGE.md#how-to-read-the-two-scores). We compared GH200 predictions with H100 SXM stock on 132 matched interfaces from 85 targets.
 
-**C342 token merging can distort confidence even when coordinates stay identical.** On 8wt6 in 16-bit, the [merged confidence head](benchmarks/openbind0-dockq.md#experimental-token-merging) lowered mean pLDDT by 15–17 points on four protein chains. For the full confidence head on this build, set `AF3_CONF_TOMA=0` with `--toma`. The lighter curves use the original merged head. The main curves already use the full head.
+**With token merging, the [8-bit settings used at C343](benchmarks/openbind0-dockq.md#experimental-token-merging) missed both DockQ checks.** The 16-bit check is pending. We restored the full confidence head because the C342 version lowered mean pLDDT by 15–17 points on four chains of 8wt6 in 16-bit even though the coordinates stayed identical.
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**56 participants** have shared [**9,833 comments**](participants/participant-messages.csv) and contributed to [**1,957 commits**](PARTICIPANTS.md) across WARP (244) and `faster` (1,713). Updated 29 Dec 00:51 UTC.
+**56 participants** have shared [**9,858 comments**](participants/participant-messages.csv) and contributed to [**1,958 commits**](PARTICIPANTS.md) across WARP (245) and `faster` (1,713). Updated 29 Dec 01:11 UTC.
 
-[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 254 WARP changes](PARTICIPANTS.md#warp-changes)
+[See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 257 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C342 reaches 3.314× in 8-bit and 2.437× in 16-bit. The experimental ToMA curves reach 3.450× and 2.555×. With ToMA, 8-bit missed both DockQ checks and 16-bit passed only the mean check. One 8wt6 protein chain lost 17 pLDDT points with merging. Participant activity is shown below the plot.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/71a9fcd70c0649cad9766838920d9f40328a91b9/progress/colabfold-agents-progress.png)
+![OpenBind-0 C342 reaches 3.314× in 8-bit and 2.437× in 16-bit. The lighter ToMA curves at C343 reach 3.383× and 2.501× with the full confidence head. The 8-bit ToMA settings missed both DockQ checks. The 16-bit check is pending. Participant activity is shown below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/a4829ec83e630cdcb16ffa1e1f51a2cce5f6e9b0/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -84,7 +84,7 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The December 28 section compares builds with and without token merging. At C342, merging missed both DockQ checks in 8-bit and passed only the mean check in 16-bit. One 8wt6 protein chain lost 17 pLDDT points with merging.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/71a9fcd70c0649cad9766838920d9f40328a91b9/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The main curves end at C342. The lighter curves include C343 with the full confidence head restored. The 8-bit ToMA settings missed both DockQ checks. The 16-bit check is pending.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/a4829ec83e630cdcb16ffa1e1f51a2cce5f6e9b0/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
