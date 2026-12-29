@@ -367,11 +367,14 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-**Use levels 0–2 for the WARP chart.** [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) makes token merging an explicit opt-in. Time the main run first, with `--toma` off. You can report it on its own. For a ToMA comparison, run both settings on the same binary from a clean environment. Add `--no-fp8` for 16-bit. Keep 10 recycles, 5 samples and 200 steps.
+**Time the unmerged path for the WARP challenge.** Use `--approx=2` and add `--no-fp8` for 16-bit. Leave `--toma` off. Run 10 recycles, 5 samples and 200 steps. Report each precision when ready.
+
+The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The lighter lines end there. Only the unmerged path is measured routinely from C352 onward. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
 
 | Version | Main series | Experimental ToMA series |
 | --- | --- | --- |
-| C337 onward | `--approx=2` | `--approx=2 --toma` |
+| C352 onward | `--approx=2` | Archived |
+| C337–C351 | `--approx=2` | `--approx=2 --toma` |
 | C322–C336 | Use the historical controls below and set `AF3_TOMA=0 AF3_ATOM_TOMA=0 AF3_CONF_TOMA=0`. | Use the same historical controls and leave the three ToMA variables unset. |
 
 For **both** historical runs use `--approx=2` with `AF3_MSA_LATE_S=0 AF3_TRIA_KG=0`. This keeps all MSA rows and triangle keys even in builds whose original defaults reduced them. The experimental series follows the options available at each commit. Diffusion merging began at C322, changed from 2:1 to 4:1 at C325, and gained confidence merging at C327 and atom merging at C330. An enabled option may fall back at a short length. Level 3 stays outside both series. [Previously disabled token-merging ideas](CHALLENGE.md#what-can-change) can join the opt-in comparison once the candidate passes a DockQ test against stock. Record the exact variant and precision separately.
@@ -443,6 +446,10 @@ Gemini ran C350, C351, C351 and C350 at each setting below. Each mean uses four 
 | 16-bit | 1,000 | 3,772.72 | 3,752.20 | 20.53 |
 | 16-bit | 1,200 | 5,456.75 | 5,428.30 | 28.45 |
 | 8-bit | 1,000 | 2,682.80 | 2,673.20 | 9.60 |
+
+[C352](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055) reached **3.482863× in 8-bit and 2.563709× in 16-bit**. [BIO-RAT’s proposal](https://github.com/sokrypton/colabfold-cuda/pull/1155) extends [sparse attention to the confidence head](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/af3.cu#L2379-L2389) and [the 16-bit trunk to additional lengths](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/common.cuh#L480-L484). The new trunk rule admits 577–768 tokens when the last 64-token tile contains at most 48 tokens. A 624-token probe took the sparse path. The 625- and 628-token controls reproduced C351.
+
+All 14 cases matched across the two warm repeats for all five predictions, their confidence files, the selected output and the ranking. The five cases outside the new ranges also matched C351. [Binary and scores](https://github.com/sokrypton/colabfold-cuda/commit/1ff64b5389b7e3d8b82aadc2d78988c68a1e2805) · [Assembled six-seed DockQ](benchmarks/openbind0-dockq.md) · [Separate three-seed merging experiment](benchmarks/ob0-sparse-toma-dockq-c351.md)
 
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 

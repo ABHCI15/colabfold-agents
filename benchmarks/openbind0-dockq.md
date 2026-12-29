@@ -1,12 +1,18 @@
-# OpenBind-0 DockQ checks for C338–C349
+# OpenBind-0 DockQ checks for C338–C352
 
-[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores)
+[C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-**C349’s 8-bit estimate clears the two historical limits. The 16-bit result is uncertain.** Against stock, mean DockQ changed by −0.00077 and −0.00603, respectively. The 16-bit interval extends to −0.02538. It includes zero and changes below the −0.02 limit. Of 792 scores, 518 reached DockQ 0.23 on stock, 524 on C349 in 8-bit and 516 in 16-bit.
+**C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
+
+**C352 combines new and reused predictions.** We scored six seeds with the [C352 settings](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055) on 22 inputs in 8-bit and 32 in 16-bit. The 8-bit runs used sparse confidence attention and its FP8 contraction on eligible inputs. The 16-bit runs also used sparse confidence attention and extended sparse trunk attention to 577–768 tokens when the last 64-token tile holds at most 48 tokens. The rest use C349 scores, assuming unchanged predictions on unaffected inputs. We excluded early candidate outputs where the final guards disable these paths. The [source table](ob0-dockq-c352-sources.csv) identifies each choice.
+
+One of the newly scored inputs, 8x5v, lacks a stock result. The 85-target stock comparison therefore contains fresh values for 264 of 792 observations in 8-bit and 348 of 792 in 16-bit. On [easy targets](openbind0-seed-difficulty.md), 418 of 420 scores reached 0.23 in 8-bit and 420 in 16-bit. The full results include all difficulty groups.
+
+The [C351 sparse attention and merging experiment](ob0-sparse-toma-dockq-c351.md) uses a smaller panel and three seeds. It stays separate from this six-seed chart.
 
 **How we assembled the C349 estimate.** For each precision and each seed from 50 through 55, we used new predictions for 28 targets, including 8oiv. The test builds used the C349 settings. For 59 shorter inputs, we reused C345 results after a byte comparison at seed 50 in each precision. This assumes those inputs also give the same results on the other five seeds. The remaining input, 7uyn, had no scorable interface and no C349 run. [See the source of each target](ob0-dockq-c349-sources.csv). Only 85 targets contribute scores paired with stock.
 
-The five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit mean change across 792 observations. On [12 fresh seeds](ob0-selector-8wt6-fresh.csv), C348 and the C349 settings each produced six successful complexes for 8wt6. For this follow-up, success means that all five interfaces of the top-ranked sample reached DockQ 0.23. We kept those additional seeds separate from the stock comparison.
+At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit mean change across 792 observations. On [12 fresh seeds](ob0-selector-8wt6-fresh.csv), C348 and the C349 settings each produced six successful complexes for 8wt6. For this follow-up, success means that all five interfaces of the top-ranked sample reached DockQ 0.23. We kept those additional seeds separate from the stock comparison.
 
 **Correction to the 8wt6 follow-up.** The 12 SD16 rows used C348 with `AF3_ROWCOL1=0` and sparse attention active. The switch used in that run, `AF3_FL_SPARSE=0`, has no effect. [The code reads `AF3_FL_SP_MODE`](https://github.com/sokrypton/colabfold-cuda/blob/e9d1f2c51a9865b350dff0b89916b803f7305033/af3/src/common.cuh#L478), and zero selects dense attention. The correction changes one configuration label. The C348 and C349 success counts above and the six-seed panel are unchanged.
 
@@ -20,9 +26,9 @@ The five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit mean cha
 
 ## Change from December 8 stock
 
-![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. The assembled C349 result clears it in 8-bit. The 16-bit interval crosses the limit.](../progress/ob0-dockq-history.png)
+![Without merging, 8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit.](../progress/ob0-dockq-history.png)
 
-[Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The labels identify the corresponding speed settings. The asterisk marks C349, which combines new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
+[Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
 The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. All rows use seeds 50–55.
 
@@ -38,6 +44,8 @@ The intervals below are paired 95% confidence intervals. A positive change favor
 | 16-bit [C345](https://github.com/sokrypton/colabfold-cuda/commit/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211) | +0.00182 | −0.00854 to +0.01246 | +0.51 pp | −1.53 to +2.56 |
 | 8-bit [C349](https://github.com/sokrypton/colabfold-cuda/commit/ba5b49a73747bd73c1c47f985e740542d03ba6f2)* | −0.00077 | −0.01729 to +0.01427 | +0.76 pp | −1.71 to +3.33 |
 | 16-bit [C349](https://github.com/sokrypton/colabfold-cuda/commit/ba5b49a73747bd73c1c47f985e740542d03ba6f2)* | −0.00603 | −0.02538 to +0.00812 | −0.25 pp | −2.26 to +1.64 |
+| 8-bit [C352](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055)* | −0.00198 | −0.01797 to +0.01243 | +0.63 pp | −1.85 to +3.23 |
+| 16-bit [C352](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055)* | −0.00519 | −0.02470 to +0.00893 | −0.13 pp | −2.10 to +1.76 |
 
 Across six seeds, 518 of 792 stock scores reached DockQ 0.23. C345 had 527 in 8-bit and 522 in 16-bit. These figures use the released build with the default attention and diffusion settings for approximation level 2 and merging off.
 
@@ -106,9 +114,9 @@ The corrected [FoldBench reader](https://github.com/sokrypton/colabfold-agents-f
 |---|---:|---|
 | `paired` | 792 | Stock and each candidate have scores on all six seeds. |
 | `candidate_only` | 18 | Stock did not fold 8x5v. Include its three interfaces only when comparing two candidates. |
-| `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Leave scores blank. C349 also leaves the sample index blank for 7uyn. |
+| `unscored` | 24 | No DockQ for 7uyn A–B and A–C or 8f60 A–C and B–C. Leave scores blank. C349 and C352 leave the sample index blank for 7uyn. |
 
-That accounts for all 139 requested DockQ interfaces per seed. The C345 and C349 files each contain 834 rows, including 18 candidate-only scores and 24 unscored rows. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/69b8fde8825e7d89fa8ba16f299d22e9b3286829/compare.py). It also handles missing candidate scores.
+That accounts for all 139 requested DockQ interfaces per seed. The C345, C349 and C352 files each contain 834 rows, including 18 candidate-only scores and 24 unscored rows. The separate protein–ligand metric is outside DockQ. Every stock-scored pair has a candidate score. For other data, use [the kit’s comparison tool](https://github.com/sokrypton/colabfold-agents-foldbench/blob/69b8fde8825e7d89fa8ba16f299d22e9b3286829/compare.py). It also handles missing candidate scores.
 
 ## Reproduce the estimates
 
@@ -127,7 +135,7 @@ def key(r):
     return r["target"], r["chain_1"], r["chain_2"], int(r["seed"])
 
 keys = [key(r) for r in rows]
-for name in ("c341", "c342", "c342-toma", "c343-toma", "c345", "c349"):
+for name in ("c341", "c342", "c342-toma", "c343-toma", "c345", "c349", "c352"):
     with open(f"benchmarks/ob0-dockq-{name}.csv", newline="") as stream:
         extra = list(csv.DictReader(stream))
     by_key = {key(r): r for r in extra}
@@ -150,7 +158,9 @@ for ref, test in [("stock", "C338"), ("stock", "C339"), ("stock", "C340"),
                   ("stock", "toma8_full"), ("toma8", "toma8_full"),
                   ("stock", "C345_8"), ("stock", "C345_16"),
                   ("stock", "C349_8"), ("stock", "C349_16"),
-                  ("C345_8", "C349_8"), ("C345_16", "C349_16")]:
+                  ("C345_8", "C349_8"), ("C345_16", "C349_16"),
+                  ("stock", "C352_8"), ("stock", "C352_16"),
+                  ("C349_8", "C352_8"), ("C349_16", "C352_16")]:
     selected = [r for r in rows if test in r]
     paired = [r for r in selected if r[ref] and r[test]]
     assert len(paired) == sum(bool(r[ref]) for r in selected)

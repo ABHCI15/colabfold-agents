@@ -6,8 +6,8 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
-| H100 SXM, paired C322–C351 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
-| H100 SXM, C351 with sparse attention and merging | [Test and stage times](ob0-sparse-toma-c351.md) · [By length](ob0-sparse-toma-c351.csv) | [42 calls](ob0-sparse-toma-c351-calls.csv) |
+| H100 SXM, C322–C352 with paired runs through C351 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
+| H100 SXM, C351 with sparse attention and merging | [Test and stage times](ob0-sparse-toma-c351.md) · [By length](ob0-sparse-toma-c351.csv) | [42 calls](ob0-sparse-toma-c351-calls.csv) · [Three-seed DockQ](ob0-sparse-toma-dockq-c351.md) |
 | H100 SXM, WARP C312 | [December 27 sweep](bench7-c312.csv) | [Calls](bench7-c312-calls.csv) · [Baseline and build](../BENCHMARK.md#measured-example) |
 | H100 SXM, WARP C219 | [Reported sweep](bench7-c219.csv) · [First sweep](bench7-c219-first.csv) | [Reported](bench7-c219-calls.csv) · [First](bench7-c219-first-calls.csv) |
 | H100 SXM, earlier WARP runs | [C211](bench7-c211.csv) · [C204](bench7-c204.csv) · [C177](bench7-c177.csv) | [C211 calls](bench7-c211-calls.csv) |
@@ -25,7 +25,7 @@ For checks beyond the seven scored lengths, see the [C232](../lengths/c232/READM
 
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
 
-[Reproduce the corrected C338–C349 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv), [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv), [six C345 seeds](ob0-dockq-c345.csv) and [C349](ob0-dockq-c349.csv). [C349 sources](ob0-dockq-c349-sources.csv) identify the new and reused runs. [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each run, where available.
+[Reproduce the corrected C338–C352 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv), [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv), [six C345 seeds](ob0-dockq-c345.csv) and [C349](ob0-dockq-c349.csv). [C349 sources](ob0-dockq-c349-sources.csv) identify the new and reused runs. [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each run, where available. [C352 scores](ob0-dockq-c352.csv) include a [source map by input and precision](ob0-dockq-c352-sources.csv).
 
 [Compare eight and ten sparse attention passes](openbind0-dockq.md#attention-settings-on-affected-targets) with [per-interface scores](ob0-attention-screen.csv) and [changes against dense attention](ob0-attention-changes.csv).
 

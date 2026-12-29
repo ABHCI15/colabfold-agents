@@ -2,7 +2,7 @@
 
 [WARP C351](https://github.com/sokrypton/colabfold-cuda/commit/52f2c2ede47b89fec5598a0c9b35d3c57df761a3) · 29 December 2026 · One H100 SXM
 
-**With sparse attention kept on, token merging reduced warm runtime by 2.44% in 8-bit and 2.69% in 16-bit.** The mean improved at all seven lengths in each precision. The combined 16-bit run passed the 2.61× timing target. [DockQ](openbind0-dockq.md) for this combination is pending. We keep this experiment separate from both chart lines.
+**With sparse attention kept on, token merging reduced warm runtime by 2.44% in 8-bit and 2.69% in 16-bit.** The mean improved at all seven lengths in each precision. The combined 16-bit run passed the 2.61× timing target. The [three-seed DockQ check](ob0-sparse-toma-dockq-c351.md) found that adding merging changed mean DockQ by −0.0393 in 8-bit and +0.0053 in 16-bit on 22 sparse inputs. On the 21 inputs with stock scores, both confidence intervals for the difference against stock cross −0.02. This is a historical experiment outside the challenge standings. We keep this experiment separate from both chart lines.
 
 | Configuration | 8-bit speedup | 16-bit speedup |
 |---|---:|---:|
