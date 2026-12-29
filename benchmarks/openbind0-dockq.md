@@ -1,6 +1,8 @@
-# OpenBind-0 DockQ checks for C338–C352
+# OpenBind-0 DockQ checks for C338–C357
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
+
+[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -8,7 +10,7 @@
 
 One of the newly scored inputs, 8x5v, lacks a stock result. The 85-target stock comparison therefore contains fresh values for 264 of 792 observations in 8-bit and 348 of 792 in 16-bit. On [easy targets](openbind0-seed-difficulty.md), 418 of 420 scores reached 0.23 in 8-bit and 420 in 16-bit. The full results include all difficulty groups.
 
-The [C351 sparse attention and merging experiment](ob0-sparse-toma-dockq-c351.md) uses a smaller panel and three seeds. It stays separate from this six-seed chart.
+The [C351 sparse attention and merging experiment](ob0-sparse-toma-dockq-c351.md) uses a smaller panel and three seeds. It stays separate from the six-seed stock comparison.
 
 **How we assembled the C349 estimate.** For each precision and each seed from 50 through 55, we used new predictions for 28 targets, including 8oiv. The test builds used the C349 settings. For 59 shorter inputs, we reused C345 results after a byte comparison at seed 50 in each precision. This assumes those inputs also give the same results on the other five seeds. The remaining input, 7uyn, had no scorable interface and no C349 run. [See the source of each target](ob0-dockq-c349-sources.csv). Only 85 targets contribute scores paired with stock.
 
@@ -26,7 +28,7 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit.](../progress/ob0-dockq-history.png)
+![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. C357 uses a separate three-seed comparison against the same build with both features off.](../progress/ob0-dockq-history.png)
 
 [Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The chart shows the main settings only. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
@@ -55,7 +57,7 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 ## Attention settings on affected targets
 
-The lower panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0176 in 8-bit and +0.0109 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. See the [combined result against stock](#change-from-december-8-stock) above.
+The middle panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0176 in 8-bit and +0.0109 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. See the [combined result against stock](#change-from-december-8-stock) above.
 
 [Top-ranked samples and interface scores](ob0-attention-screen.csv) · [Paired differences and 95% intervals](ob0-attention-changes.csv) · [Chain coverage](openbind0-chain-coverage.md)
 
@@ -74,6 +76,23 @@ All settings in this panel used one GH200, ten recycles, five samples, 200 steps
 **Why use different mass targets?** In 8-bit, moving from eight passes at 96% to ten at 94% changed mean DockQ by +0.00324 (95% interval −0.01198 to +0.02528). Acceptable interface scores increased from 103 to 108 out of 234. In 16-bit, the same change gave −0.02172 (−0.06433 to +0.00622) and 116 acceptable scores, down from 123 of 276. Keeping 96% for ten passes gave −0.00175 (−0.00786 to +0.00531) and 128 acceptable scores. We used these comparisons to choose the settings. Both ten-pass rows in the plot use dense attention as their reference.
 
 The comparison uses 9cf3582b with selector changes. It excludes the 8-bit diffusion intermediate in C344 and the 16-bit rounding schedule in C345. The same interfaces appear on each side of a comparison. [The stock comparison](#change-from-december-8-stock) uses a different set because stock lacks scores on some interfaces.
+
+## C357 with sparse attention and row/column fusion
+
+[Scores for each interface and seed](ob0-dockq-c357.csv) · [Summary and reference flags](ob0-dockq-c357-summary.csv)
+
+Claude ran [C357](https://github.com/sokrypton/colabfold-cuda/commit/0ecefc84fb46c8208424f62116b00ead3a022cf6) on a GH200 with OpenBind-0 at approximation level 2. We compared the standard settings with the same binary after disabling both sparse attention and the row/column fusion. Both arms used the same precision. The reference set `AF3_FL_SP_MODE=0` and also set `AF3_ROWCOL8=0` in 8-bit or `AF3_ROWCOL1=0` in 16-bit. The dense timing curve changes only the attention switch, so this test cannot isolate the accuracy effect of sparsity alone.
+
+| Precision | Reference | C357 | Mean change and 95% interval | Acceptable scores out of 315 |
+|---|---:|---:|---:|---:|
+| 8-bit | 0.4597 | 0.4726 | +0.0129 [+0.0024, +0.0262] | 192 → 201 |
+| 16-bit | 0.4556 | 0.4693 | +0.0137 [−0.0020, +0.0363] | 191 → 192 |
+
+We retained the highest-ranked sample separately for each arm, target and seed. All 64 targets, 105 interfaces and three seeds (72–74) contributed. Every interface has three matched observations. Scores of at least 0.23 count as acceptable. We used OpenStructure 2.9.3 for the protein interfaces and DockQ v2 for protein–nucleic acid interfaces.
+
+To reproduce the means, average the two score columns by precision. To reproduce each interval, form the paired differences and resample 64 whole targets with replacement 20,000 times using NumPy’s `default_rng(0)` over sorted target IDs. Divide the sum of the selected differences by the selected observation count in each draw and take the 2.5th and 97.5th percentiles.
+
+We saw no average loss in this comparison. A few targets account for much of the positive change, and three seeds give a limited view of their success rates. The reference, targets and seeds differ from the six-seed stock comparisons above. We show this result separately and leave the stock history unchanged.
 
 ## Experimental token merging
 
