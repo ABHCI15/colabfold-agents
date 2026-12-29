@@ -29,16 +29,16 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 ## Attention settings on affected targets
 
-The lower panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0064 in 8-bit and +0.0101 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. The full C345 comparison with stock is in progress.
+The lower panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0176 in 8-bit and +0.0109 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. The full C345 comparison with stock is in progress.
 
 [Top-ranked samples and interface scores](ob0-attention-screen.csv) · [Paired differences and 95% intervals](ob0-attention-changes.csv) · [Chain coverage](openbind0-chain-coverage.md)
 
 | Precision | Affected targets | Interfaces | Seeds per target | Pairs per setting |
 |---|---:|---:|---:|---:|
-| 8-bit | 19 | 39 | 4 | 156 |
-| 16-bit | 21 | 46 | 4 | 184 |
+| 8-bit | 19 | 39 | 6 | 234 |
+| 16-bit | 21 | 46 | 6 | 276 |
 
-All four settings used one GH200, ten recycles, five samples, 200 steps and approximation level 2 with merging off. We chose the same active targets as in the [six-seed selector check](openbind0-seed-difficulty.md#what-easy-checks-missed). The comparison uses seeds 50–53 for every setting. Each row uses the sample that ranked highest for that target and seed. A positive change favors the test setting. We resampled targets 20,000 times with seed 0, keeping their interfaces and seeds together.
+All four settings used one GH200, ten recycles, five samples, 200 steps and approximation level 2 with merging off. We chose the same active targets as in the [six-seed selector check](openbind0-seed-difficulty.md#what-easy-checks-missed). The comparison uses seeds 50–55 for every setting. Each row uses the sample that ranked highest for that target and seed. A positive change favors the test setting. We resampled targets 20,000 times with seed 0, keeping their interfaces and seeds together.
 
 * `dense` disables sparse attention. `sparse` uses [the C344 selector](https://github.com/sokrypton/colabfold-cuda/pull/1091) on the first eight passes, retaining an estimated 96% of attention mass.
 * `reuse_guard` adds [C345’s short-chain protection and mask reuse](https://github.com/sokrypton/colabfold-cuda/blob/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211/af3/src/flash90.cuh#L95-L141). The 16-bit results through seed 52 used the earlier implementation of these settings. The later implementation also assigns a stable mask slot to each block and direction.
