@@ -529,20 +529,36 @@ The initial MSA count alone cannot establish how many rows later blocks use. [C3
 
 Use the original stock executable and its defaults for the reference. Keep accuracy comparisons separate from the timing chart. For the [OpenBind-0 DockQ check](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench), use the [150 frozen FoldBench jobs](https://github.com/sokrypton/colabfold-agents-foldbench) with their existing alignments. [Report mean DockQ and the share of acceptable interfaces separately](CHALLENGE.md#how-to-read-the-two-scores). See also [PLUMB’s historical comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142529051).
 
+[C358](https://github.com/sokrypton/colabfold-cuda/commit/b6313746be6ad4d1336c7d8d766aaf6ee432d428) reached **3.627319× in 8-bit and 2.647468× in 16-bit**. The [16-bit selector threshold](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L94) increased from 40 to 60. At 600 through 1,400 tokens this lets the selector skip more attention tiles. The 8-bit path is unchanged, so its small timing difference is consistent with run-to-run variation.
+
+| Tokens | C358 8-bit, ms | Saved vs C357, ms | C358 16-bit, ms | Saved vs C357, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 272.20 | +0.80 | 327.75 | -0.25 |
+| 400 | 598.55 | +3.15 | 798.65 | +3.40 |
+| 600 | 1,102.90 | +5.30 | 1,507.45 | +16.90 |
+| 800 | 1,724.40 | +9.35 | 2,437.35 | +34.60 |
+| 1,000 | 2,517.05 | -4.10 | 3,584.05 | +61.80 |
+| 1,200 | 3,606.05 | +4.05 | 5,126.40 | +117.60 |
+| 1,400 | 4,735.25 | +7.80 | 6,830.75 | +174.55 |
+
+Warm calls 2 and 3 scored 2.64298× and 2.65199× separately in 16-bit. All three calls matched across 19 files for every setting. All dense outputs and all 8-bit sparse outputs matched C357. At 600, 1,000 and 1,400 tokens, restoring threshold 40 in C358 reproduced C357. Setting 60 in C357 reproduced C358. The [stock accuracy panel](benchmarks/openbind0-dockq.md) ends at C352. These timing and rollback checks do not measure accuracy against experimental structures.
+
 ### Dense and sparse attention
 
-At [C357](https://github.com/sokrypton/colabfold-cuda/commit/0ecefc84fb46c8208424f62116b00ead3a022cf6), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
+At [C358](https://github.com/sokrypton/colabfold-cuda/commit/b6313746be6ad4d1336c7d8d766aaf6ee432d428), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
 
 | Precision | Dense | Sparse | Warm time saved by sparsity |
 |---|---:|---:|---:|
-| 8-bit | 3.352656× | 3.617217× | 7.31% |
-| 16-bit | 2.451756× | 2.612251× | 6.14% |
+| 8-bit | 3.349287× | 3.627319× | 7.66% |
+| 16-bit | 2.450580× | 2.647468× | 7.44% |
 
 The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average warm calls 2 and 3 within each length before taking the geometric mean. The two sweeps run separately, so small differences can reflect timing noise. Some lengths use the same kernels in both sweeps.
 
-* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/af3.cu#L2379-L2396).
-* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C357 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/0ecefc84fb46c8208424f62116b00ead3a022cf6/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
+* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/af3.cu#L2379-L2396).
+* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C358 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
 * **For both**, start a new process with `--approx=2`, no `--toma`, ten recycles, five samples, 200 steps, seed 1 and the full alignment. Add `--no-fp8` for 16-bit. Keep all other flags and inputs fixed. Run traces separately from scored calls.
+
+**To reproduce C357 in 16-bit**, launch C358 in a fresh process with `--no-fp8 --approx=2` and `AF3_FL_SP_THR=40`. Leave the variable unset for the 8-bit control and ordinary scores. As [KITE noted](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8197548018), [the selector](https://github.com/sokrypton/colabfold-cuda/blob/b6313746be6ad4d1336c7d8d766aaf6ee432d428/af3/src/flash90.cuh#L94) reads this override once per process. A global override of 40 would also replace the 8-bit default of 75.
 
 For every WARP speedup commit, record the four geometric means and the time saved by sparsity in each precision. Keep the default headline. If a rerun follows the push, attach its measurement time and results to the same code commit in the benchmark record. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) first enabled this sparse path. There is one shared history through C343. The dark line then connects only the measured dense checkpoints. Each row of the [comparison](progress/ob0-attention.csv) pairs the same commit, binary, precision and seven inputs. Missing reruns have no score. Older token-merging trials stay in their own archive.
 
