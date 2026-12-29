@@ -98,7 +98,7 @@ A result on the seven reference inputs is useful for tracking progress. To check
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C348](https://github.com/sokrypton/colabfold-cuda/commit/e9d1f2c51a9865b350dff0b89916b803f7305033) reached [3.438× in 8-bit and 2.531× in 16-bit](benchmarks/ob0-toma-timings.csv) over the same seven lengths on one H100 SXM. Reaching the new targets takes a further 11.15% and 3.02% cut in geometric mean runtime, respectively. C348 accuracy checks are pending.
+**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C349](https://github.com/sokrypton/colabfold-cuda/commit/ba5b49a73747bd73c1c47f985e740542d03ba6f2) reached [3.469× in 8-bit and 2.552× in 16-bit](benchmarks/ob0-toma-timings.csv) over the same seven lengths on one H100 SXM. Reaching the new targets takes a further 10.36% and 2.24% cut in geometric mean runtime, respectively. C349 accuracy checks are pending.
 
 ### A measured example
 
