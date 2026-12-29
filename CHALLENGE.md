@@ -155,6 +155,8 @@ Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comp
 
 For a closer look, use the same targets and seeds in both builds. Keep each seed’s top-ranked prediction. For each interface, count how many seeds reached DockQ ≥ 0.23 and check gains as well as losses. Compare mean DockQ across all matched seeds. Investigate a repeated loss, a lower success rate or a drop in the mean beyond typical seed variation. A best-of-seeds score would hide failures. Keep the [paired accuracy checks](#how-to-read-the-two-scores) for validation.
 
+**If a promising change misses the accuracy screen, try more seeds.** When seed variation could explain the miss, choose a fresh set of seeds before rerunning. Finish that set on both builds with the same inputs and workload. Show the original result, the fresh result and the combined estimate for the targets tested in both rounds. If you only rerun the hard cases, report them separately from the full panel. Keep the original validation verdict and use a fresh, planned comparison for a new one.
+
 For example, on 7ua2 chains A/C, only seed 52 succeeded in [C341](benchmarks/ob0-dockq-c341.csv) and only seed 55 succeeded in [C342](benchmarks/ob0-dockq-c342.csv). Across the [792 stock-paired scores](benchmarks/openbind0-dockq.md#change-from-december-8-stock) in 8-bit, four of five lost hits were offset by a hit on another seed of the same interface. Total hits rose from 522 to 524.
 
 ### How much can one seed change the mean?
