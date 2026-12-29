@@ -21,6 +21,18 @@ We used 2% as a comparison point. The kernel fetches a whole tile at a time. Ext
 
 The fewest tiles that could satisfy all polymer chains at once rose by one on **8w8l** (1 to 2), **8psz** (4 to 5) and **8oja** (2 to 3). The minimum stayed the same on the other 25 inputs. These minima assume a free choice of tiles from scratch. Adding keys to an existing mask, or choosing each chain’s highest-scoring tile independently, has a different cost.
 
+## Which inputs can distinguish the rules on C345?
+
+[C345](https://github.com/sokrypton/colabfold-cuda/blob/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211/af3/src/flash90.cuh#L99-L110) counts model tokens per chain ID. A chain with fewer than 64 tokens forces every tile it touches to stay visible. The [selector](https://github.com/sokrypton/colabfold-cuda/blob/bd284ad67bc78f8dd50bfc18ff9d4a730bb6c211/af3/src/flash90.cuh#L1854-L1943) also evaluates every key when the row or query group touches one of these tiles. It **does not implement either proposed floor**. The seven speed inputs each have one chain of at least 200 tokens, so they cannot measure the cost of this safeguard on complexes.
+
+For a conservative layout check, force every tile containing ligand tokens too. Keep the row and query tiles and the last tile when it has at most 48 tokens. For each allowed grouping of two to four query tiles, test each row tile. A set can distinguish the two floors for one chain if it contains at least two but fewer than the scaled count on that chain. Keep all tiles outside that chain and try its edge fragments. A full tile of the chain already exceeds the scaled count in this length range.
+
+Under these constraints ten chains in nine inputs still admit a mask satisfying the flat minimum for all chains while missing the scaled minimum for one. They are 7yzt C, 8bvf B, 8ivx A, 8jgg D, 8oja A, 8psz C, 8rzk B, 8vyl D, 8w8l A, 8w8l B. The actual scores can select additional tiles. Only a mask trace can tell us whether or how often either rule would add work.
+
+* **8bvf B** has 419 tokens. Tile 13 must stay for the short peptides and gives B six keys. A query group on tiles 0–3 with its row on tile 0 could keep tiles 0–3, 13 and 14. The two-token floor accepts six. The 2% floor needs nine and would add another tile.
+* **8bf4 B** is the exception among the original eleven. Its 523 tokens include four in tile 1 and seven in tile 10. All 61 ligand tokens together occupy tiles 12 and 13. With their protection on, every query group either sees a full tile of B or triggers dense attention.
+* **8oja D** already contributes two keys to the four-token final tile. [KITE pointed out](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8177363998) that the tail rule keeps those two even with short-chain protection off. Log the query grouping, chain flags and selected keys separately.
+
 ## How to check the count
 
 We used the 28 inputs from the [150-target kit](https://github.com/sokrypton/colabfold-agents-foldbench/tree/6d56891048436a2825285f902d53d97d535da874) with `model_tokens` from 769 to 2,048. We reconstructed polymer spans in input order, expanding each copy and keeping [atom tokens from modified residues](https://github.com/sokrypton/colabfold-cpp/blob/e846f87bd27301402c6a243a04115c3fa46eabd1/featurise/featurise.h#L653-L666) on their polymer chain. Each input’s total including the ligand tokens agrees with the [manifest](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d56891048436a2825285f902d53d97d535da874/manifest.csv). The two floors here count token positions. Two atom tokens can belong to one residue. Ligands contribute to the input length and have no floor in this comparison.
