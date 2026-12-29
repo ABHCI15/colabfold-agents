@@ -45,3 +45,26 @@ The [earlier 672 calls](https://github.com/sokrypton/colabfold-agents/pull/10) u
 * For a scored arm, average `total_ms` where `in_warm_mean` is 1, grouped by `cuda`, `block`, `tokens` and `mode`. Compare stock with `faster` in the same sweep. The OpenBind-0 scores use `sweep-default` and `sweep-no-fp8`. For Chai-1 and Mol-1, use `table`.
 * To reproduce the earlier OpenBind-0 card results, use CUDA 12.8.1 and the `sweep-default` stock mean at each length for all four modes. Take the candidate means from `sweep-default`, `sweep-no-fp8`, `table-approx` and `table-approx-no-fp8`. The reported default run allows FP8.
 * Keep controls separate. The `fp8-check` arms and the older Chai-1 confidence check have one process per arm at a given length and toolkit. The OpenBind-0 `same-binary` and `toolkit-` blocks measure repeatability and toolkit effects.
+
+## How much does the choice of warm call matter?
+
+From the repository root, select one candidate mode and a baseline (default `stock`).
+
+```sh
+python3 benchmarks/warm_sensitivity.py benchmarks/bench7-c312-calls.csv 16bit
+python3 -m unittest test_warm_sensitivity
+```
+
+Use a CSV with columns `tokens,mode,call,in_warm_mean,total_ms` and optional
+`model` and `session`. Each session and model is summarized separately.
+Without session labels, supply only one sweep per model. Each selected pair needs cold call 1 and warm calls 2 and 3 (flags 0,1,1).
+Other modes are ignored. Check the printed lengths and verify that builds, inputs
+and settings are comparable before interpreting the ratios. Missing lengths on
+both sides cannot be detected.
+
+The reference takes the geometric mean across lengths of baseline warm mean
+divided by candidate warm mean. At each length, **matched** allows only 2/2 or
+3/3 and **independent** allows all four combinations. Taking the geometric mean
+of each length's minimum and maximum separately gives the exact endpoints.
+Matching can hide shared drift when both processes slow down on call 3.
+These descriptive ranges cannot estimate run-order bias or between-run uncertainty.
