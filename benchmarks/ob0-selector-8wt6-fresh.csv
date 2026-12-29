@@ -1,0 +1,49 @@
+configuration,variant,seed,sample,mean,hits,whole,high
+Dense attention reference,SD16,56,0,0.2913095581634984,4,0,0
+C348,C348,56,2,0.16631465745670387,2,0,0
+C348 + selector and MSA pair stacks,YW16,56,0,0.27488174387599035,3,0,0
+Same trial with separate row and column inputs,YX16,56,0,0.7391508609421433,5,1,1
+Dense attention reference,SD16,57,2,0.46535244913458274,5,1,0
+C348,C348,57,0,0.27327421830805465,3,0,0
+C348 + selector and MSA pair stacks,YW16,57,3,0.7797680761238811,5,1,1
+Same trial with separate row and column inputs,YX16,57,3,0.7739089437052443,5,1,1
+Dense attention reference,SD16,58,4,0.32770133594559353,4,0,0
+C348,C348,58,1,0.8108779446633613,5,1,1
+C348 + selector and MSA pair stacks,YW16,58,0,0.7759939441166734,5,1,1
+Same trial with separate row and column inputs,YX16,58,3,0.3014159333843261,4,0,0
+Dense attention reference,SD16,59,2,0.7888642803096859,5,1,1
+C348,C348,59,4,0.7093555523335097,4,0,1
+C348 + selector and MSA pair stacks,YW16,59,3,0.8187130004638533,5,1,1
+Same trial with separate row and column inputs,YX16,59,1,0.5556700586431824,4,0,0
+Dense attention reference,SD16,60,3,0.49180604601049793,4,0,0
+C348,C348,60,3,0.792433750259135,5,1,1
+C348 + selector and MSA pair stacks,YW16,60,0,0.778186708047575,5,1,1
+Same trial with separate row and column inputs,YX16,60,0,0.3136774324054472,4,0,0
+Dense attention reference,SD16,61,3,0.314103517586469,4,0,0
+C348,C348,61,2,0.6576725508310678,4,0,1
+C348 + selector and MSA pair stacks,YW16,61,1,0.30499909736722247,4,0,0
+Same trial with separate row and column inputs,YX16,61,3,0.318109349766929,4,0,0
+Dense attention reference,SD16,62,0,0.32992594712792545,3,0,0
+C348,C348,62,0,0.4085906878977548,5,1,0
+C348 + selector and MSA pair stacks,YW16,62,4,0.33105645879404605,4,0,0
+Same trial with separate row and column inputs,YX16,62,1,0.784585315986836,5,1,1
+Dense attention reference,SD16,63,4,0.3433362435257701,4,0,0
+C348,C348,63,4,0.2475401373001243,2,0,0
+C348 + selector and MSA pair stacks,YW16,63,1,0.3222605519077185,4,0,0
+Same trial with separate row and column inputs,YX16,63,0,0.30365226990645516,4,0,0
+Dense attention reference,SD16,64,1,0.2949562362083295,4,0,0
+C348,C348,64,2,0.32347375634875075,4,0,0
+C348 + selector and MSA pair stacks,YW16,64,4,0.8027144183570583,5,1,1
+Same trial with separate row and column inputs,YX16,64,0,0.7248385681592459,5,1,1
+Dense attention reference,SD16,65,1,0.15833655641547306,2,0,0
+C348,C348,65,2,0.7798087885997614,5,1,1
+C348 + selector and MSA pair stacks,YW16,65,0,0.33587263355931607,3,0,0
+Same trial with separate row and column inputs,YX16,65,0,0.7654087344714939,5,1,1
+Dense attention reference,SD16,66,3,0.6112819929233646,4,0,1
+C348,C348,66,2,0.6607814610974142,5,1,1
+C348 + selector and MSA pair stacks,YW16,66,3,0.3026724201065416,2,0,0
+Same trial with separate row and column inputs,YX16,66,2,0.46542719470954863,5,1,0
+Dense attention reference,SD16,67,1,0.2919505265464346,4,0,0
+C348,C348,67,0,0.7797626821549932,5,1,1
+C348 + selector and MSA pair stacks,YW16,67,1,0.8109169387746024,5,1,1
+Same trial with separate row and column inputs,YX16,67,3,0.7701270655960021,5,1,1
