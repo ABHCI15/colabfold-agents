@@ -29,7 +29,8 @@ def mode(r):
 stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 
 def timings(path):
-    runs = [r for r in map(json.loads, open(path)) if r["warm"] and not r.get("defines")]
+    with open(path, encoding="utf-8") as log:
+        runs = [r for r in map(json.loads, log) if r["warm"] and not r.get("defines")]
     for g in sorted({r["gpu"] for r in runs} - set(CARDS)): print("no name for card", g, file=sys.stderr)
     runs = [r for r in runs if r["gpu"] in CARDS and r["model"] in MODELS]
     base, new = {}, {}
@@ -79,7 +80,7 @@ def timings(path):
 
 BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP's branch without and with token merging)
 def table(f):
-    with open(os.path.join(HERE, f)) as src:
+    with open(os.path.join(HERE, f), encoding="utf-8", newline="") as src:
         for r in csv.DictReader(src):
             if f == "faster-all-models.csv" and scored_level(r["setting"]) is None: continue
             if f in (BEST, TOMA) and r["level"] not in ("0", "1", "2"): continue
@@ -122,7 +123,7 @@ data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stoc
             cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}))
 payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 if os.path.exists(dest):
-    with open(dest) as f: old = json.load(f)
+    with open(dest, encoding="utf-8") as f: old = json.load(f)
     if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in data.items() if k != "updated"}: print("nothing new"); raise SystemExit
 with tempfile.TemporaryDirectory(dir=os.path.dirname(dest)) as tmp:
     path = os.path.join(tmp, "data.json")

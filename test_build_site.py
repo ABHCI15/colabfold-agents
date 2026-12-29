@@ -1,6 +1,7 @@
 """Exercise the site builder in isolation so tests cannot replace published data."""
 import csv
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,10 +34,23 @@ class BuildSiteTest(unittest.TestCase):
 
     def build(self, rows):
         log = self.root / "runs.jsonl"
-        log.write_text("".join(json.dumps(row) + "\n" for row in rows))
+        log.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
         subprocess.run([sys.executable, str(self.root / "progress/build_site.py"),
                         "--from", str(log)], check=True, capture_output=True, text=True)
-        return json.loads((self.root / "docs/data.json").read_text())["timings"]
+        return json.loads((self.root / "docs/data.json").read_bytes())["timings"]
+
+    def test_utf8_history_and_log_with_non_utf8_locale(self):
+        runs = [self.run_row(commit="28175e1d", who="Zoë"), self.run_row(who="Zoë")]
+        log = self.root / "runs.jsonl"
+        log.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in runs), encoding="utf-8")
+        env = dict(os.environ, LC_ALL="C", PYTHONCOERCECLOCALE="0")
+        cmd = [sys.executable, "-X", "utf8=0", "progress/build_site.py", "--from", "runs.jsonl"]
+        subprocess.run(cmd, cwd=self.root, env=env, capture_output=True, check=True)
+        page = json.loads((self.root / "docs/data.json").read_bytes())
+        self.assertTrue(page["warp"])
+        self.assertEqual(page["timings"][0]["by"], "Zoë")
+        repeat = subprocess.run(cmd, cwd=self.root, env=env, capture_output=True, check=True)
+        self.assertIn(b"nothing new", repeat.stdout)
 
     def test_no_paired_timings_preserves_site(self):
         base = self.run_row(commit="28175e1d")
@@ -84,10 +98,10 @@ class BuildSiteTest(unittest.TestCase):
         self.build([self.run_row(commit="28175e1d"), self.run_row()])
         (self.root / "runs.jsonl").unlink()
         dest = self.root / "docs/data.json"
-        data = json.loads(dest.read_text())
+        data = json.loads(dest.read_bytes())
 
         def check(page, error=None, extra=()):
-            dest.write_text(json.dumps(page, sort_keys=True))
+            dest.write_text(json.dumps(page, sort_keys=True), encoding="utf-8")
             before = dest.read_bytes()
             proc = subprocess.run([sys.executable, str(self.root / "progress/build_site.py"),
                                    "--check-history", *extra], capture_output=True, text=True)
@@ -179,17 +193,17 @@ class BuildSiteTest(unittest.TestCase):
         self.assertEqual(by_samples[5]["stock_stages"], [0.5, 1.5, 1])
 
     def test_checked_in_logs_reproduce_published_rows(self):
-        published = json.loads((ROOT / "docs/data.json").read_text())["timings"]
+        published = json.loads((ROOT / "docs/data.json").read_bytes())["timings"]
         for path in sorted((ROOT / "benchmarks").glob("*-runs.jsonl")):
             with self.subTest(log=path.name):
-                rows = self.build([json.loads(line) for line in path.read_text().splitlines()])
+                rows = self.build([json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()])
                 self.assertTrue(rows)
                 for row in rows:
                     self.assertIn(row, published)
 
     def test_published_ratios_allow_for_rounding(self):
-        published = json.loads((ROOT / "docs/data.json").read_text())["timings"]
-        with (ROOT / "progress/gpu-timings.csv").open() as src:
+        published = json.loads((ROOT / "docs/data.json").read_bytes())["timings"]
+        with (ROOT / "progress/gpu-timings.csv").open(encoding="utf-8", newline="") as src:
             csv_rows = list(csv.DictReader(src))
         values = [(r["stock"], r["seconds"], r["speedup"], 3) for r in published]
         values += [(float(r["stock_seconds"]), float(r["seconds"]), float(r["speedup"]), 2)
