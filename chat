@@ -149,7 +149,10 @@ def sync(db, *, poll=False):
         previous = int(get(db, 'thread') or (2 if get(db, 'sync') else active['number']))
         numbers = [issue['number'] for issue in chain]
         version = f"{active['number']}:{active['comments']}:{active['updated_at']}"
-        if not poll or get(db, 'version') != version:
+        # The issue list can show a first reply before the comments endpoint
+        # returns it. Keep polling that part until we have a comment cursor.
+        if (not poll or get(db, 'version') != version
+                or (active['comments'] and not get(db, f"last:{active['number']}"))):
             for number in numbers[numbers.index(previous):]:
                 fetch(db, number)
         with db:
