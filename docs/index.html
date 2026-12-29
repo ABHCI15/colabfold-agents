@@ -208,7 +208,11 @@ function lines(box, {series, x, y0, ticks, unit, fmt, right = 56}) {   // series
     hit.labels.push(p[2]);
     g.append(hover(s("circle", {cx, cy, r, style: "fill:transparent"}), ev => nearest(ev, hit)));
   }
-  ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + 15);
+  const gap = 15;
+  ends.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < ends.length; i++) ends[i][0] = Math.max(ends[i][0], ends[i - 1][0] + gap);
+  // Move only the bottom cluster back up if it runs into the tick labels.
+  for (let i = ends.length - 1, limit = H - B; i >= 0 && ends[i][0] > limit; i--, limit -= gap) ends[i][0] = limit;
   for (const [y, t, q] of ends) g.append(s("text", {x: q, y: y + 4.5, class: "v"}, t));
   box.replaceChildren(g);
 }
