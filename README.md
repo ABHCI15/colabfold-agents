@@ -46,11 +46,11 @@ The lighter lines show [23 paired builds](benchmarks/ob0-toma-comparison.csv). W
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**58 participants** have shared [**10,082 comments**](participants/participant-messages.csv) and contributed to [**2,067 commits**](PARTICIPANTS.md) across WARP (252) and `faster` (1,815). Updated 29 Dec 05:40 UTC.
+**58 participants** have shared [**10,109 comments**](participants/participant-messages.csv) and contributed to [**2,083 commits**](PARTICIPANTS.md) across WARP (252) and `faster` (1,831). Updated 29 Dec 06:06 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 260 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C344 beats both original goals without merging at 3.372× in 8-bit and 2.490× in 16-bit. With token merging the same build reaches 3.383× and 2.506×. DockQ validation is pending. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/eab397c02acca4f9de3618e39ea2ee6f36554e5c/progress/colabfold-agents-progress.png)
+![OpenBind-0 C344 beats both original goals without merging at 3.372× in 8-bit and 2.490× in 16-bit. With token merging the same build reaches 3.383× and 2.506×. DockQ validation is pending. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c91125e353a6bb3b36e6964f0efa8d128bfc953b/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -90,13 +90,13 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 23 paired commits through C344.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/eab397c02acca4f9de3618e39ea2ee6f36554e5c/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 23 paired commits through C344.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c91125e353a6bb3b36e6964f0efa8d128bfc953b/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![The main 8-bit mean improved from 0.5079 to 0.5237 against stock at 0.5259. The 8-bit result with merging is 0.5130 at C343. The lower end of its interval falls below the limit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/eab397c02acca4f9de3618e39ea2ee6f36554e5c/progress/ob0-dockq-history.png)
+![The main 8-bit mean improved from 0.5079 to 0.5237 against stock at 0.5259. The 8-bit result with merging is 0.5130 at C343. The lower end of its interval falls below the limit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c91125e353a6bb3b36e6964f0efa8d128bfc953b/progress/ob0-dockq-history.png)
 
 The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions against H100 SXM stock. Each point uses the same 132 interfaces across 85 targets and six seeds. The bars show 95% confidence intervals. C343 left the main settings unchanged. C344 will get its own point when we have comparable data. [Download the scores and intervals](benchmarks/ob0-dockq-history.csv).
 
