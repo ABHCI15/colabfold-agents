@@ -509,6 +509,20 @@ The two warm calls scored 2.61002× and 2.61800× separately in 16-bit. The comb
 
 Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. These are single sweeps and small differences can reflect timing variation. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
 
+[C357](https://github.com/sokrypton/colabfold-cuda/commit/0ecefc84fb46c8208424f62116b00ead3a022cf6) reached **3.617217× in 8-bit and 2.612251× in 16-bit**. In [BIO-RAT’s 8-bit change](https://github.com/sokrypton/colabfold-cuda/pull/1234), column attention reads the same starting state as row attention. Previously it could see the row update. FP32 sums in normalization avoid a retry seen on 7ygl. Both modes now keep attention tiles for chains shorter than 128 tokens, up from 64. The short-chain change has no effect on these seven single-chain tests. All examples ran with token merging off and approximation level 2.
+
+| Tokens | C357 8-bit, ms | Saved vs C356, ms | C357 16-bit, ms | Saved vs C356, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 273.00 | −2.00 | 327.50 | 0.15 |
+| 400 | 601.70 | 5.55 | 802.05 | −4.00 |
+| 600 | 1,108.20 | 17.90 | 1,524.35 | −7.00 |
+| 800 | 1,733.75 | 23.70 | 2,471.95 | 6.55 |
+| 1,000 | 2,512.95 | 33.70 | 3,645.85 | 3.50 |
+| 1,200 | 3,610.10 | 28.25 | 5,244.00 | −5.10 |
+| 1,400 | 4,743.05 | 53.30 | 7,005.30 | 12.80 |
+
+Each timing averages calls 2 and 3. Positive differences mean faster runs. All three calls matched across 19 files in each case. The 16-bit output files also matched C356 exactly at every length. Scoring the warm calls separately gives 2.60810× and 2.61642× in 16-bit, on either side of the 2.61× goal. The 8-bit calls give 3.62221× and 3.61235×. The [DockQ panel](benchmarks/openbind0-dockq.md) still ends at C352.
+
 [Compare by commit](benchmarks/ob0-toma-comparison.csv) · [See the seven lengths](benchmarks/ob0-toma-timings.csv) · [Check the individual calls](benchmarks/ob0-toma-calls.csv). For each length average calls two and three. Divide the archived stock time by this mean, then take the geometric mean of the seven ratios. A matched replay measures the net effect of the options available at that commit. It does not establish DockQ parity.
 
 The initial MSA count alone cannot establish how many rows later blocks use. [C329](https://github.com/sokrypton/colabfold-cuda/commit/177076c428aa8b6e39758b25ad0e303468ab7c1a) drew 1,024 rows before using a 256-row estimate for some later work. C326–C330 also grouped triangle keys. Their original timings are excluded. C331 with both switches off and C332 at level 2 produced identical files across all seven benchmark lengths.
