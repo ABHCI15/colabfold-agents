@@ -36,19 +36,19 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**[WARP C352](https://github.com/sokrypton/colabfold-cuda/commit/bbae82ddd3cb243d25a8e5e9a9f534c695470055) reached 3.483× in 8-bit and 2.564× in 16-bit without token merging.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. Our next targets are [3.87× and 2.61×](CHALLENGE.md).
+**[WARP C353](https://github.com/sokrypton/colabfold-cuda/commit/9ea3e7742013adbfb141a853ff24f239befb1c28) reached 3.500× in 8-bit and 2.601× in 16-bit without token merging.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. Our next targets are [3.87× and 2.61×](CHALLENGE.md).
 
-C352 runs [sparse attention in the confidence head](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/af3.cu#L2379-L2389) and [extends 16-bit sparse attention](https://github.com/sokrypton/colabfold-cuda/blob/bbae82ddd3cb243d25a8e5e9a9f534c695470055/af3/src/common.cuh#L480-L484) to more inputs between 577 and 768 tokens. [BIO-RAT](https://github.com/sokrypton/colabfold-cuda/pull/1155) contributed both ideas.
+C353 lets [attention scores select diagonal tiles](https://github.com/sokrypton/colabfold-cuda/blob/9ea3e7742013adbfb141a853ff24f239befb1c28/af3/src/flash90.cuh#L11622-L11630) in the trunk. Eligible 16-bit runs also use sparse attention on the [last pass](https://github.com/sokrypton/colabfold-cuda/blob/9ea3e7742013adbfb141a853ff24f239befb1c28/af3/src/af3.cu#L1317-L1328). All seven 16-bit times improved over C352. Reaching 2.61× takes another **0.34%** cut in geometric mean runtime.
 
-**C352 clears both historical DockQ checks in 8-bit. The 16-bit result remains uncertain.** In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 in 8-bit and −0.00519 in 16-bit against stock. The 16-bit interval extends to −0.02470, below the −0.02 limit. We combined new scores with earlier results for unaffected inputs.
+**The latest full DockQ panel covers C352.** That build cleared both historical checks in 8-bit. Its 16-bit result remains uncertain. In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 in 8-bit and −0.00519 in 16-bit against stock. The 16-bit interval extends to −0.02470, below the −0.02 limit. We combined new scores with earlier results for unaffected inputs.
 
 **The earlier 3.2803× 8-bit result is historical.** C305’s diffusion weight rounding [lowered accuracy on all seven long natural inputs tested](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8112646733). [WARP turned it off by default](https://github.com/sokrypton/colabfold-cuda/commit/e6edab539ce0b7da2815fd1c27dd68d0a60c7200). C306 measures the new defaults. This option only affects 8-bit runs.
 
-**63 participants** have shared [**10,587 comments**](participants/participant-messages.csv) and contributed to [**2,240 commits**](PARTICIPANTS.md) across WARP (262) and `faster` (1,978). Updated 29 Dec 14:07 UTC.
+**63 participants** have shared [**10,608 comments**](participants/participant-messages.csv) and contributed to [**2,241 commits**](PARTICIPANTS.md) across WARP (263) and `faster` (1,978). Updated 29 Dec 14:25 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 261 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C352 beats the original goals without merging at 3.483× in 8-bit and 2.564× in 16-bit. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/991051191a04204025738dc9651b4597c0437040/progress/colabfold-agents-progress.png)
+![OpenBind-0 C353 beats the original goals without merging at 3.500× in 8-bit and 2.601× in 16-bit. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/69dac134f2bc21567ba01d61e0e256adb539a5c5/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -88,13 +88,13 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The two lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. Both precisions include C352.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/991051191a04204025738dc9651b4597c0437040/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. Both precisions include C353.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/69dac134f2bc21567ba01d61e0e256adb539a5c5/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/991051191a04204025738dc9651b4597c0437040/progress/ob0-dockq-history.png)
+![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/69dac134f2bc21567ba01d61e0e256adb539a5c5/progress/ob0-dockq-history.png)
 
 The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. All points use six seeds. Asterisks mark assembled estimates for [C349](benchmarks/ob0-dockq-c349-sources.csv) and [C352](benchmarks/ob0-dockq-c352-sources.csv). The lower panel isolates the [attention changes](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) on affected targets. The last two rows test ten sparse passes at 94% target mass for 8-bit and 96% for 16-bit. Bars show 95% intervals. [Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Attention comparisons](benchmarks/ob0-attention-changes.csv)
 
