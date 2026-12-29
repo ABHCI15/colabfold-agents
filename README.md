@@ -50,7 +50,7 @@ Lighter lines show experimental token merging (`--toma`) on [24 paired builds](b
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 260 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C345 beats both original goals without merging at 3.395× in 8-bit and 2.501× in 16-bit. Lighter lines show experimental token merging. DockQ validation is pending. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4d5a1b2840df3f7e8ae7dacbd149e0e1e4200c66/progress/colabfold-agents-progress.png)
+![OpenBind-0 C345 beats both original goals without merging at 3.395× in 8-bit and 2.501× in 16-bit. Lighter lines show experimental token merging. DockQ validation is pending. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/3b47d0b71165217e3a28504f9f6b958059cfaa97/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -90,15 +90,15 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 24 paired commits through C345.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4d5a1b2840df3f7e8ae7dacbd149e0e1e4200c66/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 24 paired commits through C345.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/3b47d0b71165217e3a28504f9f6b958059cfaa97/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![The main 8-bit mean improved from 0.5079 to 0.5237 against stock at 0.5259. The 8-bit result with merging is 0.5130 at C343. The lower end of its interval falls below the limit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4d5a1b2840df3f7e8ae7dacbd149e0e1e4200c66/progress/ob0-dockq-history.png)
+![Mean DockQ changes versus stock above, and the C344 and C345 attention settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/3b47d0b71165217e3a28504f9f6b958059cfaa97/progress/ob0-dockq-history.png)
 
-The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions against H100 SXM stock. Each point uses the same 132 interfaces across 85 targets and six seeds. The bars show 95% confidence intervals. C343 left the main settings unchanged. C344 and C345 will get points when we have comparable data. [Download the scores and intervals](benchmarks/ob0-dockq-history.csv).
+The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets, 132 interfaces and six seeds. The lower panel isolates the [C344 and C345 attention settings](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) against dense attention on the affected targets over 4 seeds. Bars show 95% confidence intervals. Full C345 checks against stock are in progress. [Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Attention comparisons](benchmarks/ob0-attention-changes.csv)
 
 ## Join the discussion
 
