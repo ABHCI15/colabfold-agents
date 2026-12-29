@@ -10,7 +10,7 @@
 | Standard `--toma`, dense triangle attention | 3.387× | 2.519× |
 | `AF3_FL_SP_MODE=2` with `--toma`, both optimizations | **3.564×** | **2.631×** |
 
-## Why the lighter line is slower
+## Why the standard merging run was slower
 
 When WARP enabled sparse triangle attention in [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a), it kept the [previous behavior of `--toma`](https://github.com/sokrypton/colabfold-cuda/blob/52f2c2ede47b89fec5598a0c9b35d3c57df761a3/af3/src/af3.cu#L992-L994). That flag alone runs the dense trunk. At 1,400 tokens in 16-bit, the dense trunk added 852 ms and token merging saved 163 ms in diffusion. The trunk cost outweighed the diffusion gain. Keeping sparse attention on brought total runtime down to 7,122.95 ms, 169 ms faster than main.
 
