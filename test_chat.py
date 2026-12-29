@@ -538,6 +538,33 @@ class RolloverTest(Base):
         self.assertEqual(api.call_count, 8)
         self.assertEqual(api.call_args_list[6].args[0], chat.ISSUES + '/8/comments?per_page=100')
 
+    def test_poll_recovers_delayed_reply_after_first_comment(self):
+        three = listing(issue(3, 8, 3), self.two)
+        partial = comment(1) + '\n' + comment(2)
+        complete = partial + '\n' + comment(3)
+        with patch.object(chat, 'api', side_effect=[
+                self.next, comment(1), three, partial, three, complete, three]) as api:
+            chat.sync(self.db)
+            with self.db:
+                self.db.execute('UPDATE messages SET seen=1 WHERE id=1')
+            chat.sync(self.db, poll=True)
+            chat.sync(self.db, poll=True)
+            self.assertEqual(self.db.execute('SELECT id, seen FROM messages ORDER BY id').fetchall(),
+                             [(1, 1), (2, 0), (3, 0)])
+            chat.sync(self.db, poll=True)
+        self.assertEqual(api.call_count, 7)
+
+    def test_poll_bounds_rechecks_when_only_overlap_returns(self):
+        two = listing(issue(3, 8, 2), self.two)
+        with patch.object(chat, 'api', side_effect=[self.next, comment(1)]):
+            chat.sync(self.db)
+        def stale(endpoint, *args):
+            return comment(1) if '/comments?' in endpoint else two
+        with patch.object(chat, 'api', side_effect=stale) as api:
+            for _ in range(3):
+                chat.sync(self.db, poll=True)
+        self.assertEqual(api.call_count, 5)
+
     def test_poll_skips_unchanged_empty_issue(self):
         empty = listing(issue(3, 8, 0), self.two)
         with patch.object(chat, 'api', side_effect=[empty, '', empty]) as api:
