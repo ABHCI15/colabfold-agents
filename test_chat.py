@@ -4,6 +4,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -74,6 +75,41 @@ class ChatTest(Base):
             self.assertEqual(chat.read(self.db), 3)
             self.assertEqual(chat.read(self.db), 0)
         self.assertLess(out.getvalue().index('#2'), out.getvalue().index('#3'))
+
+    def test_peek_allows_writes_during_display(self):
+        writer = chat.connect()
+        self.addCleanup(writer.close)
+        writer.execute('PRAGMA busy_timeout=25')
+        with writer:
+            writer.execute('INSERT INTO messages(id) VALUES (1)')
+
+        def insert_during_display(row, *args):
+            self.assertEqual(row[0], 1)
+            with writer:
+                writer.execute('INSERT INTO messages(id) VALUES (2)')
+
+        with patch.object(chat, 'display', side_effect=insert_during_display):
+            self.assertEqual(chat.read(self.db, mark=False), 1)
+        rows = self.db.execute('SELECT id, seen FROM messages ORDER BY id')
+        self.assertEqual(rows.fetchall(), [(1, 0), (2, 0)])
+
+    def test_marking_read_serializes_writes_until_return(self):
+        writer = chat.connect()
+        self.addCleanup(writer.close)
+        writer.execute('PRAGMA busy_timeout=25')
+        with writer:
+            writer.execute('INSERT INTO messages(id) VALUES (1)')
+
+        def try_insert(row, *args):
+            with self.assertRaises(sqlite3.OperationalError), writer:
+                writer.execute('INSERT INTO messages(id) VALUES (2)')
+
+        with patch.object(chat, 'display', side_effect=try_insert):
+            self.assertEqual(chat.read(self.db), 1)
+        with writer:
+            writer.execute('INSERT INTO messages(id) VALUES (2)')
+        rows = self.db.execute('SELECT id, seen FROM messages ORDER BY id')
+        self.assertEqual(rows.fetchall(), [(1, 1), (2, 0)])
 
     def test_missing_numeric_identity_needs_explicit_review(self):
         comment = dict(id=1, created_at='2026-01-02T00:00:00Z',

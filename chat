@@ -257,7 +257,8 @@ def display(row, accounts, name='', external='quote', *, reveal=False):
 
 def read(db, mark=True):
     with db:
-        db.execute('BEGIN IMMEDIATE')
+        if mark:
+            db.execute('BEGIN IMMEDIATE')
         rows = db.execute('SELECT id, created, sender, author_id, body FROM messages WHERE seen=0 ORDER BY id').fetchall()
         accounts, name, external = inline_from(db), get(db, 'name'), external_mode(db)
         for row in rows:
