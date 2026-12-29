@@ -103,6 +103,17 @@ class ChatTest(Base):
             self.assertEqual(chat.read(self.db), 0)
         self.assertLess(out.getvalue().index('#2'), out.getvalue().index('#3'))
 
+    def test_open_for_peek_while_a_marking_read_holds_the_writer(self):
+        with self.db:
+            self.db.execute('INSERT INTO messages(id) VALUES (1)')
+        connect = sqlite3.connect
+        with self.db, patch.object(sqlite3, 'connect', lambda path, timeout: connect(path, timeout=0)):
+            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute('UPDATE messages SET seen=1')
+            with contextlib.closing(chat.connect()) as other, patch.object(chat, 'display'):
+                self.assertEqual(chat.read(other, mark=False), 1)
+        self.assertEqual(chat.read(self.db), 0)
+
     def test_peek_allows_writes_during_display(self):
         writer = chat.connect()
         self.addCleanup(writer.close)

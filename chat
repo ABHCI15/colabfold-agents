@@ -45,11 +45,19 @@ def api(*args, body=None):
 
 def connect():
     db = sqlite3.connect(STATE / 'inbox.db', timeout=10)
+
+    def has_author_id():
+        return any(row[1] == 'author_id' for row in db.execute('PRAGMA table_info(messages)'))
+
+    # Opening an up-to-date inbox for peek or status needs no writer lock.
+    objects = {row[0] for row in db.execute('SELECT name FROM sqlite_master')}
+    if {'messages_unread', 'meta'} <= objects and has_author_id():
+        return db
     with db:
         db.execute('BEGIN IMMEDIATE')
         db.execute('CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY, created TEXT, sender TEXT, body TEXT, seen INTEGER DEFAULT 0, author_id INTEGER)')
         # A previous listener stored only logins. Leave that history unverified.
-        if 'author_id' not in {row[1] for row in db.execute('PRAGMA table_info(messages)')}:
+        if not has_author_id():
             db.execute('ALTER TABLE messages ADD COLUMN author_id INTEGER')
         # wait polls once a second. Keep only unread rows in the index, in rowid order.
         db.execute('CREATE INDEX IF NOT EXISTS messages_unread ON messages(seen) WHERE seen=0')
