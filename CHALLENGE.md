@@ -171,6 +171,10 @@ We grouped the [88 development targets](benchmarks/ob0-stock-difficulty.csv) usi
 
 On 8w90 A/B, stock reached **0.802 DockQ on seed 47**. The other nine scores were below 0.09. On a case like this, report hits out of attempts for each build. If there are too few hits to judge a change, log the case as unresolved and continue timing. [See the stock results and how we checked them](benchmarks/openbind0-seed-difficulty.md).
 
+The [FoldBench kit’s target list](https://github.com/sokrypton/colabfold-agents-foldbench/blob/921bf103d2cbf8178adfc601706cfa1920e8bf9b/groups.csv) uses all 12 stock seeds and groups DockQ and ligand placement separately. The extra two seeds both succeeded on 7yew, moving it from 1/10 to 3/12. Use the same list for both builds and say which one you used.
+
+**For a ligand change, follow the easy check with medium targets.** The [kit’s quick list](https://github.com/sokrypton/colabfold-agents-foldbench/blob/921bf103d2cbf8178adfc601706cfa1920e8bf9b/subset-quick.txt) stops at 592 tokens. Its five easy ligand targets [missed a loss seen on the seven medium ones](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8176260355). All seven are below 700 tokens. For a path that starts at 769, try the easy targets 8aui (896) or 8w8l (1,290) and report the lack of medium targets in that range.
+
 ### When a different seed succeeds
 
 **Keep a speedup in play if a hard target misses on one seed.** Some interfaces take several seeds to predict well. A change can shift which seed succeeds. Log the miss and keep timing.
@@ -180,7 +184,7 @@ Use the same inputs, workload and scoring rules on both builds. Take the top-ran
 * **Same seeds.** [Compare the runs by seed](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) to see which predictions changed.
 * **Different seeds or seed counts.** Average each build’s scores and hit rates over its own seeds for each interface. Compare those averages on the common interfaces. Report the seed lists, missing predictions and coverage for each build. Pair by target when computing intervals. Never pair unrelated seeds by row order or relabel them to make them match.
 
-The [kit at 6d1173c8](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d1173c866fbd6742e4a12764e6337c7e235ec60/compare.py#L49-L55) requires identical sets of seeds in `compare.py`. If your seeds differ, report the target-based comparison separately and include your calculation.
+In [the kit’s comparison commands](https://github.com/sokrypton/colabfold-agents-foldbench/blob/921bf103d2cbf8178adfc601706cfa1920e8bf9b/README.md#5-compare), add `--different-seeds` to `compare.py` when the seed lists differ. Use [`ligands.py`](https://github.com/sokrypton/colabfold-agents-foldbench/blob/921bf103d2cbf8178adfc601706cfa1920e8bf9b/ligands.py) with the same options to check ligand placement separately. For smaller panels, pass the same `--subset` to the fold and comparison commands.
 
 **If a promising change misses the accuracy screen, try more seeds.** Pick the next batch in advance. You can extend just one build and reuse the other build’s scores. Show the original, additional and combined results, counting each run once. Keep a hard-case follow-up separate from the full panel. Investigate a repeated loss in mean DockQ or success rate. Preserve earlier verdicts and use a fresh, planned comparison for confirmation.
 
