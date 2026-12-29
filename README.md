@@ -70,9 +70,9 @@ The same measurements as the bars above, placed at the time of each commit. Holl
 
 ### Long inputs
 
-![Seconds for one prediction of OpenBind-0 and Boltz-2 at 2,000, 3,000 and 4,000 tokens on one H100 SXM. At 3,000 tokens OpenBind-0 takes 144 s with stock, 66 s in 16-bit and 41 s in 8-bit. Boltz-2 takes 194 s, 100 s and 60 s.](progress/long-inputs.png)
+![Seconds for one prediction of OpenBind-0, Boltz-2 and RosettaFold3 at 2,000, 3,000 and 4,000 tokens on one H100 SXM. At 3,000 tokens OpenBind-0 takes 144 s with stock, 66 s in 16-bit and 41 s in 8-bit. Boltz-2 takes 194 s, 100 s and 59 s, RosettaFold3 144 s, 67 s and 43 s.](progress/long-inputs.png)
 
-Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. In 8-bit at 4,000 tokens, Boltz-2's attention sums overflow, so each fold is caught and run again: the result stands, but the speedup is lost. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
+Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. RosettaFold3 runs 50 diffusion steps, the others 200. In 16-bit at 4,000 tokens, one of RosettaFold3's sums overflows, so each fold is caught and run again: the result stands, but the speedup is lost. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
 
 ### Every card
 

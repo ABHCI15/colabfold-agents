@@ -20,9 +20,9 @@ top = max(float(r["seconds"]) for r in last.values() if r["seconds"])
 new = max((r for k, r in last.items() if k[2] != "stock"), key=lambda r: r["measured"])
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK})
-n = len(models); H = 1.75 + 0.36 * 3.7 * len(lengths)
-fig, axes = plt.subplots(1, n, figsize=(6.3 * n + 0.6, H), dpi=200, sharey=True, squeeze=False)
-fig.subplots_adjust(left=0.62 / (6.3 * n + 0.6) + 0.055, right=0.985, top=1 - 1.42 / H, bottom=0.62 / H, wspace=0.05)
+n = len(models); W = 6.3 if n < 3 else 4.9; H = 1.75 + 0.36 * 3.7 * len(lengths)
+fig, axes = plt.subplots(1, n, figsize=(W * n + 0.6, H), dpi=200, sharey=True, squeeze=False)
+fig.subplots_adjust(left=(0.62 + 0.055 * 13.2) / (W * n + 0.6), right=0.985, top=1 - 1.42 / H, bottom=0.62 / H, wspace=0.05)
 notes = []
 for ax, m in zip(axes[0], models):
     for i, L in enumerate(lengths):
@@ -33,10 +33,10 @@ for ax, m in zip(axes[0], models):
             ax.barh(y, s, height=0.88, color=hue, zorder=2)
             t = f"{s:.0f} s"
             ax.text(s + top * 0.012, y, t, va="center", fontsize=11.5, color=INK)
-            if mode != "stock" and b: ax.text(s + top * (0.012 + 0.022 * len(t)), y, f"{b / s:.2f}×", va="center", fontsize=11.5, fontweight="bold", color=INK)
+            if mode != "stock" and b: ax.text(s + top * (0.012 + 0.022 * 6.3 / W * len(t)), y, f"{b / s:.2f}×", va="center", fontsize=11.5, fontweight="bold", color=INK)
             if r["note"]: notes.append(f"{m}, {L:,} tokens, {mode}: {r['note']}.")
     ax.set_title(m, loc="left", fontsize=15, fontweight="bold", pad=8)
-    ax.set_xlim(0, top * 1.24); ax.set_ylim(len(lengths) * 3.7 - 1.05, -0.8)
+    ax.set_xlim(0, top * (1.24 if n < 3 else 1.32)); ax.set_ylim(len(lengths) * 3.7 - 1.05, -0.8)
     ax.set_yticks([i * 3.7 + 1 for i in range(len(lengths))]); ax.set_yticklabels([f"{L:,}\ntokens" for L in lengths], fontsize=12, color=INK)
     ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, integer=True)); ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f} s")
     ax.tick_params(length=0, labelsize=11); ax.tick_params(axis="x", colors=SOFT)
