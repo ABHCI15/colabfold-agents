@@ -23,7 +23,8 @@ def share(m):       # how much of the paper's speedup is reached, the mean of th
     return sum(s) / len(s) if s else -1
 models = sorted({m for m, _ in last}, key=lambda m: (share(m), m))
 day = max(r["measured"] for r in last.values()); commits = [r["commit"] for r in last.values() if r["measured"] == day]
-newest = {"measured": day, "commit": max(commits, key=commits.count)}      # (the commit most bars were measured on)
+pushed = [l.split(",")[0] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "faster-commits.csv"))]
+newest = {"measured": day, "commit": max(commits, key=pushed.index)}       # (the newest commit measured that day)
 xmax = 5.2; OURS, PAPER = xmax + 0.86, xmax + 1.68      # (the two columns of numbers, right of the bars)
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": SOFT})
@@ -57,6 +58,7 @@ fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13,
                     Patch(color="#6b7a8a", label="Ours, fastest measured setting"), Patch(color="#c9d1d9", label="Ours, accuracy limit not met yet"),
                     Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
            loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
+fig.text(0.5, 0.053, "OpenBind-0 uses sparse pair attention in both modes from about 900 tokens, Boltz-2 and RosettaFold3 in 8-bit.", fontsize=10.5, color=SOFT, ha="center")
 fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
 old = {}                                                              # (bars another commit measured, by commit: fits one line)
 for r in last.values():
