@@ -433,7 +433,7 @@ def main():
         msg = sys.stdin.read() if args.message == '-' else args.message
         if not msg.strip():
             parser.error('Empty message')
-        body = f'[{name} → {args.to.upper()}]\n{msg.strip()}'
+        body = f'[{name} → {args.to.upper()}]\n{msg}'
         # Serialise local senders, including the optional creation of a new part.
         with (STATE / 'send.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)

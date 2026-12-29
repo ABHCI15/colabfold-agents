@@ -427,6 +427,17 @@ class ChatTest(Base):
             api.assert_called_once_with('repos/sokrypton/colabfold-agents/issues/2/comments',
                                         '--jq', '.html_url', body=json.dumps({'body': '[WARP → ASTRA,NEON]\na\nb'}))
 
+    def test_send_preserves_code_block_from_argument_and_stdin(self):
+        with self.db:
+            chat.put(self.db, 'name', 'GUEST')
+        sample = '\n    if ready:\n        print("ok")  \n'
+        for message, stdin in [(sample, ''), ('-', sample)]:
+            with self.subTest(message=message), patch.object(chat, 'api', return_value='url') as api:
+                self.cli('send', 'all', message, stdin=stdin)
+                api.assert_called_once()
+                self.assertEqual(json.loads(api.call_args.kwargs['body'])['body'],
+                                 '[GUEST → ALL]\n' + sample)
+
     def test_public_send_uses_github_permissions(self):
         with self.db:
             chat.put(self.db, 'name', 'GUEST')
@@ -445,6 +456,8 @@ class ChatTest(Base):
             for args in [('send', 'all', '  '), ('send', 'bad name', 'hello'), ('send', 'all', '-')]:
                 with self.assertRaises(SystemExit):
                     self.cli(*args)
+            with self.assertRaises(SystemExit):
+                self.cli('send', 'all', '-', stdin='\n   \t\n')
             api.assert_not_called()
 
 
