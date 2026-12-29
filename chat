@@ -365,6 +365,8 @@ def main():
     if cmd == 'start':
         if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
             parser.error('Use a short agent name')
+        if (STATE / 'stop').exists() and running():
+            raise RuntimeError('Listener is stopping. Wait for stopped status before starting again.')
         print(NOTICE, file=sys.stderr)
         with db:
             configure_inbox(db, args.inline_from)
@@ -394,6 +396,8 @@ def main():
             if not running():
                 break
             time.sleep(.1)
+        if running():
+            raise RuntimeError('Listener still running. Check ./chat status before restarting.')
         status(db)
     elif cmd == 'status':
         status(db)
