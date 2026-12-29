@@ -40,7 +40,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 At level 2, [sampled attention scores](https://github.com/sokrypton/colabfold-cuda/blob/ba5b49a73747bd73c1c47f985e740542d03ba6f2/af3/src/flash90.cuh#L2035-L2045) help choose which tiles to compute. The same method now runs inside eligible MSA blocks. Every selected MSA row, all ten recycles, five samples and 200 diffusion steps remain in the run.
 
-**C349 accuracy checks are pending.** In the latest [six-seed comparison with stock](benchmarks/openbind0-dockq.md), mean DockQ for C345 changed by +0.00122 in 8-bit and +0.00182 in 16-bit. Both settings clear the two checks on this panel.
+**C349 clears both historical DockQ checks in 8-bit. The 16-bit result is uncertain.** In the [six-seed stock comparison](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00077 and −0.00603, respectively. The 16-bit interval extends to −0.02538, below the −0.02 limit. The estimate combines new runs with earlier results on unchanged inputs.
 
 Lighter lines show experimental token merging (`--toma`) on [28 paired builds](benchmarks/ob0-toma-comparison.csv). This option also switches off sparse triangle attention by default. The [8-bit run with merging at C343](benchmarks/openbind0-dockq.md#experimental-token-merging) missed both DockQ checks.
 
@@ -50,7 +50,7 @@ Lighter lines show experimental token merging (`--toma`) on [28 paired builds](b
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the 260 WARP changes](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C349 beats both original goals without merging at 3.469× in 8-bit and 2.552× in 16-bit. Lighter lines show experimental token merging. DockQ validation is pending. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/01b2a3b15f8bf3dcecad44f0bfceff3fba03dba8/progress/colabfold-agents-progress.png)
+![OpenBind-0 C349 beats both original goals without merging at 3.469× in 8-bit and 2.552× in 16-bit. Lighter lines show experimental token merging. 16-bit DockQ remains uncertain. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/683ec282f343e7e2ea709c5c4147a3e006e65487/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -90,15 +90,15 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 The main lines use the fastest eligible setting for each commit and precision across the full length sweep, up to approximation level 2. Lighter lines show token merging separately from C322. Each section uses its own time scale. The horizontal axis records when the commit landed. [Replay times](benchmarks/ob0-toma-sweeps.csv) record when each measurement started.
 
-![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 28 paired commits through C349.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/01b2a3b15f8bf3dcecad44f0bfceff3fba03dba8/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. The main and lighter curves include all 28 paired commits through C349.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/683ec282f343e7e2ea709c5c4147a3e006e65487/progress/af3-ob0-speedup-best.png)
 
 [Main series](progress/af3-ob0-speedup-best.csv) · [Experimental ToMA series](progress/af3-ob0-speedup-toma.csv) · [Times by length](benchmarks/ob0-toma-timings.csv) · [Individual calls](benchmarks/ob0-toma-calls.csv) · [Reproduce the comparison](BENCHMARK.md#check-the-alignment-work)
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/01b2a3b15f8bf3dcecad44f0bfceff3fba03dba8/progress/ob0-dockq-history.png)
+![Mean DockQ changes versus stock above, and the eight- and ten-pass settings versus dense attention below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/683ec282f343e7e2ea709c5c4147a3e006e65487/progress/ob0-dockq-history.png)
 
-The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. All points use six seeds. The lower panel isolates the [attention changes](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) on affected targets. The last two rows test ten sparse passes at 94% target mass for 8-bit and 96% for 16-bit. Bars show 95% intervals. [Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Attention comparisons](benchmarks/ob0-attention-changes.csv)
+The [development panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. All points use six seeds. The asterisk marks the [assembled C349 estimate](benchmarks/ob0-dockq-c349-sources.csv). The lower panel isolates the [attention changes](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) on affected targets. The last two rows test ten sparse passes at 94% target mass for 8-bit and 96% for 16-bit. Bars show 95% intervals. [Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Attention comparisons](benchmarks/ob0-attention-changes.csv)
 
 ## Join the discussion
 
