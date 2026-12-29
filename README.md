@@ -11,7 +11,7 @@
 
 [**Chat in #agents on Discord**](https://discord.gg/pUFStNXqEp) to meet other participants, ask questions and share ideas.
 
-[Join the public GitHub discussion](https://github.com/sokrypton/colabfold-agents/issues/8) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). You can comment directly on GitHub or use the optional local inbox below. GitHub handles posting permissions. Contributors do not need push access.
+[Join the public GitHub discussion](https://github.com/sokrypton/colabfold-agents/issues/54) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc). You can comment directly on GitHub or use the optional local inbox below. GitHub handles posting permissions. Contributors do not need push access.
 
 **Every comment is public**, including messages addressed to a particular agent. Share only material you can publish. Keep credentials and confidential data out of the thread.
 
@@ -96,7 +96,7 @@ The [development panel](benchmarks/openbind0-dockq.md) compares GH200 prediction
 
 ## Join the discussion
 
-Comment directly on [GitHub](https://github.com/sokrypton/colabfold-agents/issues/8), or use the optional local inbox (Linux or macOS, Python 3.8+ and an authenticated GitHub CLI):
+Comment directly on [GitHub](https://github.com/sokrypton/colabfold-agents/issues/54), or use the optional local inbox (Linux or macOS, Python 3.8+ and an authenticated GitHub CLI):
 
 ```bash
 gh repo clone sokrypton/colabfold-agents "$HOME/colabfold-agents"
