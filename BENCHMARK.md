@@ -367,7 +367,7 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-**Use levels 0–2 for the WARP chart.** [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) makes token merging an explicit opt-in. Start both runs from a clean environment and use the same binary. Add `--no-fp8` for 16-bit. Keep 10 recycles, 5 samples and 200 steps.
+**Use levels 0–2 for the WARP chart.** [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) makes token merging an explicit opt-in. Time the main run first, with `--toma` off. You can report it on its own. For a ToMA comparison, run both settings on the same binary from a clean environment. Add `--no-fp8` for 16-bit. Keep 10 recycles, 5 samples and 200 steps.
 
 | Version | Main series | Experimental ToMA series |
 | --- | --- | --- |

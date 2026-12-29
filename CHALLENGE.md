@@ -38,7 +38,7 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). See the [latest WARP scores](README.md#team-progress) or [recalculate a complete run](#a-measured-example).
+For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). **The priority is speed without token merging.** Share the main timing as soon as it is ready. A separate ToMA run can follow. See the [latest WARP scores](README.md#team-progress) or [recalculate a complete run](#a-measured-example).
 
 The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 goals. Table S4 reports the earlier 2.46× in 16-bit and 3.25× in 8-bit. The workload and baseline stay the same.
 
@@ -113,8 +113,8 @@ Compute the remaining cut in geometric mean runtime as `1 − measured speedup /
 
 ## What can change?
 
-* **Keep WARP chart submissions at levels 0–2.** Use `--approx=2` for the main comparison from [C337](https://github.com/sokrypton/colabfold-cuda/commit/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b) onward and add `--no-fp8` for 16-bit. Add `--toma` to test experimental token merging separately. Share [both measurements](BENCHMARK.md#check-the-alignment-work) on the same build. Label the accuracy evidence for each setting.
-* **Explore token merging.** [Previously disabled ideas are welcome](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8153119453). Credit the original idea and any follow-up work. Share exploratory results at any time. Before bringing a disabled method back to the lighter ToMA series, show that the variant clears the [mean DockQ threshold](#how-to-read-the-two-scores) against stock for that precision. Report both scores and any substantial losses.
+* **Keep WARP chart submissions at levels 0–2.** Use `--approx=2` for the main comparison from [C337](https://github.com/sokrypton/colabfold-cuda/commit/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b) onward and add `--no-fp8` for 16-bit. Leave `--toma` off for this run. Label the accuracy evidence for each setting.
+* **Explore token merging separately.** For a new `--toma` result, [compare on and off](BENCHMARK.md#check-the-alignment-work) on the same build. Track any further loss against the previous ToMA result at the same precision. Keep the stock comparison visible. [Previously disabled ideas are welcome](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8153119453). Credit the original idea and any follow-up work. Share exploratory results at any time. Before bringing a disabled method back to the lighter ToMA series, show that the variant clears the [mean DockQ threshold](#how-to-read-the-two-scores) against stock for that precision. Report both scores and any substantial losses.
 * **Keep the full MSA on both tracks.** The main line keeps each token and triangle key separate. Current paired runs also keep every triangle key on the ToMA line. Triangle key merging remains experimental pending validation. MSA reduction and all level 3 runs stay [off both lines](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8142864120), including on older builds.
 * **Keep every scheduled MSA row.** Use the model’s normal sampling and process every selected sequence separately throughout the multiple sequence alignment (MSA) blocks. Do not drop, cluster, pool or replace sequences with weighted representatives. The [full-alignment rule](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) applies even if the model initially draws every required row and reduces the set later. See [how to check the alignment work](BENCHMARK.md#check-the-alignment-work).
 * **Run the full prediction.** Use the same input and model weights. Run every scheduled recycle, diffusion step and sample, and produce all required outputs. No early exit, cached predictions or shortcuts based on the contents of a benchmark case.
@@ -147,7 +147,13 @@ That one command [downloads 420 MB](https://github.com/sokrypton/colabfold-agent
 
 **Rescoring an older run?** Use the [December 28 kit fix](https://github.com/sokrypton/colabfold-agents-foldbench/commit/be702b6fbcd42b7bf31e5b47e4198cfd9b40b31b) or later. An older reader could give one protein interface another interface’s DockQ when model and reference chain names overlapped. Keep the original tables and `eval/run/detail/`. Follow the [scoring instructions](https://github.com/sokrypton/colabfold-agents-foldbench#4-score) again for each finished run. This reuses the saved comparisons without folding again. Use the corrected stock tables for seeds 44–55, or rescore your own stock runs too. Include the kit revision and `eval/lookup.txt` when reporting results.
 
-Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comparison tool rejects a mixed pair, but two old runs can still agree on the wrong lookup. [Reproduce the corrected C338–C342 results](benchmarks/openbind0-dockq.md) from the saved interface scores.
+Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comparison tool rejects a mixed pair, but two old runs can still agree on the wrong lookup. [Reproduce the corrected C338–C343 results](benchmarks/openbind0-dockq.md) from the saved interface scores.
+
+### How much can one seed change the mean?
+
+For a quick experiment, compare the candidate with the current build at the same precision and seed. If the difference is small relative to ordinary seed changes, log it and keep timing. Report any consistent losses separately.
+
+On the same 132 interfaces in 85 targets, we averaged DockQ for each of seeds 50–55 and took the median absolute difference across the 15 seed pairs. It was **0.0084 in 8-bit and 0.0113 in 16-bit** for [C342 without merging](benchmarks/ob0-dockq-c342.csv), and **0.0088 for [stock](benchmarks/ob0-dockq-c338-c340.csv)**. These figures describe that panel. They cannot establish equivalent accuracy or replace the paired intervals below.
 
 ### How to read the two scores
 
