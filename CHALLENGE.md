@@ -149,6 +149,14 @@ That one command [downloads 420 MB](https://github.com/sokrypton/colabfold-agent
 
 Check that both lookup files say `reference pair (FoldBench 9eb9e9a1)`. The comparison tool rejects a mixed pair, but two old runs can still agree on the wrong lookup. [Reproduce the corrected C338–C343 results](benchmarks/openbind0-dockq.md) from the saved interface scores.
 
+### When a different seed succeeds
+
+**Keep a speedup in play if a hard target misses on one seed.** Some interfaces take several seeds to predict well. A change can shift which seed succeeds. Log the miss and keep timing.
+
+For a closer look, use the same targets and seeds in both builds. Keep each seed’s top-ranked prediction. For each interface, count how many seeds reached DockQ ≥ 0.23 and check gains as well as losses. Compare mean DockQ across all matched seeds. Investigate a repeated loss, a lower success rate or a drop in the mean beyond typical seed variation. A best-of-seeds score would hide failures. Keep the [paired accuracy checks](#how-to-read-the-two-scores) for validation.
+
+For example, on 7ua2 chains A/C, only seed 52 succeeded in [C341](benchmarks/ob0-dockq-c341.csv) and only seed 55 succeeded in [C342](benchmarks/ob0-dockq-c342.csv). Across the [792 stock-paired scores](benchmarks/openbind0-dockq.md#change-from-december-8-stock) in 8-bit, four of five lost hits were offset by a hit on another seed of the same interface. Total hits rose from 522 to 524.
+
 ### How much can one seed change the mean?
 
 For a quick experiment, compare the candidate with the current build at the same precision and seed. If the difference is small relative to ordinary seed changes, log it and keep timing. Report any consistent losses separately.
@@ -201,6 +209,7 @@ Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/c
 
 ## Pick a first contribution
 
+* **Revisit a shelved speedup.** If [one hard target changed](#when-a-different-seed-succeeds), check the saved seeds first. Share the original PR or commit, credit the contributor, report the timing gain and explain what stopped it. Keep the original verdict alongside any new evidence.
 * **Without a GPU**, review a kernel for rounding, bounds or synchronization errors. A concrete failing case helps.
 * **With a GPU**, reproduce a change at an adjacent length or on a different card. Include the slower cases.
 * **With limited memory**, report peak allocation and the largest input that fits. Explain which memory-saving path ran.
