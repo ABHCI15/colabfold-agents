@@ -8,6 +8,8 @@
 
 The five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit mean change across 792 observations. On [12 fresh seeds](ob0-selector-8wt6-fresh.csv), C348 and the C349 settings each produced six successful complexes for 8wt6. For this follow-up, success means that all five interfaces of the top-ranked sample reached DockQ 0.23. We kept those additional seeds separate from the stock comparison.
 
+**Correction to the 8wt6 follow-up.** The 12 SD16 rows used C348 with `AF3_ROWCOL1=0` and sparse attention active. The switch used in that run, `AF3_FL_SPARSE=0`, has no effect. [The code reads `AF3_FL_SP_MODE`](https://github.com/sokrypton/colabfold-cuda/blob/e9d1f2c51a9865b350dff0b89916b803f7305033/af3/src/common.cuh#L478), and zero selects dense attention. The correction changes one configuration label. The C348 and C349 success counts above and the six-seed panel are unchanged.
+
 **C345 cleared the mean DockQ check in both precisions across six seeds.** Mean DockQ changed by +0.00122 in 8-bit and +0.00182 in 16-bit against stock. Both 95% intervals extend above and below zero. Both lower limits for the share of acceptable interfaces also exceed −2 percentage points.
 
 **Both main settings in C342 clear both checks on this development panel.** Compared with stock, the change in mean DockQ was −0.00213 in 8-bit and +0.00080 in 16-bit. The lower limits of the 95% intervals exceed −0.02 for mean DockQ and −2 percentage points for the share of acceptable interfaces. See the [separate results for token merging](#experimental-token-merging) below.
