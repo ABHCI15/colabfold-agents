@@ -2,7 +2,7 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+[C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -54,6 +54,23 @@ Across six seeds, 518 of 792 stock scores reached DockQ 0.23. C345 had 527 in 8-
 C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
 C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
+
+## C373 sparse attention in 16-bit
+
+**Keeping the query’s own tile reduced the number of predictions with a flagged backbone bond from 17 to 4 of 1,380.** Dense attention also had four. [Counts by target](ob0-c373-spatt16-bonds.csv) show that the repair removed all ten flags on 8v52 and the one on 8q1k. It reduced the count on 8oja from six to four. A flag means at least one checked backbone C–N distance differed from 1.33 Å by more than 0.15 Å. We count complete predictions, including all targets. The early six-target screen missed 8oja.
+
+| Control | Mean DockQ, control → repair | Change, all five [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, control → repair |
+| --- | ---: | ---: | ---: | ---: |
+| Dense | 0.3351 → 0.3325 | −0.0026 [−0.0205, +0.0136] | +0.0035 [−0.0166, +0.0216] | 111 → 128 |
+| Earlier sparse | 0.3342 → 0.3325 | −0.0017 [−0.0126, +0.0076] | +0.0020 [−0.0112, +0.0136] | 130 → 128 |
+
+Each interval includes zero. The all-sample comparison with dense also allows a loss slightly larger than 0.02. The latest comparison with [December 8 stock](#change-from-december-8-stock) still covers C352.
+
+**Measurement.** Claude ran the [C373](https://github.com/sokrypton/colabfold-cuda/commit/2bfe987395cef1e788cf14f4042a1f519daeee02) setting on GH200 test build k251, based on [c96894ef](https://github.com/sokrypton/colabfold-cuda/commit/c96894ef0f046a83b38fddc512b65c3425a79f89) with [the experimental schedule](https://github.com/sokrypton/colabfold-cuda/pull/1607) disabled. The repair used `AF3_FL_SP_TRACE=1 AF3_FL_SP_OWN=3` with `--model=openbind0 --no-fp8 --approx=2 --spatt --recycles=10 --samples=5 --steps=200`. The [H100 timing](../BENCHMARK.md#first-results-with-separate-switches) used C373 itself.
+
+We reused the C370 dense and sparse controls below, with 23 complexes, 45 interfaces, seeds 2221–2226 and 2261–2266. Each target has equal weight. The paired intervals resample targets 100,000 times. Follow-up runs on individual hard targets stay separate from this panel.
+
+[2,700 interface scores](ob0-c373-spatt16-samples.csv) · [Per-target results](ob0-c373-spatt16-targets.csv) · [Four comparisons](ob0-c373-spatt16-summary.csv) · [Recalculate](audit_c373.py)
 
 ## C370 options against dense attention
 

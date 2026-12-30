@@ -28,9 +28,9 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def read(root, suffix, fields):
+def read(root, suffix, fields, *, prefix="ob0-c370"):
     rows = {}
-    with (root / f"ob0-c370-{suffix}.csv").open(newline="") as f:
+    with (root / f"{prefix}-{suffix}.csv").open(newline="") as f:
         for row in csv.DictReader(f):
             key = tuple(row[field] for field in fields)
             require(key not in rows, f"duplicate {key}")
@@ -46,8 +46,8 @@ def check(row, key, **values):
         require(abs(got - value) <= tolerance, f"{key} {field}: got {got}, expected {value}")
 
 
-def samples(root, name, expected, seeds):
-    rows = read(root, name, ("series", "target", "seed", "sample", "interface"))
+def samples(root, name, expected, seeds, *, prefix="ob0-c370"):
+    rows = read(root, name, ("series", "target", "seed", "sample", "interface"), prefix=prefix)
     poses = defaultdict(dict)
     interfaces = defaultdict(set)
     for (series, target, seed, sample, interface), row in rows.items():
