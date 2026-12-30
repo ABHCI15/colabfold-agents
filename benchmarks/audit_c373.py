@@ -34,7 +34,7 @@ def check_bonds(root, targets):
                   "bond counts differ from the published panel")
 
 
-def comparisons(root):
+def load_panel(root):
     base = [f"{b}bit_{m}" for b in panel.BITS for m in panel.MODES]
     first, interfaces = panel.samples(root, "dockq", base, panel.SEEDS)
     shared = ("8bit_toma", "16bit_dense", "16bit_spatt", "16bit_toma")
@@ -43,16 +43,26 @@ def comparisons(root):
     panel.require(interfaces == pairs == current, "inconsistent targets or interfaces")
     targets = sorted(interfaces)
     check_bonds(root, targets)
-    poses = first | second | candidate
+    return first | second | candidate, interfaces
+
+
+def comparisons(root):
+    poses, interfaces = load_panel(root)
+    return compare(poses, interfaces, REPAIR, ("16bit_dense", "16bit_spatt"))
+
+
+def compare(poses, interfaces, candidate, controls):
+    """Give each target one vote in the matched 23-complex development panel."""
+    targets = sorted(interfaces)
     by_target, summary = [], []
     for selection in panel.SELECTIONS:
-        for control in ("16bit_dense", "16bit_spatt"):
-            fields = dict(selection=selection, control=control, candidate=REPAIR)
+        for control in controls:
+            fields = dict(selection=selection, control=control, candidate=candidate)
             data = {arm: {t: panel.summarize(poses, arm, t, selection, SEEDS) for t in targets}
-                    for arm in (control, REPAIR)}
+                    for arm in (control, candidate)}
             changes = []
             for target in targets:
-                a, b = (data[arm][target] for arm in (control, REPAIR))
+                a, b = (data[arm][target] for arm in (control, candidate))
                 delta = [float(y - x) for x, y in zip(a.means, b.means)]
                 changes.append(delta)
                 by_target.append(dict(**fields, target=target, interfaces=len(interfaces[target]),
@@ -66,7 +76,7 @@ def comparisons(root):
                        seeds=len(SEEDS), poses_per_arm=n * len(targets) * len(SEEDS),
                        change=fmean(means), lower_95=low, upper_95=high,
                        se_across_seeds=stdev(map(fmean, zip(*changes))) / math.sqrt(len(SEEDS)))
-            for name, arm in (("control", control), ("candidate", REPAIR)):
+            for name, arm in (("control", control), ("candidate", candidate)):
                 values = list(data[arm].values())
                 row[name + "_mean"] = fmean(fmean(t.means) for t in values)
                 row[name + "_acceptable_share"] = fmean(t.share for t in values)
@@ -77,8 +87,12 @@ def comparisons(root):
 
 
 def audit(root=panel.ROOT):
-    for suffix, computed in comparisons(root).items():
-        with (root / f"{PREFIX}-{suffix}.csv").open(newline="") as f:
+    validate(root, PREFIX, comparisons(root))
+
+
+def validate(root, prefix, tables):
+    for suffix, computed in tables.items():
+        with (root / f"{prefix}-{suffix}.csv").open(newline="") as f:
             table = csv.DictReader(f)
             panel.require(table.fieldnames == list(computed[0]), f"unexpected {suffix} columns")
             expected = list(table)

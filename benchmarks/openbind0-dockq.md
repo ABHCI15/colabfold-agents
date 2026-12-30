@@ -2,7 +2,7 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+[C374 sparse schedule](#c374-sparse-attention-in-16-bit) · [C373 sparse repair](#c373-sparse-attention-in-16-bit) · [C370 options vs dense](#c370-options-against-dense-attention) · [Earlier diffusion ToMA](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -54,6 +54,46 @@ Across six seeds, 518 of 792 stock scores reached DockQ 0.23. C345 had 527 in 8-
 C339 removed three early diffusion rounding shifts. C340 also kept queries and keys in 16-bit during part of diffusion. C341 keeps the same time window and narrows it from six blocks to two. C341 minus C340 is +0.00017 DockQ (95% interval −0.00157 to +0.00201). Comparing [C340 directly with C339](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8162389871) gives +0.00701 DockQ (95% interval +0.00275 to +0.01133). That comparison includes 810 observations on 86 targets because both candidates scored one more target than stock.
 
 C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Against C341, mean DockQ changed by −0.00094 (95% interval −0.00468 to +0.00199). The number of scores at or above 0.23 was 518 for stock, 522 for C341 in 8-bit, 524 for C342 in 8-bit and 517 for the 16-bit main setting, each out of 792. These are interface and seed counts. The bootstrap groups them by target.
+
+## C374 sparse attention in 16-bit
+
+**The top-ranked DockQ mean was close to dense attention, but the share of acceptable interfaces fell by 1.77 percentage points.** The interval for that share allows a loss of 5.66 points. These results compare [C374](https://github.com/sokrypton/colabfold-cuda/commit/15d4b0942a6960c94b72476fabf3a9ac0301e808) with two development controls. [Challenge validation](../CHALLENGE.md#how-to-read-the-two-scores) uses the top-ranked prediction per seed against December 8 stock. The most recent stock comparison here remains [C352](#change-from-december-8-stock).
+
+### Same 23 complexes and 12 seeds per setting
+
+We averaged over 45 interfaces within their targets and gave each target equal weight. An interface counts as acceptable at DockQ ≥ 0.23. Values in brackets are paired 95% intervals from 100,000 resamples of whole targets. The all-five rows include all five samples equally. The ranked rows use the one selected by the model.
+
+| Candidate minus control | Selection | Mean DockQ change | Acceptable share change in percentage points |
+|---|---|---:|---:|
+| C374 minus dense | Ranked | +0.0004 [−0.0180, +0.0209] | −1.77 [−5.66, +1.95] |
+| C374 minus C373 | Ranked | −0.0032 [−0.0248, +0.0178] | −1.18 [−4.35, +1.45] |
+| C373 minus dense | Ranked | +0.0035 [−0.0166, +0.0216] | −0.59 [−3.26, +1.95] |
+| C374 minus dense | All five | −0.0050 [−0.0188, +0.0066] | −0.92 [−4.93, +3.22] |
+| C374 minus C373 | All five | −0.0024 [−0.0136, +0.0099] | −0.67 [−3.55, +1.39] |
+| C373 minus dense | All five | −0.0026 [−0.0205, +0.0136] | −0.25 [−2.90, +2.75] |
+
+**Geometry.** C374 flagged four predictions for backbone bonds out of 1,380, three on 8oja and one on 8q1k. C373 and dense each flagged four on 8oja. Across all five samples, the counts with interchain overlaps were 138 with C374, 128 with C373 and 111 with dense attention. The corresponding ranked counts were 27, 26 and 18 out of 276.
+
+### Extra seeds for 8fxv
+
+We selected 8fxv, 8iqa and 8sao for 16 more seeds after seeing the panel. We ran a further 32 seeds only on 8fxv. The counts below show the seeds with **at least one acceptable pose among five** for the 8fxv A–B interface. They answer a different question from the ranked comparison above. The last row combines the three disjoint sets once.
+
+| Seeds | Dense | C373 | C374 | All-five mean DockQ change from C373 |
+|---|---:|---:|---:|---:|
+| 2221–2226 and 2261–2266 | 11/12 | 11/12 | 8/12 | −0.0625 |
+| 2321–2336 | 14/16 | 11/16 | 9/16 | −0.0480 |
+| 2341–2372 | 27/32 | 28/32 | 23/32 | −0.0264 |
+| All 60 | 52/60 | 50/60 | 40/60 | −0.0394 |
+
+With **ranked predictions alone**, 51/60 dense seeds, 49/60 C373 seeds and 40/60 C374 seeds reached 0.23. In the final batch C374 met the predeclared development screen exactly on one criterion, five fewer successful seeds than C373. Its DockQ change was above the other limit of −0.05. The loss across all 60 merits follow-up. None of the extra seeds entered the 23-target comparison.
+
+### How to reproduce the checks
+
+Claude tested the equivalent settings on GH200 build k251, [c96894ef](https://github.com/sokrypton/colabfold-cuda/commit/c96894ef0f046a83b38fddc512b65c3425a79f89) plus [#1607 at 88b8ffca](https://github.com/sokrypton/colabfold-cuda/commit/88b8ffcab8558447f664fc2b295c5f52f6368fca). The sparse arm used `--no-fp8 --approx=2 --spatt` with ten recycles, five samples and 200 diffusion steps. We set `AF3_FL_SP_TRACE=1`, `AF3_FL_SP_OWN=3` and `AF3_FL_SP_LATE16=3`, leaving the minimum length at 769. C373 used the same sparse controls with the schedule off. The [speed runs](../BENCHMARK.md#first-results-with-separate-switches) used H100 SXM.
+
+Run `python3 benchmarks/audit_c374.py` from the repository root. [BIO-RAT’s independent C373 analysis](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8233734072) prompted us to add the acceptable-share intervals. Our C373 estimates reproduce those figures to two decimals.
+
+[Panel scores](ob0-c374-spatt16-samples.csv) · [Per-target results](ob0-c374-spatt16-targets.csv) · [DockQ intervals](ob0-c374-spatt16-summary.csv) · [Share intervals](ob0-c374-spatt16-shares.csv) · [Bond counts](ob0-c374-spatt16-bonds.csv) · [16 additional seeds](ob0-c374-spatt16-screen.csv) · [32 more seeds](ob0-c374-spatt16-confirmation.csv) · [All follow-up counts](ob0-c374-spatt16-followup.csv) · [Audit](audit_c374.py)
 
 ## C373 sparse attention in 16-bit
 

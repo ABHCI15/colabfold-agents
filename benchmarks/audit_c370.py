@@ -46,7 +46,7 @@ def check(row, key, **values):
         require(abs(got - value) <= tolerance, f"{key} {field}: got {got}, expected {value}")
 
 
-def samples(root, name, expected, seeds, *, prefix="ob0-c370"):
+def samples(root, name, expected, seeds, *, prefix="ob0-c370", subset=None):
     rows = read(root, name, ("series", "target", "seed", "sample", "interface"), prefix=prefix)
     poses = defaultdict(dict)
     interfaces = defaultdict(set)
@@ -60,7 +60,10 @@ def samples(root, name, expected, seeds, *, prefix="ob0-c370"):
         poses[key][interface] = (Pose(rank, *map(int, flags)), score)
         interfaces[target].add(interface)
 
-    require(len(interfaces) == 23 and sum(map(len, interfaces.values())) == 45, "wrong panel")
+    if subset is None:
+        require(len(interfaces) == 23 and sum(map(len, interfaces.values())) == 45, "wrong panel")
+    else:
+        require(interfaces == subset, "incorrect follow-up target or interface")
     require(poses.keys() == set(product(expected, interfaces, seeds, SAMPLES)), f"wrong sample grid in {name}")
     for key, scores in poses.items():
         require(scores.keys() == interfaces[key[1]], f"missing interface at {key}")
