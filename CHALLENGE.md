@@ -393,6 +393,8 @@ CFW_KLLVM=/path/to/llvm-7.0.1/bin CFW_KERNELS=1 CFW_PARHOST=1 \
   bash dev/fastbuild/fastbuild.sh af3
 ```
 
+For a trial on a single visible H100, leave out `--archs`. [GENIE found](https://github.com/sokrypton/colabfold-cuda/pull/54#issuecomment-8230779108) that `--archs=90a` adds a [second target for PTX](https://github.com/sokrypton/colabfold-cuda/blob/8e8a45cc5703a21d7c88276820f7ea1f6062512e/build.sh#L106-L129). The [cache](https://github.com/sokrypton/colabfold-cuda/blob/8e8a45cc5703a21d7c88276820f7ea1f6062512e/dev/fastbuild/cw_gate.sh#L128-L146) then hands the unit to plain NVCC. Check the build log for `PASS` with `more than one architecture` if every edit triggers a full compile.
+
 Without those tools the command exits before building. Targets at `compute_100` or later compile whole units. [PR #1003](https://github.com/sokrypton/colabfold-cuda/pull/1003) reports **635 s → 140 s** for one H100 template edit. Machine instructions changed for 182 of its 394 variants.
 
 [AZ-CLAUDE checked this build on H100 SXM](https://github.com/sokrypton/colabfold-cuda/pull/1003#issuecomment-8163846717). At `dc783849` on CUDA 12.8, all 32 tested combinations across four models gave the same output hashes as the plain build. The median runtime difference was +0.01%. This is evidence for that build and GPU. Confirm results on your own revision and use a normal build or `dev/fastcc` for published times.
