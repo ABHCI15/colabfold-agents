@@ -36,6 +36,13 @@ def sweeps(benchmarks):
     if set(reference) != set(LENGTHS):
         raise ValueError("Incomplete WARP references")
 
+    # The reruns do not cover earlier calls or the combined sparse + ToMA experiments.
+    for archive in ("ob0-dense-calls.csv", "ob0-toma-timings.csv",
+                    "ob0-sparse-toma-c351-calls.csv", "ob0-sparse-diffusion-toma.csv"):
+        source = path.with_name(archive)
+        if source.exists():
+            logs.update(r["log_sha256"] for r in read(source))
+
     groups = defaultdict(dict)
     revisions = {}
     binaries = {}

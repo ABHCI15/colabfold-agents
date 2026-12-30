@@ -169,7 +169,17 @@ class BuildSiteTest(unittest.TestCase):
                 write([dict(rows[0], **change)] + rows[1:])
                 with self.assertRaises(ValueError):
                     sweeps(directory)
-        for invalid in (rows[1:], rows + rows[:1]):
+        # An archived sparse + ToMA sweep has the same columns as a new standalone one.
+        archive = "ob0-sparse-diffusion-toma.csv"
+        shutil.copyfile(ROOT / "benchmarks" / archive, directory / archive)
+        with (directory / archive).open(encoding="utf-8", newline="") as f:
+            renamed = [dict(r, commit="C371", recipe=RECIPE) for r in csv.DictReader(f)
+                       if r["commit"] == "C370" and r["precision_bits"] == "8"]
+        self.assertEqual({r["tokens"] for r in renamed}, set(LENGTHS))
+        write(renamed)
+        with self.assertRaisesRegex(ValueError, "reused log"):
+            sweeps(directory)
+        for invalid in (rows[1:], rows + rows[:1], renamed):
             write(invalid)
             with self.assertRaises(subprocess.CalledProcessError):
                 self.build(inputs)
