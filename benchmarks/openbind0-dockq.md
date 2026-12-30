@@ -28,7 +28,7 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. The middle panel compares C370 sparse attention and diffusion ToMA separately with the same dense control. Later attention checks have separate controls.](../progress/ob0-dockq-history.png)
+![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. The middle panel compares C370 sparse attention and diffusion ToMA separately with the corresponding dense control at each precision. Later attention checks have separate controls.](../progress/ob0-dockq-history.png)
 
 [Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The top panel shows the unmerged settings through C352. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
@@ -62,17 +62,17 @@ We tested sparse attention and diffusion token merging **separately** on 23 prot
 | Option | Seeds | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Sparse, 8-bit | 18 | 0.3484 → 0.3353 | −0.0131 [−0.0252, −0.0025] | −0.0122 [−0.0245, −0.0012] | 153 → 139 |
-| Sparse, 16-bit | 6 | 0.3294 → 0.3302 | +0.0008 [−0.0141, +0.0135] | −0.0004 [−0.0147, +0.0123] | 53 → 64 |
-| ToMA, 8-bit | 6 | 0.3449 → 0.3410 | −0.0039 [−0.0113, +0.0026] | −0.0071 [−0.0139, −0.0013] | 55 → 49 |
-| ToMA, 16-bit | 6 | 0.3294 → 0.3287 | −0.0008 [−0.0062, +0.0038] | −0.0024 [−0.0076, +0.0019] | 53 → 60 |
+| Sparse, 16-bit | 12 | 0.3351 → 0.3342 | −0.0009 [−0.0117, +0.0101] | +0.0015 [−0.0107, +0.0142] | 111 → 130 |
+| ToMA, 8-bit | 12 | 0.3433 → 0.3401 | −0.0031 [−0.0086, +0.0014] | −0.0009 [−0.0054, +0.0037] | 103 → 99 |
+| ToMA, 16-bit | 12 | 0.3351 → 0.3326 | −0.0025 [−0.0074, +0.0012] | +0.0011 [−0.0043, +0.0065] | 111 → 117 |
 
 **8-bit sparse attention remains experimental.** Across three groups of six seeds, mean DockQ changed by −0.0085, −0.0170 and −0.0139. The sparse result was lower on 14 of 18 seeds across all five samples and on 15 of 18 for the top-ranked prediction. Both intervals fall below zero and include a loss of 0.02. The largest mean drop was 0.0929 on `8iqa`. On `8bvf`, the first six seeds showed a loss of 0.133, which narrowed to 0.0439 over 18 seeds. We kept all 23 targets.
 
-**8-bit ToMA** also needs follow-up. The interval for the top-ranked prediction is below zero. The interval for all five samples includes zero. Its six-seed control differs from the 18-seed sparse control. Use the [first six seeds](ob0-c370-dockq-summary.csv) to compare the options on the same seeds.
+**Doubling the seed count changed the picture for 8-bit ToMA.** Across the [first six seeds](ob0-c370-dockq-summary.csv), top-ranked DockQ fell by 0.0071. Across 12 seeds it fell by 0.0009, and the interval now includes zero. Both ToMA settings and 16-bit sparse attention have intervals that include zero for the ranked prediction and for all five samples. The 16-bit sparse run had 19 more interchain overlaps than dense across 1,380 predictions.
 
-**ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0049** in 8-bit and **−0.0010** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) produced the same outputs with and without ToMA at both precisions. We keep them in the table. Sparse attention changed all 23 targets.
+**ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0040** in 8-bit and **−0.0032** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) had identical recorded scores and pose metadata with and without ToMA at both precisions. We keep all 23 targets. On `8fxv` in 8-bit and `8v52` in 16-bit, ToMA scores were lower on nine of 12 seeds. The mean changes were −0.0457 and −0.0451.
 
-**Scoring.** All settings use seeds 2221–2226. Only 8-bit sparse attention and its dense control also use 2241–2246 and 2261–2266. With 23 targets, 45 interfaces and five samples per seed, the six-seed comparisons have 690 predictions per arm, and the 18-seed comparison has 2,070 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
+**Scoring.** All settings use seeds 2221–2226 and 2261–2266. Only 8-bit sparse attention and its dense control also use 2241–2246. The two 8-bit comparisons therefore use different dense averages. With 23 targets, 45 interfaces and five samples per seed, the 12-seed comparisons have 1,380 predictions per arm and the 18-seed comparison has 2,070 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
 
 For each interval, resample paired target differences with replacement 100,000 times. Use the mean of each resample and the 2.5th and 97.5th percentiles. We use sorted target names, Python’s `random.Random(136).choices` and the 2,500th and 97,500th ordered means. The intervals capture target variation with the seeds held fixed. The [summary](ob0-c370-current-summary.csv) also reports variation across seeds and the share of interface scores reaching DockQ 0.23, averaged per target.
 
@@ -80,7 +80,7 @@ For each interval, resample paired target differences with replacement 100,000 t
 
 [Updated intervals and overlaps](ob0-c370-current-summary.csv) · [Changes by target](ob0-c370-current-targets.csv)
 
-[First 8,100 interface scores](ob0-c370-dockq.csv) · [Additional 5,400 scores](ob0-c370-dockq-extra.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
+[First 8,100 interface scores](ob0-c370-dockq.csv) · [8-bit sparse and dense, 5,400 more](ob0-c370-dockq-extra.csv) · [Other settings, 5,400 more](ob0-c370-dockq-paired.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
 
 ## Attention settings on affected targets
 

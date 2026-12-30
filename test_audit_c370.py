@@ -61,7 +61,11 @@ class C370Test(unittest.TestCase):
 
         self.check_edit("-targets", truncate, "seeds", table="current")
 
-    def test_toma_keeps_six_seed_control(self):
+    def test_other_arms_share_last_six_seeds(self):
+        self.check_edit("-paired", lambda rows: rows[0].update(seed="2241"), "wrong sample grid")
+        self.check_edit("-paired", lambda rows: rows[0].update(series="8bit_dense"), "wrong sample grid")
+
+    def test_toma_keeps_twelve_seed_control(self):
         def mix_controls(rows):
             arms = {r["candidate"]: r for r in rows if r["selection"] == "all_five"
                     and r["precision_bits"] == "8" and r["panel"] == "all"}

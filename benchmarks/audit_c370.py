@@ -14,7 +14,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 BITS = ("8", "16")
 SEEDS = tuple(range(2221, 2227))
-EXTRA = tuple(range(2241, 2247)) + tuple(range(2261, 2267))
+SHARED = tuple(range(2261, 2267))
+EXTRA = tuple(range(2241, 2247)) + SHARED
 SAMPLES = range(5)
 MODES = ("dense", "spatt", "toma")
 SELECTIONS = ("all_five", "rank_selected")
@@ -120,6 +121,10 @@ def audit(root=ROOT):
     extra, panel = samples(root, "dockq-extra", ("8bit_dense", "8bit_spatt"), EXTRA)
     require(panel == interfaces, "extra seeds have different targets or interfaces")
     poses.update(extra)
+    remaining = ("8bit_toma", "16bit_dense", "16bit_spatt", "16bit_toma")
+    paired, panel = samples(root, "dockq-paired", remaining, SHARED)
+    require(panel == interfaces, "paired seeds have different targets or interfaces")
+    poses.update(paired)
     for table in ("dockq", "current"):
         check_tables(root, table, poses, interfaces)
 
@@ -131,8 +136,10 @@ def check_tables(root, table, poses, interfaces):
     summary = read(root, table + "-summary", (*fields, "panel"))
     for bits, selection in product(BITS, SELECTIONS):
         for mode in ("spatt", "toma"):
-            # The extra dense samples are paired with 8-bit sparse only, never with ToMA.
-            seeds = SEEDS + EXTRA if (table, bits, mode) == ("current", "8", "spatt") else SEEDS
+            seeds = SEEDS
+            if table == "current":
+                # The two 8-bit comparisons share the 2261–2266 dense control.
+                seeds += EXTRA if (bits, mode) == ("8", "spatt") else SHARED
             data = {arm: {t: summarize(poses, f"{bits}bit_{arm}", t, selection, seeds) for t in targets}
                     for arm in ("dense", mode)}
             key = (bits, selection, "dense", mode)
