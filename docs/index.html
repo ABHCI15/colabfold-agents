@@ -142,7 +142,7 @@ function hover(e, text) {
 addEventListener("scroll", () => tip.hidden = true, {passive: true});
 function scoredLevel(flags) {
   const args = flags.split(/\s+/);
-  if (args.some(f => f === "--f32" || f === "--exact" || f === "--toma" || f.startsWith("--toma="))) return -1;
+  if (args.some(f => f === "--f32" || f === "--exact" || f === "--spatt" || f === "--toma" || f.startsWith("--toma="))) return -1;
   const flag = args.reverse().find(f => f === "--approx" || f.startsWith("--approx="));
   if (!flag) return 0;
   return flag === "--approx" ? 1 : ["0", "1", "2"].indexOf(flag.slice("--approx=".length));

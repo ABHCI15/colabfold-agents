@@ -26,6 +26,12 @@ class TimingFlagsTest(unittest.TestCase):
                 self.assertIsNone(scored_level(flags))
         self.assertEqual(scored_level("--approx=2 --out=run--toma"), 2)
 
+    def test_explicit_sparse_attention_is_a_separate_series(self):
+        for flags in ("--spatt --approx=2", "--no-fp8 --approx=2 --spatt", "--approx=2 --spatt --toma"):
+            with self.subTest(flags=flags):
+                self.assertIsNone(scored_level(flags))
+        self.assertEqual(scored_level("--approx=2 --out=run--spatt"), 2)
+
     def test_invalid_level_does_not_reuse_an_earlier_flag(self):
         for value in ("", "4", "30", "-1", "02", "2x"):
             with self.subTest(value=value):
