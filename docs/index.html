@@ -309,10 +309,10 @@ function longInputs() {
 function perLength(box, keyId, ns, u) {
   const series = [], k = []; box.dataset.label = `${S.m} on ${S.c}: ${u} at each length`;
   const y = r => u === "speedup" ? r.speedup : r.seconds, say = v => u === "speedup" ? x2(v) : sec(v) + " s";
-  if (u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
+  if (u === "seconds") { const st = ns.map(n => MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean).sort((a, b) => a.time < b.time ? 1 : -1)[0]).filter(Boolean); series.push({pts: st.map(r => [r.tokens, r.stock, `Stock, ${num(r.tokens)} tokens: ${sec(r.stock)} s${r.estimated ? " (estimated)" : ""}\n${settings(r)}`]), color: "var(--muted)", label: sec(st[st.length - 1].stock) + " s"}); k.push([swatch("var(--muted)"), "Stock"]); }
   for (const mode of MODES) {
     const r = ns.map(n => at(S.c, S.m, mode, n)).filter(Boolean); if (!r.length) continue; const dash = mode.endsWith("approx=2") ? "6 3" : mode.endsWith("approx") ? null : "1.5 4";
-    series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash, label: say(y(r[r.length - 1]))});
+    series.push({pts: r.map(q => [q.tokens, y(q), `${mode}, ${num(q.tokens)} tokens\n${sec(q.stock)} → ${sec(q.seconds)} s, ${x2(q.speedup)}\nSetting: ${q.flags}, ${settings(q)}\n${day(q.time)}, ${q.commit}, by ${q.by}`]), color: COLOR[prec(mode)], dash, label: say(y(r[r.length - 1]))});
     k.push([swatch(COLOR[prec(mode)], dash), mode]);
   }
   const all = series.flatMap(q => q.pts.map(p => p[1])), lo = Math.min(...all), pad = ns.length < 2 ? 100 : 0;
@@ -333,6 +333,12 @@ function stages() {
     g.append(s("text", {x: q + 7, y: y + 16, class: "v"}, sec(b.t) + " s" + (b.up ? ` · ${x2(b.up)}` : "")));
   });
   box.replaceChildren(g); key("#stagekey", used.size === 1 ? [[block(C[3]), "Total: the parts were not timed separately"]] : [...used].sort().map(j => [block(C[j]), NAMES[j]]));
+  const labels = new Set(r.map(settings));
+  if (labels.size > 1) for (const label of labels) {
+    const names = r.filter(q => settings(q) === label).map(q => q.mode);
+    if (label === settings(newest)) names.unshift("Stock bar");
+    box.append(h("p", {class: "soft small"}, `${label} — ${names.join(", ")}`));
+  }
   const other = r.filter(q => q.stock !== newest.stock || q.estimated !== newest.estimated);
   if (other.length) {
     const stock = q => `${q.stock} s${q.estimated ? " (estimated)" : ""}`;
