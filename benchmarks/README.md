@@ -4,6 +4,8 @@
 
 The [input checksums](bench7-inputs.sha256) cover four files per length for the seven OpenBind-0 inputs. From a current checkout, use `benchmarks/bench7-inputs.sha256`. Set `BENCH7_CHECKSUMS` to an absolute path if you store it elsewhere.
 
+Put independent timing archives directly in `benchmarks/` with a `log_sha256` column. The WARP plot checks new measurements against those logs. Put tables that reuse logs for analysis in a subdirectory, as in the [C372 stage breakdown](ob0-c372-cupti/README.md).
+
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
 | H100 SXM, independent settings from C371 | [All calls](ob0-warp-calls.csv) | [Protocol and results](../BENCHMARK.md#first-results-with-separate-switches) |

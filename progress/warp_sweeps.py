@@ -1,4 +1,5 @@
 """Append independent WARP measurements after the paired C370 reruns."""
+import csv
 import math
 import re
 from collections import defaultdict
@@ -12,9 +13,28 @@ else:
     from warp_diffusion_toma import LENGTHS, RECIPE, cell, ms, read
 
 FILE = "ob0-warp-calls.csv"
+RERUNS = "ob0-c369-c370-reruns.csv"
+# A missing log column in one of the original timing sources is an error.
+TIMING_ARCHIVES = {"ob0-dense-calls.csv", "ob0-toma-timings.csv",
+                   "ob0-sparse-toma-c351-calls.csv", "ob0-sparse-diffusion-toma.csv"}
 ROUTES = {"dense": "warp_dense", "spatt": "warp", RECIPE: "warp_toma"}
 WORKLOAD = dict(device="H100 SXM", reference="28175e1d", level="2",
                 recycles="10", samples="5", steps="200")
+
+
+def archived_logs(directory):
+    """Read independent archives beside FILE. Subdirectories can cite the same logs."""
+    for source in sorted(directory.glob("*.csv")):
+        if source.name in (FILE, RERUNS) or not source.is_file():
+            continue
+        with source.open(encoding="utf-8", newline="") as f:
+            columns = next(csv.reader(f), ())
+        if "log_sha256" not in columns:
+            if source.name in TIMING_ARCHIVES:
+                raise ValueError(f"Missing log_sha256 in {source.name}")
+            continue
+        for row in read(source):
+            yield row["log_sha256"]
 
 
 def sweeps(benchmarks):
@@ -27,7 +47,7 @@ def sweeps(benchmarks):
     # The job and stock timing at each length have not changed since the reruns.
     reference = {}
     logs = set()
-    for old in read(path.with_name("ob0-c369-c370-reruns.csv")):
+    for old in read(path.with_name(RERUNS)):
         logs.add(old["log_sha256"])
         size = old["tokens"]
         ref = old["job_sha256"], ms(old, "stock_ms")
@@ -36,12 +56,7 @@ def sweeps(benchmarks):
     if set(reference) != set(LENGTHS):
         raise ValueError("Incomplete WARP references")
 
-    # The reruns do not cover earlier calls or the combined sparse + ToMA experiments.
-    for archive in ("ob0-dense-calls.csv", "ob0-toma-timings.csv",
-                    "ob0-sparse-toma-c351-calls.csv", "ob0-sparse-diffusion-toma.csv"):
-        source = path.with_name(archive)
-        if source.exists():
-            logs.update(r["log_sha256"] for r in read(source))
+    logs.update(archived_logs(path.parent))
 
     groups = defaultdict(dict)
     revisions = {}

@@ -185,6 +185,45 @@ class BuildSiteTest(unittest.TestCase):
                 self.build(inputs)
             self.assertEqual(page.read_bytes(), published)
 
+    def test_warp_logs_in_new_archives_and_derived_tables(self):
+        from progress.warp_sweeps import FILE, sweeps
+
+        directory = self.root / "benchmarks"
+        directory.mkdir()
+        for name in (FILE, "ob0-c369-c370-reruns.csv"):
+            shutil.copyfile(ROOT / "benchmarks" / name, directory / name)
+        with (directory / FILE).open(encoding="utf-8", newline="") as f:
+            row = next(csv.DictReader(f))
+        expected = sweeps(directory)
+
+        # Stage breakdowns cite the measured log. They do not claim a new run.
+        derived = directory / "ob0-c372-cupti"
+        derived.mkdir()
+        cited = f"tokens,log_sha256\n{row['tokens']},{row['log_sha256']}\n"
+        (derived / "stage-budget.csv").write_text(cited, encoding="utf-8")
+        (directory / "scores.csv").write_text("metric,score\nquality,1\n", encoding="utf-8")
+        archive = directory / "new-timings.csv"
+        archive.write_text("tokens,log_sha256\n200," + "f" * 64 + "\n", encoding="utf-8")
+        self.assertEqual(sweeps(directory), expected)
+
+        original = directory / "ob0-dense-calls.csv"
+        original.write_text("tokens,warm_ms\n200,100\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing log_sha256 in ob0-dense-calls"):
+            sweeps(directory)
+        original.unlink()
+
+        inputs = [self.run_row(commit="28175e1d"), self.run_row()]
+        self.build(inputs)
+        page = self.root / "docs/data.json"
+        published = page.read_bytes()
+        with archive.open("a", encoding="utf-8") as f:
+            f.write(f"{row['tokens']},{row['log_sha256']}\n")
+        with self.assertRaisesRegex(ValueError, "reused log"):
+            sweeps(directory)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.build(inputs)
+        self.assertEqual(page.read_bytes(), published)
+
     def test_history_check_needs_no_log_and_preserves_the_page(self):
         self.build([self.run_row(commit="28175e1d"), self.run_row()])
         (self.root / "runs.jsonl").unlink()
