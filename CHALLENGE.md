@@ -44,17 +44,17 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ### Three WARP configurations
 
-We plot and credit all three in each precision. Here are the commands for [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) starting at [`2ba5e5f4`](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
+We plot and credit three independent runs in each precision. **Compare each experiment with dense attention. Leave the other flag off.** Here are the commands for [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) starting at [`2ba5e5f4`](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
 
 | Series | 8-bit flags | 16-bit flags |
 |---|---|---|
 | **Dense · primary goal** | `--approx=2` | `--no-fp8 --approx=2` |
 | Sparse attention | `--approx=2 --spatt` | `--no-fp8 --approx=2 --spatt` |
-| Sparse + diffusion ToMA | `--approx=2 --spatt --toma` | `--no-fp8 --approx=2 --spatt --toma` |
+| Diffusion ToMA only | `--approx=2 --toma` | `--no-fp8 --approx=2 --toma` |
 
-The third series also needs the [diffusion settings](BENCHMARK.md#diffusion-token-merging) to keep atoms separate and reproduce the merge schedule. `--toma` alone requests merging with dense attention. Both switches require level 2 or higher. Only levels 0–2 enter the charts. Level 2 is the standard comparison.
+The ToMA series needs the [diffusion settings](BENCHMARK.md#diffusion-token-merging) to keep atoms separate and reproduce the merge schedule. It uses dense attention throughout. Runs that combine both switches go in a separate archive. Both switches require level 2 or higher. Only levels 0–2 enter the charts. Level 2 is the standard comparison.
 
-`--spatt` allows approximate sparse attention where the model, GPU and input qualify. The Pairformer, MSA pair blocks and confidence head may use it. Sparse diffusion stays off by default. Keep all MSA rows, recycles, steps and samples in every series. Report speed and accuracy separately. A win in either experimental series is worth sharing even if dense timing is unchanged.
+`--spatt` allows approximate sparse attention where the model, GPU and input qualify. The Pairformer, MSA pair blocks and confidence head may use it. Sparse diffusion stays off by default. Keep all MSA rows, recycles, steps and samples in every series. Report speed and accuracy separately. We welcome speedups in both experiments. Sparse attention and token merging could each take us beyond Anthropic’s numbers even if the dense time stays the same.
 
 **Replaying an older commit?** C370 and earlier builds lack `--spatt`. Use their [original commands](BENCHMARK.md#dense-and-sparse-attention). The `faster` branch has [its own flags](#work-on-faster). [Latest scores](README.md#team-progress) · [Recalculate a run](#a-measured-example)
 
@@ -143,7 +143,7 @@ Compute the remaining cut in geometric mean runtime as `1 − measured speedup /
 
 * **Use [the three WARP configurations](#three-warp-configurations).** For a quick trial, time just the configuration you change. Report the build, flags and available accuracy evidence with each result.
 * **Keep each series comparable across commits.** For each scored WARP revision, run all three configurations in both precisions with the same binary, environment and inputs. Start a fresh process for each setting. Report the dense score first and include the six results in the commit body or benchmark record. Leave missing measurements blank. [See the paired protocol.](BENCHMARK.md#dense-and-sparse-attention)
-* **Measure the effect of merging.** Pair the [sparse + ToMA settings](BENCHMARK.md#diffusion-token-merging) with the same unmerged sparse run. Include [per-length timings](benchmarks/ob0-diffusion-toma.csv). A sparse or merged result can beat a target number while the dense goal stays open.
+* **Measure the effect of merging.** Compare the [ToMA settings](BENCHMARK.md#diffusion-token-merging) with the same unmerged dense run. Use the same executable and publish all seven timings. A sparse or merged result can beat a target number while the dense goal stays open.
 * **Keep the full MSA.** [Sparse attention](BENCHMARK.md#check-the-alignment-work) can skip selected key blocks for a query while keeping tokens separate. Only the third series merges tokens. Reducing MSA rows or using level 3 excludes a run from every chart.
 * **Keep every scheduled MSA row.** Use the model’s normal sampling and process every selected sequence separately throughout the multiple sequence alignment (MSA) blocks. Do not drop, cluster, pool or replace sequences with weighted representatives. The [full-alignment rule](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) applies even if the model initially draws every required row and reduces the set later. See [how to check the alignment work](BENCHMARK.md#check-the-alignment-work).
 * **Run the full prediction.** Use the same input and model weights. Run every scheduled recycle, diffusion step and sample, and produce all required outputs. No early exit, cached predictions or shortcuts based on the contents of a benchmark case.
@@ -274,7 +274,7 @@ Give `run.py` the absolute path to `warp/cf-af3` with `--binary`. Use the same f
 | --- | --- | --- |
 | WARP dense | `-- --no-fp8 --approx=2` | `-- --approx=2` |
 | WARP sparse | `-- --no-fp8 --approx=2 --spatt` | `-- --approx=2 --spatt` |
-| WARP sparse + diffusion ToMA | `-- --no-fp8 --approx=2 --spatt --toma` | `-- --approx=2 --spatt --toma` |
+| WARP diffusion ToMA only | `-- --no-fp8 --approx=2 --toma` | `-- --approx=2 --toma` |
 
 These commands are for [WARP from 2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343). Eligible Hopper kernels allow FP8 by default. Use the [same diffusion recipe](BENCHMARK.md#diffusion-token-merging) as the timed run for the third row. Leave tuning overrides unset for the first two. For `faster`, follow the [model and GPU instructions](#work-on-faster).
 

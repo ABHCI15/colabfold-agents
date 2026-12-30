@@ -36,7 +36,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**Our goal is to beat both targets with dense attention and no token merging.** We also track and credit progress on sparse attention and sparse attention with diffusion token merging. Both could take us well beyond the targets. See [all three configurations and flags](CHALLENGE.md#three-warp-configurations) for builds starting at [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
+**Our goal is to beat both targets with dense attention and no token merging.** We also track and credit sparse attention (`--spatt`) and diffusion token merging (`--toma`) separately. Try one flag at a time. Both could take us well beyond the targets. See [all three configurations and flags](CHALLENGE.md#three-warp-configurations) for builds starting at [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
 
 **[WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) reached 3.659× in 8-bit and 2.691× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached 2.61× in the sparse 16-bit series. Both dense goals remain open. The [8-bit target](CHALLENGE.md) is 3.87×.
 
@@ -44,7 +44,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 **With dense attention, the same binary reached 3.343× in 8-bit and 2.451× in 16-bit.** Sparse attention cut warm runtime by [**8.62% and 8.93%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
 
-**[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.728× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. In an earlier [eight-target comparison](benchmarks/openbind0-dockq.md#diffusion-token-merging), 8-bit mean DockQ changed by −0.0067 with merging (95% interval −0.0178 to +0.0032).
+**The dashed series in the earlier charts combined sparse attention and merging.** Its [archived timings](BENCHMARK.md#archive-of-combined-sparse-attention-and-toma) include both optimizations. The [standalone ToMA run](BENCHMARK.md#diffusion-token-merging) uses dense attention and keeps atoms separate. In an earlier [eight-target comparison](benchmarks/openbind0-dockq.md#diffusion-token-merging), 8-bit mean DockQ changed by −0.0067 with merging (95% interval −0.0178 to +0.0032).
 
 The timing inputs repeat one 261-residue protein. In an [8-bit check on natural complexes](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 retained more tiles than the benchmark input with the same tile count and settings. Sparse attention may save less time on those inputs.
 
@@ -100,7 +100,7 @@ Mostly. On seven lengths drawn after the build was frozen, WARP C234 reached [**
 
 ### From AF3 to OpenBind-0
 
-The dark lines show dense attention. The light lines start where [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) enabled sparse triangle attention. C365–C369 also used sparse diffusion attention at eligible lengths in 8-bit. C343 is the last shared point. Lines connect measured commits only. Dashes connect consecutive [sparse + ToMA measurements](benchmarks/ob0-diffusion-toma.csv) starting at C368. See the [paired measurements](progress/ob0-attention.csv) for the exact coverage. The horizontal axis shows commit time, with a separate time scale in each section.
+The dark lines show dense attention. The light lines start where [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) enabled sparse triangle attention. C365–C369 also used sparse diffusion attention at eligible lengths in 8-bit. C343 is the last shared point. Lines connect measured commits only. Dashes connect consecutive [archived sparse + ToMA measurements](benchmarks/ob0-sparse-diffusion-toma.csv) starting at C368. See the [paired measurements](progress/ob0-attention.csv) for the exact coverage. The horizontal axis shows commit time, with a separate time scale in each section.
 
 ![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C370. Dashes connect the three diffusion ToMA measurements in each precision.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/af3-ob0-speedup-best.png)
 

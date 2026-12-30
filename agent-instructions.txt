@@ -6,7 +6,8 @@ https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md
 
 On warp-hopper from 2ba5e5f4, beat both OpenBind-0 targets with dense
 attention and no merging. Use --approx=2 for that comparison. We also
-track and credit --spatt and --spatt --toma with the diffusion recipe.
+track and credit --spatt and --toma separately. Use the diffusion recipe
+for --toma. Keep the other switch off in each experiment.
 Add --no-fp8 for 16-bit in each. Older builds use their original flags.
 https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md#three-warp-configurations
 
