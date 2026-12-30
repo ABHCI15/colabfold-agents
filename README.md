@@ -36,11 +36,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [OpenBind-0 scores](CHALLENGE.md#h100-targets) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**71 participants** have shared [**12,228 comments**](participants/participant-messages.csv) and contributed to [**3,074 commits**](PARTICIPANTS.md) across WARP (290) and `faster` (2,784). Updated 30 Dec 17:54 UTC.
+**71 participants** have shared [**12,251 comments**](participants/participant-messages.csv) and contributed to [**3,075 commits**](PARTICIPANTS.md) across WARP (291) and `faster` (2,784). Updated 30 Dec 18:06 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 in 8-bit at C371 and 16-bit at C370. Dense 3.338× and 2.452×. Sparse 3.651× and 2.688×. ToMA only 3.400× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/6f61ff34ba8b831acbcae7dc85930d89a10cc1c9/progress/colabfold-agents-progress.png)
+![OpenBind-0 in 8-bit at C372 and 16-bit at C370. Dense 3.345× and 2.452×. Sparse 3.657× and 2.688×. ToMA only 3.406× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5834e0ffd2c08fd658c242a26baac860632e1455/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -101,7 +101,7 @@ Dark lines show dense attention. Light lines show sparse attention alone from [C
 
 C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See the [paired timings](progress/ob0-attention.csv) for coverage. Each section has its own time scale.
 
-![Speedups by commit from AF3 to OpenBind-0. All three series run through C371 in 8-bit and C370 in 16-bit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/9b1c2c0fc197b81fa25788e2b3b7387528a48ce4/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. All three series run through C372 in 8-bit and C370 in 16-bit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/5834e0ffd2c08fd658c242a26baac860632e1455/progress/af3-ob0-speedup-best.png)
 
 [Latest calls](benchmarks/ob0-warp-calls.csv) · [Earlier timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse](benchmarks/ob0-attention-timings.csv) · [Earlier ToMA runs](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#first-results-with-separate-switches)
 
