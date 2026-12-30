@@ -15,6 +15,7 @@ CALL = (*CELL, "call")
 CALLS = ("1", "2", "3")
 PRECISIONS = ("8", "16")
 LENGTHS = tuple(map(str, range(200, 1401, 200)))
+FIRST_PAIRED_CHECKPOINT = 354
 
 
 def require(condition, message):
@@ -27,14 +28,14 @@ def checkpoint_number(label):
     return int(label[1:])
 
 
-def read_rows(path, fields, *, checkpoints=None, track=None):
+def read_rows(path, fields, *, include_checkpoint, track=None):
     with path.open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream, strict=True)
         header = reader.fieldnames or []
         require(len(set(header)) == len(header) and set(fields) <= set(header), f"{path.name}: invalid header")
         rows = {}
         for row in reader:
-            if checkpoints is not None and row["commit"] not in checkpoints:
+            if not include_checkpoint(row["commit"]):
                 continue
             if track is not None and row["track"] != track:
                 continue
@@ -93,20 +94,29 @@ def tally(rows):
 
 def audit(root, through=None):
     benchmarks = root / "benchmarks"
-    rollups = read_rows(root / "progress/ob0-attention.csv", GROUP)
     latest = checkpoint_number(through) if through else None
-    checkpoints = sorted({key[0] for key in rollups if latest is None or checkpoint_number(key[0]) <= latest},
-                         key=checkpoint_number)
-    require(checkpoints and (through is None or through in checkpoints), "no paired records for the requested cutoff")
+
+    def in_scope(label):
+        number = checkpoint_number(label)
+        return FIRST_PAIRED_CHECKPOINT <= number and (latest is None or number <= latest)
+
+    rollups = read_rows(root / "progress/ob0-attention.csv", GROUP, include_checkpoint=in_scope)
+    pairs = read_rows(benchmarks / "ob0-attention-timings.csv", CELL, include_checkpoint=in_scope)
+    dense = read_rows(benchmarks / "ob0-dense-calls.csv", CALL, include_checkpoint=in_scope)
+    sources = ((rollups, "geometric-mean summaries"), (pairs, "per-length attention timings"), (dense, "dense calls"))
+    checkpoint_sets = [({key[0] for key in rows}, label) for rows, label in sources]
+    selected = set().union(*(labels for labels, _ in checkpoint_sets))
+    for labels, source in checkpoint_sets:
+        require_keys(labels, selected, f"{source} checkpoints")
+
+    checkpoints = sorted(selected, key=checkpoint_number)
+    require(checkpoints and (through is None or through in selected), "no paired records for the requested cutoff")
     groups = {(checkpoint, precision) for checkpoint in checkpoints for precision in PRECISIONS}
     cells = {(*group, length) for group in groups for length in LENGTHS}
     calls = {(*cell, call) for cell in cells for call in CALLS}
-    selected = set(checkpoints)
-    require_keys({key for key in rollups if key[0] in selected}, groups, "geometric-mean summaries")
-    pairs = read_rows(benchmarks / "ob0-attention-timings.csv", CELL, checkpoints=selected)
-    dense = read_rows(benchmarks / "ob0-dense-calls.csv", CALL, checkpoints=selected)
-    summaries = read_rows(benchmarks / "ob0-toma-timings.csv", CELL, checkpoints=selected, track="notoma")
-    default = read_rows(benchmarks / "ob0-toma-calls.csv", CALL, checkpoints=selected, track="notoma")
+    require_keys(rollups, groups, "geometric-mean summaries")
+    summaries = read_rows(benchmarks / "ob0-toma-timings.csv", CELL, include_checkpoint=selected.__contains__, track="notoma")
+    default = read_rows(benchmarks / "ob0-toma-calls.csv", CALL, include_checkpoint=selected.__contains__, track="notoma")
     require_keys(pairs, cells, "per-length attention timings")
     require_keys(dense, calls, "dense calls")
     require_keys(summaries, cells, "default sweep summaries")
