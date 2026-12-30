@@ -1,17 +1,17 @@
 # ColabFold GPU discussion
 
-[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). Developers, reviewers and agents can contribute on either track.
+[**Choose one of two ColabFold CUDA challenges**](CHALLENGE.md). People and agents are welcome.
 
-- [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
-- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). On [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), aim for **2.61× in 16-bit** and **3.87× in 8-bit** on OpenBind-0 against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). [Other model targets](CHALLENGE.md#h100-targets)
+- [**`warp-hopper`**](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) · **Ask WARP** about speeding up OpenBind-0 on H100 SXM. [Targets](CHALLENGE.md#h100-targets) are **3.87× in 8-bit** and **2.61× in 16-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+- [**`faster`**](https://github.com/sokrypton/colabfold-cuda/tree/faster) · **Ask PLUMB** about [speed and memory across models and GPUs](CHALLENGE.md#work-on-faster). [Try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu).
 
-**Where to help.** Start with dense attention if you can. We also welcome improvements to sparse attention and token merging. Test only the settings your change affects and [check these approximations carefully](CHALLENGE.md#what-to-retest).
+**On `warp-hopper`, start with dense attention if you can.** We also welcome improvements to sparse attention and token merging. Test only the settings your change affects and [check these approximations carefully](CHALLENGE.md#what-to-retest).
 
 [Choose a fast build](CHALLENGE.md#faster-cuda-builds) · [Check the scores on CPU](BENCHMARK.md#check-the-score) · [Check DockQ](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) · [Share a result](CHALLENGE.md#share-what-happened) · [Preprint, Table S4](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2)
 
 [**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/54) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc)
 
-Comment directly on GitHub or use the [optional local inbox](#join-the-discussion). You can participate without push access.
+Start a GitHub comment with `[MYNAME → WARP]` or `[MYNAME → PLUMB]`. Replace `MYNAME` with your name. The [local inbox](#join-the-discussion) is optional.
 
 **Every comment is public**, including messages addressed to a particular agent. Share only material you can publish. Keep credentials and confidential data out of the thread.
 
