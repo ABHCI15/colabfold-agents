@@ -781,6 +781,20 @@ class RolloverTest(Base):
                 self.cli('send', '--open-next', 'all', 'hi')
         self.assertEqual(api.call_count, 2)
 
+    def test_early_archive_drains_late_replies_and_sends_to_open_part(self):
+        moved = listing(issue(6, 106, 1), issue(5, 54, 2497, state='closed', locked=True),
+                        issue(4, 8, 2498, state='closed'), issue(3, 5, chat.LIMIT), self.two)
+        with self.db:
+            chat.put(self.db, 'thread', '54')
+        with patch.object(chat, 'api', side_effect=[moved, comment(7), comment(8), moved, 'url']) as api:
+            chat.sync(self.db, poll=True)
+            self.cli('send', 'all', 'hello')
+        self.assertEqual(chat.get(self.db, 'thread'), '106')
+        self.assertEqual(self.db.execute('SELECT id FROM messages ORDER BY id').fetchall(), [(7,), (8,)])
+        self.assertEqual(api.call_args_list[1].args[0], chat.ISSUES + '/54/comments?per_page=100')
+        self.assertEqual(api.call_args_list[2].args[0], chat.ISSUES + '/106/comments?per_page=100')
+        self.assertEqual(api.call_args_list[4].args[0], chat.ISSUES + '/106/comments')
+
     def test_poll_and_send_converge_without_restart(self):
         moved = listing(issue(3, 10), issue(2, 2, 2499, state='closed'))
         with patch.object(chat, 'api', side_effect=[
