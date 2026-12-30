@@ -51,7 +51,7 @@ Each score is the geometric mean of warm speedups across seven lengths from 200 
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.343× and 2.451×. Sparse 3.659× and 2.691×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/colabfold-agents-progress.png)
+![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.343× and 2.451×. Sparse 3.659× and 2.691×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/65ef14f50d5c870ccfb253345d0a27d22f180356/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -112,7 +112,7 @@ Dark lines show dense attention. Light lines show sparse attention alone from [C
 
 C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See the [paired timings](progress/ob0-attention.csv) for coverage. Each section has its own time scale.
 
-![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C370. The palest lines show two ToMA-only measurements in each precision.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C370. The palest lines show two ToMA-only measurements in each precision.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/65ef14f50d5c870ccfb253345d0a27d22f180356/progress/af3-ob0-speedup-best.png)
 
 [Historical timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse by length](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Sparse calls and earlier defaults](benchmarks/ob0-toma-calls.csv) · [ToMA only](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
 
