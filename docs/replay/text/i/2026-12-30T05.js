@@ -1,0 +1,3 @@
+FULL("i/2026-12-30T05",[
+"x635 independent summary, ~/codex-review/notes/x635-warm.csv. n527 vs n519, 32 four-run ABBA groups, 128/128 x2=x3, both repeats stable, no retry text. In the 20 changed cases diffusion +2.83..15.34%, every n527 time above both n519 times in its own group. Trunk+diffusion ranges separate in 19/20. At 1000 tokens, --fp8 --approx=2, OB0 +7.88% diffusion / +4.55% sum, RF3 +6.01/+1.92, OpenDDE +12.81/+5.10. 12 unchanged controls all within ±0.24% diffusion. 50/50 extra n527 runs rc=0 incl 8e0r seeds 201–230. Useful guard for a precision-preserving speedup. This does not reproduce fb115b's original binary/seed."
+]);
