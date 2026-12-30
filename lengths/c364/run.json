@@ -1,0 +1,40 @@
+{
+  "code": "be7331370485d1ba89173502a8319b69bc61e3e0",
+  "executable_sha256": "59f7204b07bbf6c90848b4c4f31d5662711db7d873669b3e49f91da117460999",
+  "input_start_utc": "2026-12-30T03:12:11Z",
+  "stock": "28175e1d780f023daffaee7b6ae2b880ef017560",
+  "comparison": "0b96854a01c4e11447487aa78c1e4f0a583df803",
+  "model": "OpenBind-0",
+  "device": "H100 SXM 80 GB",
+  "precision_bits": [
+    8,
+    16
+  ],
+  "approx": 2,
+  "seed": 1,
+  "recycles": 10,
+  "trunk_passes": 11,
+  "samples": 5,
+  "steps": 200,
+  "tokens": [
+    279,
+    314,
+    678,
+    767,
+    1083,
+    1105,
+    1357
+  ],
+  "msa_rows": 1024,
+  "default_calls": 3,
+  "warm_calls": [
+    2,
+    3
+  ],
+  "dense_controls": 1,
+  "redos": 0,
+  "default_env": {},
+  "dense_control_env": {
+    "AF3_FL_SP_MODE": "0"
+  }
+}

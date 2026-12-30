@@ -1,0 +1,5 @@
+device,build,source,input,bits,tokens,seed,recycles,samples,steps,call,trunk_ms,diffusion_ms,confidence_ms,total_ms,peak_card_MiB
+GH200,c1441,w1249,repeated,8,2048,1,10,5,200,2,9820.7,2019.3,359.5,12201.8,21633
+GH200,c1441,w1249,repeated,8,2049,1,10,5,200,2,23269.1,2281.8,852.8,26405.9,20952
+GH200,c1441,w1249,repeated,16,2048,1,10,5,200,2,13901.4,2431.1,471.4,16806.2,25606
+GH200,c1441,w1249,repeated,16,2049,1,10,5,200,2,25661.6,2595.0,871.6,29130.5,20818

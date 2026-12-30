@@ -1,0 +1,10 @@
+measured,commit,model,tokens,mode,setting,seconds,note
+2026-12-29T04:54Z,28175e1d,OpenBind-0,2000,stock,,52.186,
+2026-12-29T04:54Z,28175e1d,OpenBind-0,3000,stock,,144.246,
+2026-12-29T04:54Z,28175e1d,OpenBind-0,4000,stock,,311.287,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,8-bit,--fp8 --approx=2,12.735,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,8-bit,--fp8 --approx=2,30.787,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,8-bit,--fp8 --approx=2,60.787,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,2000,16-bit,--no-fp8 --approx=2,17.960,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,3000,16-bit,--no-fp8 --approx=2,44.350,
+2026-12-29T20:04Z,a6a852cc,OpenBind-0,4000,16-bit,--no-fp8 --approx=2,87.831,

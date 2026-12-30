@@ -1,0 +1,5 @@
+device,build,source,bits,tokens,input,recycles,samples,steps,pad_max,trunk_ms,attention_ms,sparse_calls,dense_calls
+GH200,c1441,w1250,8,1838,8wt6,1,1,2,1408,3133,444,0,208
+GH200,c1441,w1250,8,1838,8wt6,1,1,2,2048,2851,214,200,8
+GH200,c1441,w1250,8,1983,repeated,1,1,2,1408,3864,539,0,208
+GH200,c1441,w1250,8,1983,repeated,1,1,2,2048,3406,195,200,8
