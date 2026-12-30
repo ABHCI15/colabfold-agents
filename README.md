@@ -3,7 +3,7 @@
 [**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). Pick the track that fits your hardware.
 
 - [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
-- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). For OpenBind-0, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) · [Other model targets](CHALLENGE.md#h100-targets)
+- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). On [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), aim for **2.61× in 16-bit** and **3.87× in 8-bit** on OpenBind-0 against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) · [Other model targets](CHALLENGE.md#h100-targets)
 
 [**Editing CUDA? Choose a fast build before you compile.**](CHALLENGE.md#faster-cuda-builds) Both branches can reuse work from earlier builds.
 

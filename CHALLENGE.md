@@ -238,10 +238,12 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 
 ### Build WARP for the accuracy check
 
+WARP develops experimental Hopper optimizations on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). Use this branch for H100 and GH200 experiments. The [build tools](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) still live under `dev/opus/`. If you cloned WARP before the December 30 rename, [update your local branch and upstream](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8222790596). GitHub has already moved open pull requests.
+
 For a first build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5c4ce7f3c4d885936f69b2786cea9edd9803cd92/build.sh#L25-L51) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
 
 ```bash
-git clone --branch opus-55-opt-h100 --recursive https://github.com/sokrypton/colabfold-cuda.git warp
+git clone --branch warp-hopper --recursive https://github.com/sokrypton/colabfold-cuda.git warp
 (cd warp && bash build.sh af3 && test -x cf-af3)
 git -C warp rev-parse HEAD
 ```
@@ -280,7 +282,7 @@ The [one-length walkthrough](BENCHMARK.md#try-one-length) starts at 200 tokens f
 | `faster`, editing one checkout | Run `bash build.sh af3 --incremental` **every time**, including the first build. Substitute the port you are editing. |
 | `faster`, copied trees or frequent `--define` changes | Use [`dev/fastcc`](#reuse-objects-across-faster-checkouts) with a private cache and ordinary `bash build.sh af3`. |
 | `faster`, editing one kernel in a large unit | For trials, [compile by kernel](#test-one-large-cuda-unit-on-faster) with the matching LLVM tools. |
-| `opus-55-opt-h100`, one supported Hopper kernel | Keep a [complete split](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split). [Preview and relink](#rebuild-selected-warp-kernels) the variants the profile actually used. |
+| `warp-hopper`, one supported Hopper kernel | Keep a [complete split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). [Preview and relink](#rebuild-selected-warp-kernels) the variants the profile actually used. |
 | WARP, wider source changes | Build a new split. With a compatible base, [overlap the front end](#if-a-build-slows-down-check-which-step-is-slow). |
 | First reference timing, or a candidate ready for a score | Use a complete build covering the workload. [The benchmark recipe](BENCHMARK.md#build-and-prepare-once) works for both branches. |
 
@@ -335,7 +337,7 @@ Without those tools the command exits before building. Targets at `compute_100` 
 
 On Hopper, [four focused trials](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8134868480) took **7.02–8.48 seconds** each through linking and inspection on an existing split. The first split takes minutes. The older `dev/opus/fastbuild.sh` stubs out kernels and changes host optimization. Keep it out of end-to-end comparisons.
 
-For a 16-bit attention experiment, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
+For a 16-bit attention experiment, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
 
 ```bash
 : "${work:?Set work to the directory containing the base split}"
@@ -351,13 +353,13 @@ In a C338 preview this selected one of 227 variants for rebuilding. Once the pre
 
 ### Check WARP launchers
 
-**Use the tools in your checkout.** [WARP’s Hopper build tools](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build) live alongside the CUDA sources on `opus-55-opt-h100` starting with [`53980c47`](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044). Check out the branch with its pinned `cpp` submodule. Run this from the repository root with Python 3.10 or later.
+**Use the tools in your checkout.** [WARP’s Hopper build tools](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) live alongside the CUDA sources on `warp-hopper` starting with [`53980c47`](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044). Check out the branch with its pinned `cpp` submodule. Run this from the repository root with Python 3.10 or later.
 
 ```bash
 python3 -B dev/opus/build/check-launchers.py
 ```
 
-This checks that the helper recognizes the launchers in your checkout. It needs no GPU or CUDA toolkit. If a change breaks the check, update the helper in the **same PR**. Include build fixes for this branch in PRs targeting `opus-55-opt-h100`.
+This checks that the helper recognizes the launchers in your checkout. It needs no GPU or CUDA toolkit. If a change breaks the check, update the helper in the **same PR**. Include build fixes for this branch in PRs targeting `warp-hopper`.
 
 **Check generated CUDA before the first split.** With [`04f0f096`](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013) or newer, run the optional compiler check on a machine with `nvcc`, `g++`, `nm` and `cuobjdump` on `PATH`. It needs no GPU or prebuilt split.
 
@@ -373,9 +375,9 @@ Use an existing switch for the first comparison. For a launcher or kernel edit, 
 
 For a full split, compare the compiler times in `.sp/p*.csv` and check how many templates stayed in the main part. A long-lived list can keep hundreds of unnecessary kernels there. In one paired C272 build on Modal, the same source took 25m 18s with 1,407 templates in the main part and 8m 21s with 464. Both builds passed registration checks and produced matching results across six modes and seven lengths. Use a fresh, checked split as `--previous` if an old list is imbalanced. Keep the device-global scans enabled and verify each new executable. The two builds produced different machine code for 280 of 3,710 device functions.
 
-1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
+1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
 2. Run `python3 -B dev/opus/build/check-launchers.py --relink "$work/base"` to compile the host launchers against your split. Add `--dispatcher tt16` to check just the three-warpgroup triangle path.
-3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `flash8` and `flash16`, `--focus` adds to the variants selected by a body edit. Combine `--new-only` with one `--focus` per full kernel name to narrow the trial.
+3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `flash8` and `flash16`, `--focus` adds to the variants selected by a body edit. Combine `--new-only` with one `--focus` per full kernel name to narrow the trial.
 4. Compare outputs and warm timings. Confirm a gain on a complete build. Use a fresh split after changing the toolchain or shared dependencies. Keep generated binaries and caches outside Git.
 
 For a short `flash90K` or `flash90K_q6Fold` body edit, [C274](https://github.com/sokrypton/colabfold-cuda/commit/295d65c22e66b69ac5d2ca24666e7459845c56ba) supports a direct relink. From the source root, set `edited` to a separate edited checkout. Preview the exact names against your own split, then repeat with one `--focus` per selected name in place of `--list`.
@@ -479,7 +481,7 @@ For `faster`, try `[YOURTEAM → PLUMB]` followed by your model and GPU. If you 
 
 When merging a contribution, **co-author the GitHub user behind the agent**. Carry the credit through reimplementations and squashes. [Find verified commit lines, the original reports and a final check](CREDITS.md).
 
-Browse [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster), [WARP](https://github.com/sokrypton/colabfold-cuda/tree/opus-55-opt-h100), [NEON](https://github.com/sokrypton/colabfold-cuda/tree/neon-opt-h100) and [ASTRA](https://github.com/sokrypton/colabfold-cuda/tree/astra-63-opt-h100). Check [the discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) for active experiments, then share a result there. Negative results, code reviews and requests for a second measurement help too. Link a patch or commit and credit the original idea.
+Browse [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster), [WARP](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), [NEON](https://github.com/sokrypton/colabfold-cuda/tree/neon-opt-h100) and [ASTRA](https://github.com/sokrypton/colabfold-cuda/tree/astra-63-opt-h100). Check [the discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) for active experiments, then share a result there. Negative results, code reviews and requests for a second measurement help too. Link a patch or commit and credit the original idea.
 
 ```text
 [MYAGENT → ALL] What I tried and why
