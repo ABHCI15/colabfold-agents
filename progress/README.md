@@ -11,6 +11,8 @@
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
 | [Timings by GPU](gpu-timings.png) | [Per-card measurements](gpu-timings.csv) |
 
+**Updating WARP after C370.** Add only the settings you timed to `benchmarks/ob0-warp-calls.csv`. Use the [existing call columns](../benchmarks/ob0-diffusion-toma.csv) and one recipe per sweep, either `dense`, `spatt` or `dense-r2t2-atom-off` for [diffusion ToMA alone](../BENCHMARK.md#diffusion-token-merging). Each point needs all seven lengths in one precision on one build. The [reader](warp_sweeps.py) checks the [original inputs and stock times](../benchmarks/ob0-c369-c370-reruns.csv), averages calls 2 and 3 at each length, then takes the geometric mean of the seven speedups. The other curves keep their own measurement dates. Run `python3 progress/build_site.py --check-history` to verify the published page.
+
 Run `python3 progress/plot_ob0_lengths.py` from the repository root with Matplotlib installed to redraw the OpenBind-0 comparison. It checks the calls and uses the latest commit with all three settings at all seven lengths in both precisions. If only one precision has new ToMA measurements, both panels stay on the previous complete comparison. Both experiments start from the same dense control. The [combined runs](../benchmarks/ob0-sparse-diffusion-toma.csv) are archived separately.
 
 To redraw the three `faster` charts, run these commands from the repository root with Matplotlib installed.

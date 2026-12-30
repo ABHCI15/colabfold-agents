@@ -273,25 +273,15 @@ function time() {
       }
       path(earlier.concat(dense), "dense attention", .89);
     } else path(r, "", .55);
-    // The first ToMA sweep starts at its measured dense parent. Later gaps break the line.
-    const merged = new Map((D.warp_toma || []).filter(q => q.precision === p).map(q => [q.name, q]));
-    let segment = [];
-    function flush() {
-      if (segment.length > 1) tomaLines.push({pts: segment, color: COLOR[p], faint: true, bare: true, opacity: .30});
-      segment = [];
-    }
-    for (const [i, q] of r.entries()) {
-      const m = merged.get(q.name);
-      // This point is a line anchor only. The dense series owns its tooltip and value.
-      if (m && q.name === "C369" && r[i - 1]?.name === "C368") {
-        const parent = dense.find(v => v.name === "C368");
-        if (parent) segment.push([T(parent), parent.speedup]);
-      }
-      if (m) segment.push([T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
-      else flush();
-    }
-    flush();
-    x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T));
+    // Connect actual ToMA timings even when no sparse run exists at the same commit.
+    const merged = (D.warp_toma || []).filter(q => q.precision === p);
+    const pts = merged.map(m => [T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
+    // Only the dense series owns the tooltip and value at the C368 branch point.
+    const parent = dense.find(v => v.name === "C368");
+    if (merged[0]?.name === "C369" && parent) pts.unshift([T(parent), parent.speedup]);
+    if (pts.length > 1) tomaLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .30});
+    const times = [...r, ...dense, ...merged].map(T);
+    x[0] = Math.min(x[0], ...times); x[1] = Math.max(x[1], ...times);
   }
   // Paint dense last so neither experimental curve hides its reference.
   series.push(...tomaLines, ...sparseLines, ...denseLines);
@@ -320,6 +310,9 @@ function time() {
       }).filter(Boolean);
       const href = "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/ob0-diffusion-toma.csv";
       k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), h("a", {href}, "WARP · lightest lines · ToMA only from C369 · " + labels.join(" · "))]);
+    }
+    if ([D.warp, D.warp_dense, D.warp_toma].some(rows => rows?.some(q => /^C\d+$/.test(q.name) && Number(q.name.slice(1)) > 370))) {
+      k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/ob0-warp-calls.csv"}, "WARP · timings after C370 · each line connects measured commits")]);
     }
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);
