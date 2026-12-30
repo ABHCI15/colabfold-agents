@@ -688,6 +688,7 @@ Scoring the second and third calls separately gives 3.64097× and 3.64065× in 8
 - **Rollback.** Setting `AF3_TOK_SP=0 AF3_I8_TRIM=2 AF3_TRUNK_COARSE_I8=2` reproduced C364 outputs at all five affected lengths on the sparse path. In both precisions a 1,000-token job between two copies of 8wt6 matched the isolated result, and both copies agreed.
 - **Scope.** In a [targeted 8v52 comparison](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8208719581), disabling both trims improved mean DockQ from 0.6004 to 0.6820 across 16 seeds. The separate [early token attention test](https://github.com/sokrypton/colabfold-cuda/pull/1351#issuecomment-8206263028) averaged −0.0052 [−0.0132, +0.0033] across 32 targets and six seeds. These tests isolate individual changes. The larger [comparison against stock](benchmarks/openbind0-dockq.md) still covers C352.
 - **Antibody–antigen panel.** Across [14 targets](benchmarks/openbind0-dockq.md#c365-antibody-panel) the 8-bit sparse setting lost 0.0083 mean DockQ against dense. Sparse minus dense was −0.0234 [−0.0360, −0.0137] on the six longer inputs. This check includes all samples and both trunk and diffusion attention.
+- **Larger panel.** The [combined 8-bit comparison](benchmarks/openbind0-dockq.md#c365-follow-up-on-28-targets) covers 28 distinct targets, including the 14 above. Sparse minus dense was −0.0080 [−0.0276, +0.0050]. The alternative sparse threshold and floor changed the mean by +0.0007 [−0.0056, +0.0057]. Only one target exceeded 1,400 tokens.
 
 ### Dense and sparse attention
 

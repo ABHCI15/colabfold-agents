@@ -2,7 +2,7 @@
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel)
+[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -111,6 +111,25 @@ On the longer targets, 83 of 225 interface scores reached 0.23 at level 0. Dense
 Claude ran OpenBind-0 on a GH200 for these antibody–antigen complexes with ten recycles, 200 diffusion steps, seeds 601–605 and all five samples per seed. Both [C365](https://github.com/sokrypton/colabfold-cuda/commit/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7) columns use 8-bit level 2. Dense sets `AF3_FL_SP_MODE=0`, which also [disables sparse token attention in diffusion](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12668-L12677). The level 0 reference uses [C363 settings](https://github.com/sokrypton/colabfold-cuda/commit/502121e153ccca33edeb9f4dd499afbe524ee9a2). The CSV also includes earlier C363 level 2 checks. The `own65_95` column retains each row’s own tile with a floor of 65 and threshold of 95.
 
 We averaged all 25 scores per interface and weighted interfaces equally. For each interval we resampled whole targets with replacement, keeping their interfaces, samples and seeds together across settings. For the two size groups we enumerated all 8⁸ and 6⁶ draws respectively. For all 14 targets we used 100,000 draws with NumPy’s `default_rng(0)`. The 2.5th and 97.5th percentiles give the bounds. The [stock comparison](#change-from-december-8-stock) uses the top-ranked sample and a broader set of targets.
+
+## C365 follow-up on 28 targets
+
+[Longer inputs](ob0-dockq-c365-large.csv) · [Antibody inputs](ob0-dockq-c365-antibody.csv) · [Per-target results](ob0-dockq-c365-large-targets.csv) · [Paired differences and 95% intervals](ob0-dockq-c365-large-summary.csv)
+
+**Across 52 interfaces, sparse attention lowered mean DockQ by 0.0080 relative to dense.** The 95% interval includes both zero and losses larger than 0.02. The sparse result was 0.0248 below the 8-bit level 0 control [−0.0495, +0.0009]. These checks use all five samples. A separate [comparison with December 8 stock](#change-from-december-8-stock) uses the top-ranked sample.
+
+| 8-bit panel | Targets | Interfaces | Level 0 | C365 dense | C365 sparse | Alternate sparse | Sparse minus dense, 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 775–1,860 model tokens | 20 | 40 | 0.3310 | 0.3102 | 0.3001 | 0.3004 | −0.0101 [−0.0380, +0.0071] |
+| Antibody–antigen | 14 | 21 | 0.3381 | 0.3281 | 0.3198 | 0.3220 | −0.0083 [−0.0183, +0.0009] |
+| Present in both panels, all 11 seeds | 6 | 9 | 0.2180 | 0.2002 | 0.1835 | 0.1851 | −0.0167 [−0.0339, +0.0023] |
+| Combined, counting each interface once | 28 | 52 | 0.3532 | 0.3363 | 0.3283 | 0.3290 | −0.0080 [−0.0276, +0.0050] |
+
+The combined means are higher than either panel mean because six lower-scoring targets appear in both panels. We pooled their scores before averaging. The first panel used seeds 401–406, the antibody panel 601–605. Each of the four settings has 1,725 scores. Both sparse settings retain the row’s own tile. Increasing the floor from 65 to 70 while lowering the threshold from 95 to 75 changed mean DockQ by +0.0007 [−0.0056, +0.0057] overall.
+
+The choice of metric matters. On 8iqa all 30 samples cleared 0.23 in both dense and sparse, yet the mean fell from 0.8827 to 0.5753. Excluding that target changes the combined sparse difference from −0.0080 to −0.0021. Giving each target equal weight instead of each interface changes it to −0.0164 with all targets included. The two panels differ in composition and only one input exceeds 1,400 tokens. The results do not establish how accuracy varies with length.
+
+Claude ran the GH200 checks with ten recycles and 200 diffusion steps. The three C365 settings use approximation level 2 without token merging. The length column uses `model_tokens` from the [FoldBench manifest](https://github.com/sokrypton/colabfold-agents-foldbench/blob/385b108b85db63532d2c9ba74b0a484df6f86cf7/manifest.csv), including tokens for modified residues. We used the [antibody panel resampling method](#c365-antibody-panel), enumerating all 46,656 draws for six targets and drawing 100,000 samples for each larger group. The summary also reports the fraction of scores reaching 0.23, equal-target weighting and the range after leaving out one target at a time.
 
 ## Experimental token merging
 
