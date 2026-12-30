@@ -51,18 +51,18 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We measured [C371](https://github.com/sokrypton/colabfold-cuda/commit/f06a01493540296084e20d52d2d0790c0308da89) in 8-bit and [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) in 16-bit on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+We measured [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095) in 8-bit and [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) in 16-bit on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
-| OpenBind-0 | 8-bit · C371 | 16-bit · C370 |
+| OpenBind-0 | 8-bit · C372 | 16-bit · C370 |
 |---|---:|---:|
-| Dense | 3.338× | 2.452× |
-| Sparse attention only (`--spatt`) | 3.651× | **2.688×** |
-| Diffusion token merging only (`--toma`) | 3.400× | 2.509× |
+| Dense | 3.345× | 2.452× |
+| Sparse attention only (`--spatt`) | 3.657× | **2.688×** |
+| Diffusion token merging only (`--toma`) | 3.406× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
-All three configurations used level 2, ten recycles, five samples and 200 steps. The [C371 timings](benchmarks/ob0-warp-calls.csv) cover only the three affected 8-bit settings. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
+All three configurations used level 2, ten recycles, five samples and 200 steps. The [C371 and C372 timings](benchmarks/ob0-warp-calls.csv) cover only the three affected 8-bit settings. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
 
 [Timings by length](BENCHMARK.md#diffusion-token-merging) · [Reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](#what-to-retest)
 
