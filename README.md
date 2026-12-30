@@ -78,7 +78,7 @@ A [separate C357 check](benchmarks/ob0-dockq-c357-summary.csv) compared the stan
 
 ![Speedup of the faster branch on ten models in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. ESMFold2-Fast is ahead of the paper in both modes, and Boltz-2 in 8-bit. Every other figure the paper gives is ahead of ours.](progress/faster-all-models.png)
 
-Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) branch against December 8 stock, and the dark marks show the [preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). Each bar uses the fastest setting we measured for that model and precision. Pale bars are settings whose accuracy is still below our limit: the 95% interval of the change in mean DockQ, against our 16-bit default on FoldBench, must stay above -0.02. Hatched bars have not been scored for accuracy yet. Mol-1's 16-bit setting missed the limit on December 24 (-0.012, interval -0.028 to -0.001). The current code, scored again on two seeds, passes (+0.004, -0.003 to +0.012). For Boltz-2 and Chai-1 the paper reuses its 16-bit version in the 8-bit column (†).
+Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) branch against December 8 stock, and the dark marks show the [preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). Each bar uses the fastest setting we measured for that model and precision, with dense attention: neither `--spatt` nor `--toma`. Pale bars are settings whose accuracy is still below our limit: the 95% interval of the change in mean DockQ, against our 16-bit default on FoldBench, must stay above -0.02. Hatched bars have not been scored for accuracy yet. Mol-1's 16-bit setting missed the limit on December 24 (-0.012, interval -0.028 to -0.001). The current code, scored again on two seeds, passes (+0.004, -0.003 to +0.012). For Boltz-2 and Chai-1 the paper reuses its 16-bit version in the 8-bit column (†).
 
 [Download the plotted values](progress/faster-all-models.csv), with the commit, setting and accuracy result of each bar. The ESMFold2 models compare against an estimated five-sample time for stock, which folds one sample. We redraw the chart with [`plot_all_models.py`](progress/plot_all_models.py) each time a new `faster` is timed on every model.
 
@@ -86,13 +86,13 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 ![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 28, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
 
-The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
+The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. Builds that skipped attention keys are left out, and stay in the CSV marked `sparse`. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
 ### Long inputs
 
 ![Seconds for one prediction of OpenBind-0, Boltz-2 and RosettaFold3 at 2,000, 3,000 and 4,000 tokens on one H100 SXM. At 3,000 tokens OpenBind-0 takes 144 s with stock, 44 s in 16-bit and 31 s in 8-bit. Boltz-2 takes 194 s, 72 s and 46 s. RosettaFold3 takes 144 s, 51 s and 32 s.](progress/long-inputs.png)
 
-Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. RosettaFold3 runs 50 diffusion steps, the others 200. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
+Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. RosettaFold3 runs 50 diffusion steps, the others 200. `faster` uses dense attention here as well. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
 
 ### Every card
 
