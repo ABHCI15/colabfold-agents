@@ -25,15 +25,15 @@ def group(records, **params):
     return [r for r in records if all(r[k] == str(v) for k, v in params.items())]
 
 
-def calls(records, repeats):
+def calls(records, repeats, warm_flags=None):
     by_run = {}
     for row in records:
         run = by_run.setdefault(row.get("process", "1"), {})
         c = int(row["call"])
         assert c not in run and float(row["total_ms"]) > 0
         run[c] = float(row["total_ms"])
-        if "warm" in row:
-            assert int(row["warm"]) == int(c in (2, 3))
+        if warm_flags is not None:
+            assert row["warm"] == warm_flags[int(c in (2, 3))]
     assert len(by_run) == repeats
     assert all(set(vals) == {1, 2, 3} for vals in by_run.values())
     return [fmean(v[i] for v in by_run.values()) for i in (1, 2, 3)]
@@ -133,6 +133,12 @@ def main():
     refs = read("reference-calls", 168)
     files = read("output-digests", 1064)
     dense = read("benchmark-attention", 14)
+    dense_log = ROOT.parent.parent / "benchmarks" / "ob0-dense-calls.csv"
+    controls = None
+    if dense_log.is_file():
+        with dense_log.open(newline="") as f:
+            controls = group(csv.DictReader(f), commit="C364")
+        assert len(controls) == 42
     trends = read("trends", 14)
     summary = read("summary", 4)
     jobs = {}
@@ -159,6 +165,20 @@ def main():
                     changed = int(ctrl["output_files_changed"])
                     check(ctrl["sparse_ms"], row["c364_ms"])
                     check(ctrl["stock_ms"], stock)
+                    baseline = float(ctrl["dense_ms"])
+                    assert 0 < baseline < math.inf
+                    saved = baseline - float(ctrl["sparse_ms"])
+                    check(ctrl["saved_ms"], saved)
+                    check(ctrl["time_saved_pct"], 100 * saved / baseline)
+                    if controls is not None:
+                        run = group(controls, tokens=n, precision_bits=b)
+                        for v in run:
+                            assert v["sha"] == RUN["code"] and v["job_sha256"] == sha
+                            assert v["binary_sha256"] == RUN["executable_sha256"]
+                            assert (v["attention"], v["af3_fl_sp_mode"]) == ("dense", "0")
+                            assert (v["token_merging"], v["level"]) == ("off", "2")
+                            check(v["stock_ms"], stock)
+                        check(baseline, fmean(calls(run, 1, ("no", "yes"))[1:]))
                     src[n] = row
                 else:
                     actual = group(extra, tokens=n, bits=b)
@@ -166,7 +186,7 @@ def main():
                     cmp, = group(trends, tokens=n, precision_bits=b)
                     trend(row, src, cmp)
                 assert len({digest(z, "log_sha256") for z in actual}) == 1
-                cold, x, y = calls(actual, 1)
+                cold, x, y = calls(actual, 1, ("0", "1"))
                 for key, v in zip(("first_ms", "warm2_ms", "warm3_ms"), (cold, x, y)):
                     check(row[key], v)
                 elapsed = (x+y)/2
