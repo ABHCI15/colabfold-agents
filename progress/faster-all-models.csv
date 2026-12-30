@@ -245,3 +245,7 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-30,58750fd2,Boltz-2,8-bit,--fp8 --approx=2,2.70,2.53,200-1400,pass,16-bit version reused
 2026-12-30,58750fd2,RosettaFold3,16-bit,--no-fp8 --approx=2,2.28,2.84,200-1400,pass,
 2026-12-30,58750fd2,RosettaFold3,8-bit,--fp8 --approx=2,3.01,3.37,200-1400,pass,
+2026-12-30,1814b71a,OpenBind-0,16-bit,--no-fp8 --approx=2,2.32,2.46,200-1400,pass,
+2026-12-30,1814b71a,OpenBind-0,8-bit,--fp8 --approx=2,2.98,3.25,200-1400,pass,
+2026-12-30,1814b71a,Mol-1,16-bit,--no-fp8 --approx=2,2.34,3.42,200-1400,pass,
+2026-12-30,1814b71a,Mol-1,8-bit,--fp8 --approx=2,3.30,5.05,200-1400,pass,
