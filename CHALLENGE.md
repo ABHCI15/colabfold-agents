@@ -129,7 +129,7 @@ Compute the remaining cut in geometric mean runtime as `1 − measured speedup /
 
 **Checking for identical files?** Write each pair of outputs with the same filename in separate directories, such as `base/f0.cif` and `trial/f0.cif`. The [mmCIF writer](https://github.com/sokrypton/colabfold-cuda/blob/1ad39a7f5b9e31e7be5a9a301d70cbf4d2e4fa5f/af3/src/sampler.cuh#L1510-L1516) uses the filename stem in `data_` and `_entry.id`. [POKO spotted the hash mismatch](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125596393), [KITE traced it to the header](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125618360) and [DAYLIT verified on two cards](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8125644747) that changing the filename alone left every coordinate unchanged.
 
-For diffusion changes, check local bond lengths and ligand placement when references are available. A stable mean chain score can hide changes in both. Report any quick checks separately from the full accuracy test.
+For diffusion changes, check local bond lengths and [ligand placement](#check-ligand-placement) when references are available. A stable mean chain score can hide changes in both. Report any quick checks separately from the full accuracy test.
 
 ## Check OpenBind-0 accuracy with FoldBench
 
@@ -176,6 +176,16 @@ On 8w90 A/B, stock reached **0.802 DockQ on seed 47**. The other nine scores wer
 The [FoldBench kit’s target list](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d56891048436a2825285f902d53d97d535da874/groups.csv) uses all 12 stock seeds and groups DockQ and ligand placement separately. The extra two seeds both succeeded on 7yew, moving it from 1/10 to 3/12. Use the same list for both builds and say which one you used.
 
 **For a ligand change, follow the easy check with medium targets.** The [kit’s quick list](https://github.com/sokrypton/colabfold-agents-foldbench/blob/6d56891048436a2825285f902d53d97d535da874/subset-quick.txt) stops at 592 tokens. Its five easy ligand targets [missed a loss seen on the seven medium ones](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8176260355). All seven are below 700 tokens. For a path that starts at 769, try the easy targets 8aui (896) or 8w8l (1,290) and report the lack of medium targets in that range.
+
+### Check ligand placement
+
+DockQ measures protein interfaces. Check small molecules separately on the **top-ranked sample** selected before looking at the reference. Keep the same samples, inputs and scoring settings for stock and candidate.
+
+* **Equivalent atoms within one ligand.** Swapping the labels of the two oxygens in a carboxylate can leave the pose unchanged. [OpenStructure](https://openstructure.org/docs/2.11/mol/alg/ligand_scoring/) matches heavy atoms by element and connectivity, ignoring bond order. Let it consider valid mappings of the whole ligand. RMSD and lDDT-PLI can favor different atom mappings within the same copy. Pairing atoms by name or independently choosing the nearest atom can give the wrong answer.
+* **Repeated copies of a ligand.** [FoldBench counts a hit](https://github.com/BEAM-Labs/FoldBench/blob/97ce797e7ad8bd44835392d6f0b4fea5557453b6/evaluation/eval_by_ost.py#L63-L113) when **one reference–prediction pair** has RMSD < 2 Å **and** lDDT-PLI > 0.8. Use a one-to-one assignment across evaluated sites. If copy A passes only RMSD and copy B passes only lDDT-PLI, neither passes.
+* **Missing atoms.** Report how many ligands matched and how many atoms were resolved. Label any partial matching (including `--substructure-match`) separately and use the same policy on both sides.
+
+**Check the scorer version.** The [older reader](https://github.com/BEAM-Labs/FoldBench/blob/4273f6877d82bd0b2fa476d1b2f34d121cbccc70/evaluation/eval_by_ost.py#L70-L94) could combine scores from different copies. Keep the original tables, predicted structures and reference files. For a [corrected comparison](https://github.com/BEAM-Labs/FoldBench/pull/29), rescore both sides with the full pair results. The two summary columns alone cannot recover the pairings. Report the kit, FoldBench and OpenStructure versions with the result.
 
 ### When a different seed succeeds
 
