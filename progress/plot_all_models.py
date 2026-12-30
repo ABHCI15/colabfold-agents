@@ -58,11 +58,11 @@ fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13,
                     Patch(color="#6b7a8a", label="Ours, fastest measured setting"), Patch(color="#c9d1d9", label="Ours, accuracy limit not met yet"),
                     Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
            loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
-fig.text(0.5, 0.053, "Sparse pair attention: OpenBind-0, Boltz-2, RosettaFold3 from about 900 tokens (8-bit) and 961 (16-bit); Protenix-2 from 900 (8-bit).", fontsize=10.5, color=SOFT, ha="center")
+fig.text(0.5, 0.053, "Sparse pair attention: OpenBind-0, Boltz-2, RosettaFold3 from about 900 tokens (8-bit) and 961 (16-bit); Protenix-2 from 900 (8-bit); Chai-1 from 961 (16-bit).", fontsize=10.5, color=SOFT, ha="center")
 fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
 old = {}                                                              # (bars another commit measured, by commit: fits one line)
 for r in last.values():
     if r["commit"] != newest["commit"]: old.setdefault(r["commit"], set()).add(r["model"].split(" (")[0])
-if old: fig.text(0.5, 0.010, "Measured on an earlier commit: " + "; ".join(f"{', '.join(sorted(m))} ({c})" for c, m in sorted(old.items(), key=lambda x: -len(x[1]))) + ".",
-                 fontsize=10.5, color=SOFT, ha="center")
+if old: fig.text(0.5, 0.010, "Earlier commits: " + "; ".join(f"{', '.join(sorted(m))} ({c})" for c, m in sorted(old.items(), key=lambda x: -len(x[1]))) + ".",
+                 fontsize=9.5, color=SOFT, ha="center")
 fig.savefig(os.path.join(HERE, "faster-all-models.png"), facecolor="white")
