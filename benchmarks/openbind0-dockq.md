@@ -1,8 +1,8 @@
-# OpenBind-0 DockQ checks for C338–C365
+# OpenBind-0 DockQ checks
 
 [C338–C340 and stock scores](ob0-dockq-c338-c340.csv) · [C341 scores](ob0-dockq-c341.csv) · [C342 and 16-bit scores](ob0-dockq-c342.csv) · [C342 ToMA scores](ob0-dockq-c342-toma.csv) · [C343 ToMA scores](ob0-dockq-c343-toma.csv) · [C345 scores](ob0-dockq-c345.csv) · [C349 scores](ob0-dockq-c349.csv) · [C349 sources by target](ob0-dockq-c349-sources.csv) · [Compare warm times](ob0-toma-comparison.csv) · [Read the criteria](../CHALLENGE.md#how-to-read-the-two-scores) · [C352 scores](ob0-dockq-c352.csv) · [C352 sources by target and precision](ob0-dockq-c352-sources.csv)
 
-[C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
+[Diffusion token merging](#diffusion-token-merging) · [Diffusion comparisons](ob0-diffusion-dockq-summary.csv) · [C357 compared with the same build after disabling sparse attention and row/column fusion](ob0-dockq-c357-summary.csv) · [C365 antibody panel](#c365-antibody-panel) · [C365 follow-up on 28 targets](#c365-follow-up-on-28-targets)
 
 **C352 clears both historical checks in 8-bit. The 16-bit result remains uncertain.** Stock scored 0.52586 on average, compared with 0.52389 in 8-bit and 0.52067 in 16-bit. The 16-bit interval for the change extends to −0.02470, below the −0.02 limit. Out of 792 interface scores, 518 reached 0.23 on stock, 523 on 8-bit and 517 on 16-bit.
 
@@ -28,9 +28,9 @@ At C349, the five interfaces of 8wt6 contribute −0.00787 to the overall 16-bit
 
 ## Change from December 8 stock
 
-![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. C357 uses a separate three-seed comparison against the same build with both features off.](../progress/ob0-dockq-history.png)
+![8-bit first clears the mean DockQ limit at C340. At C342 both main settings clear it. C345 clears the mean DockQ check at both precisions. C349 and C352 clear the limit in 8-bit. Both 16-bit intervals cross the limit. The middle panel isolates diffusion token merging with both runs using all diffusion keys. Later attention checks have separate controls.](../progress/ob0-dockq-history.png)
 
-[Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The chart shows the main settings only. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
+[Download the means, paired changes and 95% intervals](ob0-dockq-history.csv). The top panel shows the unmerged settings through C352. The CSV also preserves historical experiments. The labels identify the corresponding speed settings. Asterisks mark C349 and C352. Both combine new runs and earlier predictions for unchanged inputs. C343 made no arithmetic change without merging, so the chart does not repeat the main scores.
 
 The intervals below are paired 95% confidence intervals. A positive change favors the candidate. Each row compares the same 132 interfaces across 85 targets. All rows use seeds 50–55.
 
@@ -57,7 +57,7 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 ## Attention settings on affected targets
 
-The middle panel compares **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0176 in 8-bit and +0.0109 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. See the [combined result against stock](#change-from-december-8-stock) above.
+The first six rows of the lower panel compare **each selector with dense attention** on the same inputs and seeds. The C345 guard and mask reuse changed mean DockQ by **+0.0176 in 8-bit and +0.0109 in 16-bit**. Both intervals include zero. These tests isolate attention and exclude both diffusion changes. See the [combined result against stock](#change-from-december-8-stock) above.
 
 [Top-ranked samples and interface scores](ob0-attention-screen.csv) · [Paired differences and 95% intervals](ob0-attention-changes.csv) · [Chain coverage](openbind0-chain-coverage.md)
 
@@ -131,11 +131,31 @@ The choice of metric matters. On 8iqa all 30 samples cleared 0.23 in both dense 
 
 Claude ran the GH200 checks with ten recycles and 200 diffusion steps. The three C365 settings use approximation level 2 without token merging. The 20-target runs use one C365 build for all four settings. The 14-target runs use the same C365 build at level 2 and the earlier C363 build at level 0. The two level 0 builds have not been checked for identical outputs. All sparse versus dense comparisons use the same build. The length column uses `model_tokens` from the [FoldBench manifest](https://github.com/sokrypton/colabfold-agents-foldbench/blob/385b108b85db63532d2c9ba74b0a484df6f86cf7/manifest.csv), including tokens for modified residues. We used the [antibody panel resampling method](#c365-antibody-panel), enumerating all 46,656 draws for six targets and drawing 100,000 samples for each larger group. The summary also reports the fraction of scores reaching 0.23, equal-target weighting and the range after leaving out one target at a time.
 
+## Diffusion token merging
+
+**Mean DockQ fell by 0.0067 in the first 8-bit test.** Claude ran [PR #1443](https://github.com/sokrypton/colabfold-cuda/pull/1443) at [308bb35d](https://github.com/sokrypton/colabfold-cuda/commit/308bb35d2c5a4bfadd143f6abaf5e614b377e933) on a GH200. Both runs used the same sparse trunk and kept all diffusion keys. Only the second merged tokens during early diffusion.
+
+| Revision | Precision | Targets | Seeds | Off | ToMA | ToMA minus off | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 308bb35d | 8-bit | 8 | 8 | 0.3682 | 0.3615 | −0.0067 | −0.0178 to +0.0032 |
+
+For each target we averaged the [scores](ob0-diffusion-toma-dockq-8x8.csv) over its interfaces, seeds 2031–2038 and all five samples. The eight [target means](ob0-diffusion-toma-dockq-8x8-targets.csv) carry equal weight. Each setting produced 320 structures and 600 interface scores. The paired interval uses all 8⁸ draws of eight targets with replacement. Three targets improved and five fell. Changes ranged from −0.0368 on 8fxv to +0.0126 on 8phb.
+
+The [earlier comparison](../BENCHMARK.md#eight-target-accuracy-check) gave +0.0085 because its control also pruned diffusion keys. Interchain overlaps affected 13/320 structures without merging and 17/320 with it. This pilot leaves the comparison with stock and 16-bit accuracy open. The [timings](../BENCHMARK.md#diffusion-token-merging) use later revisions.
+
+### Sparse diffusion comparison
+
+In the bottom row of the chart, the C369 setting kept the query tile and both neighbours in addition to tiles chosen by attention mass. Both arms used sparse triangle attention with merging off. The [23-target check](../BENCHMARK.md#keeping-nearby-tiles-in-sparse-diffusion-attention) compared that setting with keeping all diffusion keys. It measures the setting on a shared build. Mean DockQ changed by +0.0001, yet [interchain overlaps](../BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion) rose from 52 to 139 of 690 structures. C370 disabled sparse diffusion by default.
+
+[Paired means, 95% intervals and overlap counts](ob0-diffusion-dockq-summary.csv) · [Overlap counts by target](ob0-diffusion-overlap.csv) · [All 23-target scores](ob0-diffusion-neighbours-dockq-23x6.csv)
+
 ## Experimental token merging
+
+The C342 and C343 results below concern the earlier trunk and confidence experiments. The diffusion panel above uses a different method.
 
 [C343](https://github.com/sokrypton/colabfold-cuda/commit/200b16cf3edbd1deeaf39ef92fe5f2d77852c2ee) restores the full confidence head by default with `--toma`. We timed the [C343 binary](ob0-toma-sweeps.csv) with merging off and on in both precisions. The 8-bit accuracy comparison below used matching settings on C341 with both trunk trims set to two and `AF3_CONF_TOMA=0`. The 16-bit check with the full head is pending.
 
-With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. The charts now show only runs without token merging. The experimental results remain available in the tables.
+With `--toma` at C342, **8-bit missed both checks** against stock. **16-bit cleared the mean DockQ check and missed the acceptable-share check.** A check can miss when the interval is too wide to rule out a loss. These earlier experiments remain in the tables and are excluded from the current curves.
 
 | C342 with merging | Mean DockQ change | 95% interval | Change in acceptable share | 95% interval in pp |
 |---|---:|---:|---:|---:|
