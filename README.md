@@ -107,11 +107,11 @@ C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See t
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ compared with stock through C352. At C370 the 8-bit mean changed by −0.0085 with sparse attention and −0.0039 with ToMA against dense. In 16-bit both mean changes were below 0.001 in magnitude.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/fdf7b8252bfc7361f780e58a42ea053871b3beae/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ compared with stock through C352. On 23 complexes at C370, mean DockQ changed by −0.0128 with 8-bit sparse attention against dense, with a 95% interval of −0.0240 to −0.0023.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/09ecb43ee48053bd673a6bafd98828a697ab55de/progress/ob0-dockq-history.png)
 
-The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention on 23 complexes. The 8-bit sparse interval still includes a 0.02 drop in mean DockQ.
+The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) covers 23 complexes. **8-bit sparse attention remains experimental.** Across 12 seeds it averaged 0.0128 lower DockQ than dense attention.
 
-[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 scores and intervals](benchmarks/ob0-c370-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 scores and intervals](benchmarks/ob0-c370-current-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 ## Join the discussion
 
