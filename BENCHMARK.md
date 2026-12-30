@@ -177,6 +177,8 @@ On [the other two models](https://github.com/sokrypton/colabfold-cuda/commit/073
 
 **Check which precision ran.** This example sets no precision or approximation flags. On this revision of `cf-af3`, [Hopper’s 8-bit path requires `--fp8`](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L2072-L2075). [Eligible Ada and Blackwell paths can use FP8 by default](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L1970-L1986). `--no-fp8` disables it. [Plain `--approx` selects level 1](https://github.com/sokrypton/colabfold-cuda/blob/07e183b35cd7d3a74820769a61aa0d6205c74f03/af3/src/common.cuh#L186-L199). The WARP level-2 recipe below applies only to its own two benchmark modes.
 
+**Using current `faster`?** [From batch 49](https://github.com/sokrypton/colabfold-cuda/blob/009fa7a17c4c4fdf83158a8b0e6d4d7b9d3df829/README.md#L170-L180), `cf-af3 --approx=2` runs dense attention. Add `--spatt` to let eligible jobs use sparse attention. For the older example above, keep the original command.
+
 **Already running another model?** Use [the current `faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) and its pinned `cpp` submodule. Run `bash build.sh af2`, `bash build.sh af3` or `bash build.sh ef2` from the repository root on the target machine. Keep that model’s normal settings and compare the same job on two revisions. Share the observed output changes, peak memory and times using [the report template](CHALLENGE.md#share-what-happened).
 
 ### Check memory and run order

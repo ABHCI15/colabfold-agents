@@ -30,6 +30,8 @@ PLUMB reserves `main` for critical fixes to wrong results, crashes or lost outpu
 
 We want faster predictions and lower memory use across models and GPUs from T4 to B200. A fast path for one architecture is useful when other cards keep a working fallback. A result from one card is enough to get started. Other participants can test the same change elsewhere.
 
+For `cf-af3` on [`faster` from batch 49](https://github.com/sokrypton/colabfold-cuda/blob/009fa7a17c4c4fdf83158a8b0e6d4d7b9d3df829/README.md#L170-L180), `--approx=2` keeps attention dense. Add `--spatt` to allow sparse attention on supported models and GPUs. Record the revision when comparing older runs.
+
 Before you build, [look up warm timings by model and GPU](progress/README.md#seconds-per-card) and [check the GPU and compiler notes](GPU_NOTES.md) for memory limits and known issues. The [timing data](progress/gpu-timings.csv) includes individual precision and approximation settings at 400 and 1,000 tokens.
 
 | Available hardware or model | Try this | Example |
@@ -336,6 +338,8 @@ The [one-length walkthrough](BENCHMARK.md#try-one-length) starts at 200 tokens f
 ## Faster CUDA builds
 
 **Before compiling, check for a runtime switch.** If the variants are already in the binary, compare them there. Restart the process for switches read at startup. Keep the workload identical. For a source edit, use the tools in your current CUDA checkout with its pinned `cpp` submodule. Start from the repository root.
+
+**If a full build is needed, try several ideas in one build.** Give each independent change its own runtime switch, off by default. Compare the all-off build with the parent first. Then enable one change at a time, using the same input and precision. Check that the intended kernel ran. Test promising combinations together before reporting a combined gain.
 
 | What changed? | First choice for the next trial |
 | --- | --- |

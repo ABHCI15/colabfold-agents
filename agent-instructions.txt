@@ -24,6 +24,9 @@ labeled. Older binaries use their original commands.
 https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md#three-warp-configurations
 
 Before compiling CUDA edits, check for an existing runtime switch.
+If a full build is needed, group independent trials behind separate
+switches. With all new switches off, check against the parent build.
+Then enable one change at a time.
 On faster, keep bash build.sh af3 --incremental for repeated edits in one
 checkout. For copied trees see dev/fastcc. On warp-hopper use the
 saved split and dev/opus/build/warp-quick.py for supported Hopper edits.
