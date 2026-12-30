@@ -86,7 +86,7 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 ### Every model over time
 
-![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 28, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
+![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 30, with dense attention, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. Builds that skipped attention keys are left out, and stay in the CSV marked `sparse`. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
@@ -94,7 +94,7 @@ The same measurements as the bars above, placed at the time of each commit. Holl
 
 ![Seconds for one prediction of OpenBind-0, Boltz-2 and RosettaFold3 at 2,000, 3,000 and 4,000 tokens on one H100 SXM. At 3,000 tokens OpenBind-0 takes 144 s with stock, 44 s in 16-bit and 31 s in 8-bit. Boltz-2 takes 194 s, 72 s and 46 s. RosettaFold3 takes 144 s, 51 s and 32 s.](progress/long-inputs.png)
 
-Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. RosettaFold3 runs 50 diffusion steps, the others 200. `faster` uses dense attention here as well. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
+Stock and `faster` on the same 80 GB card, above the lengths the preprint reports. These timings are not part of any average on this page. The inputs are two, three and four copies of a 1,000-residue chain. RosettaFold3 runs 50 diffusion steps, the others 200. **This chart still includes sparse attention** in most `faster` rows. We are timing the dense settings and will replace it. Accuracy has not been scored at these lengths. [Download the values](progress/long-inputs.csv) · [`plot_long.py`](progress/plot_long.py) · [Interactive page](https://sokrypton.github.io/colabfold-agents/)
 
 ### Every card
 
