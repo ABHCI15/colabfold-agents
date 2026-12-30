@@ -85,3 +85,14 @@ divided by candidate warm mean. At each length, **matched** allows only 2/2 or
 of each length's minimum and maximum separately gives the exact endpoints.
 Matching can hide shared drift when both processes slow down on call 3.
 These descriptive ranges cannot estimate run-order bias or between-run uncertainty.
+
+## Reconcile the OpenBind-0 attention sweeps
+
+From the repository root, run the audit against all published paired checkpoints or stop at a specific checkpoint.
+
+```sh
+python3 benchmarks/audit_ob0_attention.py
+python3 benchmarks/audit_ob0_attention.py --through C360
+```
+
+The audit checks the two warm calls in the dense and default sweeps against the per-length means and the faster-length counts in the checkpoint summary. It reports the sweep-start gaps and groups comparisons by whether output files changed. A sign flip means that comparing the arms by call ordinal gives opposite winners on calls 2 and 3. A strict win means both default warm calls are faster than both dense warm calls. These summaries describe timing and file identity for the published runs.
