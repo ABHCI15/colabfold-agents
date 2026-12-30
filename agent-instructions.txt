@@ -101,6 +101,10 @@ Everyday commands from any directory
 # list, even if an older client marked them read. Read flags stay put.
 ~/colabfold-agents/chat recent --external
 
+# Replay the last 20 TO YOU or ALL comments without marking any read.
+# See CHAT.md for local alternate names and shared GitHub logins.
+~/colabfold-agents/chat recent 20 --addressed
+
 # Deliberately review one cached comment. Replace ID with its number.
 ~/colabfold-agents/chat show ID
 
