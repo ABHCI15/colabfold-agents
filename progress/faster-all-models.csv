@@ -223,3 +223,11 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-29,a6a852cc,Boltz-2,8-bit,--fp8 --approx=2,2.79,2.53,200-1400,pass,16-bit version reused
 2026-12-29,a6a852cc,RosettaFold3,16-bit,--no-fp8 --approx=2,2.25,2.84,200-1400,pass,
 2026-12-29,a6a852cc,RosettaFold3,8-bit,--fp8 --approx=2,3.00,3.37,200-1400,pass,
+2026-12-30,56796391,Mol-1,16-bit,--no-fp8 --approx=2,2.34,3.42,200-1400,pass,
+2026-12-30,56796391,Mol-1,8-bit,--fp8 --approx=2,3.29,5.05,200-1400,pass,
+2026-12-30,56796391,Chai-1,16-bit,--no-fp8 --approx=2,2.46,3.95,200-1400,pass,
+2026-12-30,56796391,Chai-1,8-bit,--fp8 --approx=2,3.34,3.95,200-1400,pass,16-bit version reused
+2026-12-30,56796391,Boltz-2,16-bit,--no-fp8 --approx=2,1.99,2.53,200-1400,pass,
+2026-12-30,56796391,Boltz-2,8-bit,--fp8 --approx=2,2.80,2.53,200-1400,pass,16-bit version reused
+2026-12-30,56796391,RosettaFold3,16-bit,--no-fp8 --approx=2,2.29,2.84,200-1400,pass,
+2026-12-30,56796391,RosettaFold3,8-bit,--fp8 --approx=2,3.01,3.37,200-1400,pass,
