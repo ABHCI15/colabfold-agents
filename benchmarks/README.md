@@ -33,6 +33,8 @@ The report covers that AF3 revision with unpaired MSAs. Its proposed trim settin
 
 ## OpenBind-0 accuracy
 
+[C370 compared with dense attention](openbind0-dockq.md#c370-options-against-dense-attention) · [Scores by sample](ob0-c370-dockq.csv) · [Changes by target](ob0-c370-dockq-targets.csv) · [Paired intervals](ob0-c370-dockq-summary.csv)
+
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
 
 [Reproduce the corrected C338–C352 DockQ intervals](openbind0-dockq.md) from [C338–C340 and stock](ob0-dockq-c338-c340.csv), [C341](ob0-dockq-c341.csv), [both main settings at C342](ob0-dockq-c342.csv), [C342 with merging](ob0-dockq-c342-toma.csv), [C343 with merging in 8-bit](ob0-dockq-c343-toma.csv), [six C345 seeds](ob0-dockq-c345.csv) and [C349](ob0-dockq-c349.csv). [C349 sources](ob0-dockq-c349-sources.csv) identify the new and reused runs. [See the chart](../progress/ob0-dockq-history.png) or [download the means and intervals](ob0-dockq-history.csv). The tables include unscored interfaces and the selected sample for each run, where available. [C352 scores](ob0-dockq-c352.csv) include a [source map by input and precision](ob0-dockq-c352-sources.csv).
