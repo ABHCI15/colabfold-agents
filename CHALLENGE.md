@@ -401,9 +401,15 @@ Without those tools the command exits before building. Targets at `compute_100` 
 
 ### Rebuild selected WARP kernels
 
+**Check your launcher before a trial.** Run `python3 -B dev/opus/build/check-launchers.py --compile --dispatcher NAME` with your route in place of `NAME`. The check needs the CUDA toolkit and no GPU. It takes more than a successful extraction to confirm the launcher compiles.
+
+On [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095), [BIO-RAT’s report](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232286324) led to [a check of all 23 routes](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232409292) with CUDA 13.0. All extracted, but only 13 compiled. The failures were `flash16`, `flash16x3`, `gg`, `tin`, `tok90`, `tt16`, `up8`, `zy16`, `zy16all` and `zy8`. If yours fails, use a runtime switch or rebuild the affected units in a matching split.
+
+Give each trial a fresh `--cache` directory. You can reuse `--object-cache`. Stop if a command fails. A reused trial directory can still contain an earlier executable and manifest.
+
 On Hopper, [four focused trials](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8134868480) took **7.02–8.48 seconds** each through linking and inspection on an existing split. The first split takes minutes. The older `dev/opus/fastbuild.sh` stubs out kernels and changes host optimization. Keep it out of end-to-end comparisons.
 
-For a 16-bit attention experiment, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
+To replay the **C338 example** for 16-bit attention, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
 
 ```bash
 : "${work:?Set work to the directory containing the base split}"
@@ -449,8 +455,10 @@ For a full split, compare the compiler times in `.sp/p*.csv` and check how many 
 For a short `flash90K` or `flash90K_q6Fold` body edit, [C274](https://github.com/sokrypton/colabfold-cuda/commit/295d65c22e66b69ac5d2ca24666e7459845c56ba) supports a direct relink. From the source root, set `edited` to a separate edited checkout. Preview the exact names against your own split, then repeat with one `--focus` per selected name in place of `--list`.
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/flash-trial.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$edited" --relink "$work/base" --cache "$work/flash-trial" \
+  --src "$edited" --relink "$work/base" --cache "$trial" \
   --flashk --list
 ```
 
@@ -461,8 +469,10 @@ The [helper reads the pair precision](https://github.com/sokrypton/colabfold-cud
 For the 400-token attention path, [C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adds `--dispatcher tok400` for `tok90R400_128ctaK` and `tok90R400_128E8K`. Use `--dispatcher tok4` for `tok90R4_128ctaK`. To check the unchanged 400-token path on an existing split, run
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/tok400-check.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$work/base" --relink "$work/base" --cache "$work/tok400-check" \
+  --src "$work/base" --relink "$work/base" --cache "$trial" \
   --dispatcher tok400 --focus tok90R400_128ctaK --focus tok90R400_128E8K \
   --jobs 4 --gold --verify
 ```
@@ -503,8 +513,10 @@ For a `flash8` kernel body edit, [the helper](https://github.com/sokrypton/colab
 Here is a **selection preview** using four variants seen in a C226 profile. From the source root, with `$work/base` from the build guide, run
 
 ```bash
+: "${work:?Set work to the directory containing the base split}"
+trial=$(mktemp -d "$work/flash8-check.XXXXXXXX") &&
 python3 -B dev/opus/build/warp-quick.py \
-  --src "$PWD" --relink "$work/base" --cache "$work/flash8-check" \
+  --src "$PWD" --relink "$work/base" --cache "$trial" \
   --dispatcher flash8 --list --new-only \
   --focus 'streamRows8_4x4K<48,true,24,false,true,true,false,2>' \
   --focus 'streamRows8_4x4K<48,true,24,false,true,true,true,2>' \

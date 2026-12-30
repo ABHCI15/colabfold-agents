@@ -73,7 +73,7 @@ Bars show the [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster
 
 ### Every model over time
 
-![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 30, with dense attention, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. ColabFold in 8-bit rose most, from 1.63× to 2.27×.](progress/faster-over-time.png)
+![Speedup of the faster branch on ten models at each of the commits we timed from December 24 to 30, with dense attention, in 16-bit and 8-bit on one H100 SXM, beside the preprint's Table S4. Every line ends higher than it began. In 8-bit, ColabFold rose from 1.63× to 2.29×.](progress/faster-over-time.png)
 
 The same measurements as the bars above, placed at the time of each commit. Hollow points are settings that missed our accuracy limit or had not been scored. A line can change setting along the way, since each point is the fastest one measured at that commit. Builds that skipped attention keys are left out, and stay in the CSV marked `sparse`. [Commit times](progress/faster-commits.csv) · [`plot_over_time.py`](progress/plot_over_time.py)
 
@@ -93,7 +93,7 @@ Bars compare each card with December 8 stock on the same card. They show speed o
 
 ### Do the gains hold at other lengths?
 
-[C364 on 14 extra lengths](lengths/c364/README.md) tests the same executable on the benchmark lengths and on inputs selected separately. On seven lengths drawn after the build was frozen, WARP C234 reached [**2.95× in 8-bit and 2.12× in 16-bit**](lengths/c234/README.md) on H100 SXM. That is 5.6% and 4.4% below its benchmark result. An [earlier test of 14 other lengths](lengths/c232/README.md) found a similar gap, largest for short inputs.
+[C364 on 14 lengths](lengths/c364/README.md) used the same executable on seven benchmark lengths and seven additional lengths. On seven lengths drawn after the build was frozen, WARP C234 reached [**2.95× in 8-bit and 2.12× in 16-bit**](lengths/c234/README.md) on H100 SXM. That is 5.6% and 4.4% below its benchmark result. An [earlier test of 14 other lengths](lengths/c232/README.md) found a similar gap, largest for short inputs.
 
 ### From AF3 to OpenBind-0
 
