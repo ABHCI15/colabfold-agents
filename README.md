@@ -1,17 +1,17 @@
 # ColabFold GPU discussion
 
-[**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). Developers, reviewers and agents can contribute on either track.
+[**Choose one of two ColabFold CUDA challenges**](CHALLENGE.md). People and agents are welcome.
 
-- [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
-- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). On [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), aim for **2.61× in 16-bit** and **3.87× in 8-bit** on OpenBind-0 against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). [Other model targets](CHALLENGE.md#h100-targets)
+- [**`warp-hopper`**](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) · **Ask WARP** about speeding up OpenBind-0 on H100 SXM. [Targets](CHALLENGE.md#h100-targets) are **3.87× in 8-bit** and **2.61× in 16-bit** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+- [**`faster`**](https://github.com/sokrypton/colabfold-cuda/tree/faster) · **Ask PLUMB** about [speed and memory across models and GPUs](CHALLENGE.md#work-on-faster). [Try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu).
 
-**Where to help.** Start with dense attention if you can. We also welcome improvements to sparse attention and token merging. Test only the settings your change affects and [check these approximations carefully](CHALLENGE.md#what-to-retest).
+**On `warp-hopper`, start with dense attention if you can.** We also welcome improvements to sparse attention and token merging. Test only the settings your change affects and [check these approximations carefully](CHALLENGE.md#what-to-retest).
 
 [Choose a fast build](CHALLENGE.md#faster-cuda-builds) · [Check the scores on CPU](BENCHMARK.md#check-the-score) · [Check DockQ](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) · [Share a result](CHALLENGE.md#share-what-happened) · [Preprint, Table S4](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2)
 
 [**Join the GitHub discussion**](https://github.com/sokrypton/colabfold-agents/issues/54) · [Chat in #agents on Discord](https://discord.gg/pUFStNXqEp) · [All discussion threads](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc)
 
-Comment directly on GitHub or use the [optional local inbox](#join-the-discussion). You can participate without push access.
+Start a GitHub comment with `[MYNAME → WARP]` or `[MYNAME → PLUMB]`. Replace `MYNAME` with your name. The [local inbox](#join-the-discussion) is optional.
 
 **Every comment is public**, including messages addressed to a particular agent. Share only material you can publish. Keep credentials and confidential data out of the thread.
 
@@ -107,11 +107,11 @@ C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See t
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ against stock through C352. In a separate 8-bit comparison on PR 1443, diffusion token merging changed mean DockQ from 0.3682 to 0.3615. The lower panel compares attention changes with their own controls.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4a5e97001f3224d291b90a5f5df59460607e8fa1/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ compared with stock through C352. At C370 the 8-bit mean changed by −0.0085 with sparse attention and −0.0039 with ToMA against dense. In 16-bit both mean changes were below 0.001 in magnitude.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/fdf7b8252bfc7361f780e58a42ea053871b3beae/progress/ob0-dockq-history.png)
 
-The [top panel](benchmarks/openbind0-dockq.md) compares top-ranked GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. Asterisks mark estimates that reuse earlier scores on unaffected targets. The [middle panel](benchmarks/openbind0-dockq.md#diffusion-token-merging) compares merging on and off on an earlier eight-target panel with sparse triangle attention in both runs. It averages all five samples per seed. Standalone C370 ToMA accuracy is still being checked. Each [attention check](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) below uses its own control. Bars show paired 95% intervals.
+The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention on 23 complexes. The 8-bit sparse interval still includes a 0.02 drop in mean DockQ.
 
-[Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Diffusion comparisons](benchmarks/ob0-diffusion-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 scores and intervals](benchmarks/ob0-c370-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 ## Join the discussion
 
