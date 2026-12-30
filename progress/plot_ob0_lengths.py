@@ -80,7 +80,8 @@ def plot(label, data, output):
         ax = fig.add_axes([.089 + dx, .205, .374, .461])
         text(.046 + dx, .766, bits + "-bit", 14, colors[0], "bold")
         for i, (name, color, y) in enumerate(zip(SETTINGS, colors, data[bits])):
-            ax.plot(x, y, lw=(2.05, 2.2, 2.25)[i], color=color, solid_capstyle="round")
+            # Keep the dense reference visible at crossings and shared points.
+            ax.plot(x, y, lw=2.2, color=color, zorder=4-i, solid_capstyle="round")
             left = .046 + dx + .136 * i
             fig.add_artist(Line2D([left, left + .02], [.71, .71], color=color, lw=2.4,
                                   transform=fig.transFigure))

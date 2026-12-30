@@ -47,8 +47,8 @@ class Ob0AttentionCoverage(unittest.TestCase):
         label, data = measurements(self.root)
         self.assertEqual(label, "C370")
         self.assertEqual(set(data), {"8", "16"})
-        for bits, expected in (("8", [3.343251, 3.658668, 3.395025]),
-                               ("16", [2.450884, 2.691259, 2.508689])):
+        for bits, expected in (("8", [3.339683, 3.655134, 3.395025]),
+                               ("16", [2.452296, 2.687822, 2.508689])):
             self.assertEqual([len(series) for series in data[bits]], [7, 7, 7])
             self.assertEqual([round(geometric_mean(series), 6) for series in data[bits]], expected)
         self.assertAlmostEqual(data["16"][-1][-1], 22261.35 / 8016.95)

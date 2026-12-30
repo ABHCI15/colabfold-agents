@@ -253,12 +253,13 @@ function time() {
   if (S.all) for (const m of D.models) { const r = D.history.filter(q => q.model === m && q.precision === S.p); if (m !== S.m && r.length) series.push({pts: r.map(q => [T(q), q.speedup]), color: "var(--muted)", faint: true, bare: true, pick: m, name: `${m}, ${S.p}: ${x2(r[r.length - 1].speedup)}\nClick to choose it`}); }
   let xs = D.history.map(T), x = [Math.min(...xs), Math.max(...xs)];
   const warp = S.m === "OpenBind-0" && !S.all;
+  const tomaLines = [], sparseLines = [], denseLines = [];
   if (warp) for (const p of ["16-bit", "8-bit"]) {
     const r = D.warp.filter(q => q.precision === p); if (!r.length) continue;
     const dense = (D.warp_dense || []).filter(q => q.precision === p);
     function path(rows, setting, opacity) {
       const pts = rows.map(q => [T(q), q.speedup, `WARP · ${p}${setting ? " · " + setting : ""} · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}${q.source ? "\n" + q.source : ""}`]);
-      series.push({pts, color: COLOR[p], faint: true, bare: true, opacity});
+      denseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity});
     }
     const last = r.findIndex(q => q.name === "C343");
     if (dense.length && last >= 0) {
@@ -268,7 +269,7 @@ function time() {
       if (sparse.length) {
         const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}` + (p === "8-bit" && /^C36[5-9]$/.test(q.name) ? "\nSparse diffusion · check interchain overlaps" : "")]);
         pts.unshift([T(r[last]), r[last].speedup]);
-        series.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
+        sparseLines.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
       path(earlier.concat(dense), "dense attention", .89);
     } else path(r, "", .55);
@@ -276,7 +277,7 @@ function time() {
     const merged = new Map((D.warp_toma || []).filter(q => q.precision === p).map(q => [q.name, q]));
     let segment = [];
     function flush() {
-      if (segment.length > 1) series.push({pts: segment, color: COLOR[p], faint: true, bare: true, opacity: .30});
+      if (segment.length > 1) tomaLines.push({pts: segment, color: COLOR[p], faint: true, bare: true, opacity: .30});
       segment = [];
     }
     for (const [i, q] of r.entries()) {
@@ -292,6 +293,8 @@ function time() {
     flush();
     x[0] = Math.min(x[0], ...r.map(T)); x[1] = Math.max(x[1], ...r.map(T));
   }
+  // Paint dense last so neither experimental curve hides its reference.
+  series.push(...tomaLines, ...sparseLines, ...denseLines);
   for (const p of ["16-bit", "8-bit"]) {
     const r = own.filter(q => q.precision === p); if (!r.length) continue;
     if (r[0].paper) series.push({pts: [[x[0], r[0].paper], [x[1], r[0].paper]], color: COLOR[p], dash: "5 4", faint: true, bare: true});

@@ -122,7 +122,7 @@ def dense_reruns():
     return sorted(points, key=lambda p: (p["time"], p["precision"] != "8-bit"))
 
 warp_dense = dense_reruns()
-# This recipe keeps sparse triangle attention and only merges in diffusion.
+# This recipe uses dense attention and only merges in diffusion.
 # The archived series used other settings and remains separate.
 pairs = {(r["commit"], r["precision_bits"]): r for r in table("ob0-attention.csv")} if warp_dense else {}
 try:

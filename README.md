@@ -38,8 +38,8 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
-| **Dense · primary** | **3.343×** | **2.451×** |
-| Sparse attention only (`--spatt`) | 3.659× | 2.691× |
+| **Dense · primary** | **3.340×** | **2.452×** |
+| Sparse attention only (`--spatt`) | 3.655× | 2.688× |
 | Diffusion token merging only (`--toma`) | 3.395× | 2.509× |
 | [Dense targets](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× | 2.61× |
 
@@ -51,7 +51,7 @@ Each score is the geometric mean of warm speedups across seven lengths from 200 
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.343× and 2.451×. Sparse 3.659× and 2.691×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/65ef14f50d5c870ccfb253345d0a27d22f180356/progress/colabfold-agents-progress.png)
+![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.340× and 2.452×. Sparse 3.655× and 2.688×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/65ef14f50d5c870ccfb253345d0a27d22f180356/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
