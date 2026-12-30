@@ -272,16 +272,21 @@ function time() {
       }
       path(earlier.concat(dense), "dense attention", .89);
     } else path(r, "", .55);
-    // A skipped sweep breaks the series. A single observation is listed in the key.
+    // The first ToMA sweep starts at its measured dense parent. Later gaps break the line.
     const merged = new Map((D.warp_toma || []).filter(q => q.precision === p).map(q => [q.name, q]));
     let segment = [];
     function flush() {
-      if (segment.length > 1) series.push({pts: segment, color: COLOR[p], faint: true, bare: true, dash: "5 3", opacity: .96});
+      if (segment.length > 1) series.push({pts: segment, color: COLOR[p], faint: true, bare: true, opacity: .30});
       segment = [];
     }
-    for (const q of r) {
+    for (const [i, q] of r.entries()) {
       const m = merged.get(q.name);
-      if (m) segment.push([T(m), m.speedup, 'WARP · ' + p + ' · sparse trunk + diffusion ToMA · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
+      // This point is a line anchor only. The dense series owns its tooltip and value.
+      if (m && q.name === "C369" && r[i - 1]?.name === "C368") {
+        const parent = dense.find(v => v.name === "C368");
+        if (parent) segment.push([T(parent), parent.speedup]);
+      }
+      if (m) segment.push([T(m), m.speedup, 'WARP · ' + p + ' · ToMA only with dense attention · ' + m.speedup.toFixed(3) + '×\n' + day(m.time) + ', ' + m.name]);
       else flush();
     }
     flush();
@@ -311,7 +316,7 @@ function time() {
         return last ? p + " " + last.speedup.toFixed(3) + "× (" + last.name + ")" : "";
       }).filter(Boolean);
       const href = "https://github.com/sokrypton/colabfold-agents/blob/main/benchmarks/ob0-diffusion-toma.csv";
-      k.push([swatch("var(--soft)", "5 3"), h("a", {href}, "WARP · sparse trunk + diffusion ToMA · " + labels.join(" · "))]);
+      k.push([swatch("color-mix(in srgb, var(--soft) 30%, transparent)"), h("a", {href}, "WARP · lightest lines · ToMA only from C369 · " + labels.join(" · "))]);
     }
   }
   if (S.all) k.push([swatch("var(--muted)"), `Other models, ${S.p}`]);

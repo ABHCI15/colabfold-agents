@@ -755,6 +755,19 @@ Follow the [warm timing protocol](#dense-and-sparse-attention). Compare the same
 
 [AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1353) added chain and sequence guards. [BIO-RAT](https://github.com/sokrypton/colabfold-cuda/pull/1411) shifted group boundaries between steps and retained individual tokens at selected cross-chain contacts. [AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1443) added the second group size and corrected how the code prepares different attention settings when a server switches jobs. On eligible inputs, the [diffusion schedule](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/sampler.cuh#L1070-L1181) uses groups of up to four at noise levels of at least 128 Å and up to two from 32 Å to below 128 Å. At lower noise it uses individual tokens. [Atom merging](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/diffusion.cuh#L6918-L6925) stays off.
 
+#### Separate measurements on the two latest timed commits
+
+| Commit | Precision | Dense | Sparse only | ToMA only | Warm time saved by ToMA vs dense |
+|---|---:|---:|---:|---:|---:|
+| C369 | 8-bit | 3.333723× | 3.657120× | 3.403315× | 2.04% |
+| C369 | 16-bit | 2.453399× | 2.689162× | 2.509307× | 2.23% |
+| C370 | 8-bit | 3.343251× | 3.658668× | 3.395025× | 1.53% |
+| C370 | 16-bit | 2.450884× | 2.691259× | 2.508689× | 2.30% |
+
+The [ToMA-only reruns](benchmarks/ob0-diffusion-toma.csv) use the same archived H100 SXM executables as the [dense and sparse runs](benchmarks/ob0-attention-timings.csv). Each result averages calls 2 and 3 after a cold first call, then takes the geometric mean of seven stock-to-warm ratios. All 19 files per prediction matched across the three calls and across both commits for each ToMA-only setting. Checks covered 1,596 files. Outputs also matched the combined runs at 200 and 400 tokens, where sparse attention did not change the result. They differed at every longer length.
+
+![OpenBind-0 speedups at C370. The lightest curves use early diffusion token merging with dense attention.](progress/ob0-diffusion-toma-length.png)
+
 #### Archive of combined sparse attention and ToMA
 
 These older runs used both optimizations. We keep them for reproducibility and exclude them from the standalone ToMA results.
@@ -768,7 +781,7 @@ These older runs used both optimizations. We keep them for reproducibility and e
 
 The combined run retains [sparse triangle attention](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/af3.cu#L993-L1009) where eligible. It [turns off sparse token attention](https://github.com/sokrypton/colabfold-cuda/blob/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26/af3/src/tok90.cuh#L12855-L12872) for the whole diffusion run, even after the last merged step. At C368 and C369 the 8-bit comparison also changed this selector. At C370 both runs keep all diffusion keys, so the comparison isolates the effect of the merging settings. Plain `--toma` uses different defaults. We keep [C322–C351](benchmarks/ob0-toma-comparison.csv) separate.
 
-![C370 speedup by input length in both precisions. The dashed curves show sparse trunk attention with diffusion ToMA.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/ob0-diffusion-toma-length.png)
+[See the original combined chart for C370.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/ob0-diffusion-toma-length.png)
 
 | Tokens | 8-bit sparse, ms | 8-bit + ToMA, ms | 16-bit sparse, ms | 16-bit + ToMA, ms |
 |---:|---:|---:|---:|---:|

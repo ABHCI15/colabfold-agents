@@ -38,31 +38,31 @@ class Ob0AttentionCoverage(unittest.TestCase):
             writer.writeheader()
             writer.writerows(edit_rows(rows))
 
-    def toma_to_c369(self):
+    def toma_to_c370(self):
         shutil.copyfile(ROOT / TOMA, self.root / TOMA)
-        self.edit(TOMA, lambda rows: (r for r in rows if r["commit"] in ("C368", "C369")))
+        self.edit(TOMA, lambda rows: (r for r in rows if r["commit"] in ("C369", "C370")))
 
     def test_length_plot_uses_all_three_measured_series(self):
-        self.toma_to_c369()
+        self.toma_to_c370()
         label, data = measurements(self.root)
-        self.assertEqual(label, "C369")
+        self.assertEqual(label, "C370")
         self.assertEqual(set(data), {"8", "16"})
-        for bits, expected in (("8", [3.333723, 3.657120, 3.725933]),
-                               ("16", [2.453399, 2.689162, 2.757314])):
+        for bits, expected in (("8", [3.343251, 3.658668, 3.395025]),
+                               ("16", [2.450884, 2.691259, 2.508689])):
             self.assertEqual([len(series) for series in data[bits]], [7, 7, 7])
             self.assertEqual([round(geometric_mean(series), 6) for series in data[bits]], expected)
-        self.assertAlmostEqual(data["16"][-1][-1], 22261.35 / 6563.75)
+        self.assertAlmostEqual(data["16"][-1][-1], 22261.35 / 8016.95)
 
     def test_length_plot_keeps_both_panels_on_one_commit(self):
-        self.toma_to_c369()
-        self.edit(TOMA, lambda rows: (r for r in rows if (r["commit"], r["precision_bits"]) != ("C369", "16")))
-        self.assertEqual(measurements(self.root)[0], "C368")
+        self.toma_to_c370()
+        self.edit(TOMA, lambda rows: (r for r in rows if (r["commit"], r["precision_bits"]) != ("C370", "16")))
+        self.assertEqual(measurements(self.root)[0], "C369")
         self.edit(TOMA, lambda rows: (r for r in rows if r["precision_bits"] == "8"))
         with self.assertRaisesRegex(ValueError, "both precisions"):
             measurements(self.root)
 
     def test_length_plot_rejects_a_partial_sweep(self):
-        self.toma_to_c369()
+        self.toma_to_c370()
         self.edit(TOMA, lambda rows: rows[:-1])
         with self.assertRaisesRegex(ValueError, "incomplete ToMA sweep"):
             measurements(self.root)

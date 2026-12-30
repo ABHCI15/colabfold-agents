@@ -11,8 +11,8 @@ if __name__ == "__main__" and not __package__:
 from benchmarks.audit_ob0_attention import audit
 from progress.warp_diffusion_toma import FILE, LENGTHS, cell, diffusion_toma, ms, read
 
-COLORS = {"8": ("#c41051", "#ec84a6", "#761438"), "16": ("#006b91", "#68b7d6", "#153e64")}
-SETTINGS = ("Dense", "Sparse", "Sparse + ToMA")
+COLORS = {"8": ("#c41051", "#DC759A", "#F5B3C9"), "16": ("#006b91", "#4AA4BE", "#98D4E2")}
+SETTINGS = ("Dense", "Sparse", "ToMA only")
 
 
 def latest(points):
@@ -80,11 +80,10 @@ def plot(label, data, output):
         ax = fig.add_axes([.089 + dx, .205, .374, .461])
         text(.046 + dx, .766, bits + "-bit", 14, colors[0], "bold")
         for i, (name, color, y) in enumerate(zip(SETTINGS, colors, data[bits])):
-            style = (0, (2.6, 1.7)) if i == 2 else "-"
-            ax.plot(x, y, lw=2.1, color=color, ls=style, solid_capstyle="round", dash_capstyle="butt")
+            ax.plot(x, y, lw=(2.05, 2.2, 2.25)[i], color=color, solid_capstyle="round")
             left = .046 + dx + .136 * i
             fig.add_artist(Line2D([left, left + .02], [.71, .71], color=color, lw=2.4,
-                                  linestyle=style, transform=fig.transFigure))
+                                  transform=fig.transFigure))
             text(left + .0255, .71, f"{name} {geometric_mean(y):.3f}×", 9.85, ink, "bold")
         ax.margins(x=.016, y=.08)
         ax.spines[["top", "right", "left"]].set_visible(False)
@@ -96,7 +95,7 @@ def plot(label, data, output):
         ax.grid(axis="y", color="#e9eff4", lw=.73)
         ax.set_xlabel("Tokens", labelpad=7, color=soft, fontsize=10)
     fig.add_artist(Line2D([.046, .964], [.093, .093], color="#dce5ec", lw=.9, transform=fig.transFigure))
-    text(.046, .047, "The dashed line uses a sparse trunk and merges tokens during early diffusion. Atom merging stays off.", 10)
+    text(.046, .047, "The lightest lines show early diffusion token merging with dense attention. Atoms stay separate.", 10)
     fig.savefig(output)
     plt.close(fig)
 

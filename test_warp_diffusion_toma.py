@@ -1,4 +1,4 @@
-"""Consistency checks for the separate sparse-trunk diffusion ToMA series."""
+"""Consistency checks for the separate dense-attention diffusion ToMA series."""
 import csv
 import tempfile
 import unittest
@@ -17,16 +17,19 @@ class DiffusionTomaTest(unittest.TestCase):
         for cp, bits in (("C900", "8"), ("C900", "16"), ("C902", "8")):
             shared = dict(commit=cp, precision_bits=bits, sha="a"*40, binary_sha256="b"*64, level="2",
                           commit_time_utc="2026-12-30T0" + cp[-1] + ":00:00Z")
-            self.pairs[cp, bits] = dict(shared, sparse_geomean="2")
+            self.pairs[cp, bits] = dict(shared, dense_geomean="2")
             for size in LENGTHS:
                 row = dict(shared, tokens=size, job_sha256=size.zfill(64), log_sha256=str(1000+len(self.refs)).zfill(64),
                            warm_pdb_match="yes", redos="0", speedup="2",
                            stock_ms="100", call_1_ms="800", call_2_ms="45", call_3_ms="55", warm_ms="50")
-                self.refs.append(dict(row, track="notoma"))
+                for call in ("1", "2", "3"):
+                    self.refs.append(dict(row, attention="dense", af3_fl_sp_mode="0", token_merging="off",
+                                          matching_files="19", call=call, warm="no" if call == "1" else "yes",
+                                          total_ms=row["call_" + call + "_ms"], measurement_start_utc="2026-12-30T10:00:00Z"))
                 self.rows.append(dict(row, recipe=RECIPE, log_sha256=str(5000+len(self.rows)).zfill(64),
                                       speedup="4", call_2_ms="24", call_3_ms="26", warm_ms="25",
                                       device="H100 SXM", reference="28175e1d", recycles="10", samples="5", steps="200"))
-        self.write("ob0-toma-timings.csv", self.refs)
+        self.write("ob0-dense-calls.csv", self.refs)
 
     def write(self, name, rows):
         with (self.root/name).open("w", encoding="utf-8", newline="") as stream:
@@ -62,12 +65,29 @@ class DiffusionTomaTest(unittest.TestCase):
                            ("warm_pdb_match", "no"), ("redos", "1"), ("call_2_ms", "nan"), ("call_3_ms", "0")):
             with self.subTest(field=key), self.assertRaises(ValueError):
                 self.points([dict(self.rows[0], **{key: value})] + self.rows[1:])
-        self.write("ob0-toma-timings.csv", self.refs[1:])
+        self.write("ob0-dense-calls.csv", self.refs[1:])
         with self.assertRaises(ValueError):
             self.points(self.rows)
 
+    def test_no_relabeling_a_sparse_or_combined_run(self):
+        with self.assertRaisesRegex(ValueError, "Unexpected ToMA inputs"):
+            self.points([dict(self.rows[0], recipe="sparse-r2t2-atom-off")] + self.rows[1:])
+        for name in ("ob0-sparse-diffusion-toma.csv", "ob0-toma-timings.csv"):
+            self.write(name, self.rows[:1])
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Reused log"):
+                self.points(self.rows)
+            (self.root / name).unlink()
+
+    def test_dense_control_is_complete_unmerged_and_matched(self):
+        for key, value in (("attention", "sparse"), ("af3_fl_sp_mode", "2"), ("token_merging", "on"),
+                           ("matching_files", "18"), ("call", "2"), ("warm", "yes"), ("redos", "1"),
+                           ("job_sha256", "c"*64), ("log_sha256", "f"*64), ("total_ms", "NaN")):
+            self.write("ob0-dense-calls.csv", [dict(self.refs[0], **{key: value})] + self.refs[1:])
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                self.points(self.rows)
+
     def test_rejects_changed_control_or_missing_pair(self):
-        self.pairs["C900", "16"]["sparse_geomean"] = "2.1"
+        self.pairs["C900", "16"]["dense_geomean"] = "2.1"
         with self.assertRaises(ValueError):
             self.points(self.rows)
         del self.pairs["C900", "16"]
