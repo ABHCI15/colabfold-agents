@@ -107,7 +107,7 @@ C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See t
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ compared with stock through C352. On 23 complexes at C370, mean DockQ changed by −0.0131 with 8-bit sparse attention against dense, with a 95% interval of −0.0252 to −0.0025.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/804176a4ea9a6596c0010a5c6cdc56d855d6e44c/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ compared with stock through C352. C370 mean DockQ versus dense on 23 complexes. Sparse attention changed by −0.0131 at 8-bit and −0.0009 at 16-bit. Diffusion ToMA changed by −0.0031 at 8-bit and −0.0025 at 16-bit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/bd8293e0beeabe80922e39a0cfb185e7816e426f/progress/ob0-dockq-history.png)
 
 The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) covers 23 complexes. **8-bit sparse attention remains experimental.** Across 18 seeds it averaged 0.0131 lower DockQ than dense attention.
 
