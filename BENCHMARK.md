@@ -12,7 +12,7 @@
 
 ## Measured example
 
-On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](README.md#team-progress) for current results.
+On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](CHALLENGE.md#h100-targets) for current results.
 
 WARP timed the candidate on a different H100 SXM from the one used for [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We kept the same stock measurements as [C219](#c219-repeat-sweeps) for continuity. Hardware and host differences can affect these ratios. For a direct comparison, rerun stock and the candidate on your GPU.
 

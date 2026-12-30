@@ -42,9 +42,20 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-The [results table](README.md#team-progress) shows [WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+We timed [WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
-Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of the seven warm speedups.
+Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
+
+| OpenBind-0 | 8-bit | 16-bit |
+|---|---:|---:|
+| Dense | 3.340× | 2.452× |
+| Sparse attention only (`--spatt`) | 3.655× | **2.688×** |
+| Diffusion token merging only (`--toma`) | 3.395× | 2.509× |
+| [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
+
+All three configurations used level 2, ten recycles, five samples and 200 steps. C370 predates `--spatt`. The labels show the equivalent settings on current builds. These are experimental timings. The latest [DockQ comparison against stock](README.md#openbind-0-accuracy-by-commit) covers C352.
+
+[Timings by length](BENCHMARK.md#diffusion-token-merging) · [Reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](#what-to-retest)
 
 ### Three WARP configurations
 
@@ -126,7 +137,7 @@ A result on the seven reference inputs is useful for tracking progress. To check
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) reached both original goals with sparse attention. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 16-bit goal. The [results table](README.md#team-progress) and [measurements by length](BENCHMARK.md#diffusion-token-merging) show all three configurations. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
+[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) reached both original goals with sparse attention. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 16-bit goal. The [results table](#h100-targets) and [measurements by length](BENCHMARK.md#diffusion-token-merging) show all three configurations. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
 **Check geometry as well as DockQ.** The [C369 8-bit comparison](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion) found many more interchain overlaps with sparse diffusion even though mean DockQ barely moved. C370 keeps all diffusion keys by default. When testing a new selector, compare with `AF3_TOK_SP=0` on the same complexes. Record overlap rates across samples and for the top prediction per seed. A change in which seed succeeds on a hard target can still leave the overall success rate intact.
 
