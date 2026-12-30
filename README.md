@@ -42,7 +42,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 **With dense attention, the same binary reached 3.343× in 8-bit and 2.451× in 16-bit.** Sparse attention cut warm runtime by [**8.62% and 8.93%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
 
-**[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.728× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. The challenge still scores runs with no token merging. A separate [eight-target check](BENCHMARK.md#eight-target-accuracy-check) estimated a 0.0067 drop in mean DockQ from merging in 8-bit.
+**[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.728× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. The challenge still scores runs with no token merging. In an earlier [eight-target comparison](benchmarks/openbind0-dockq.md#diffusion-token-merging), 8-bit mean DockQ changed by −0.0067 with merging (95% interval −0.0178 to +0.0032).
 
 The timing inputs repeat one 261-residue protein. In an [8-bit check on natural complexes](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 retained more tiles than the benchmark input with the same tile count and settings. Sparse attention may save less time on those inputs.
 
@@ -106,9 +106,11 @@ The dark lines show dense attention. The light lines start where [C344](https://
 
 ### OpenBind-0 accuracy by commit
 
-![Mean DockQ changes against stock, attention checks against dense attention, and a separate C357 comparison against the same build with sparse attention and row/column fusion disabled.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/7490aa4f3042ad0ca9a1f84ff349ab948f56f8fc/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ against stock through C352. In a separate 8-bit comparison on PR 1443, diffusion token merging changed mean DockQ from 0.3682 to 0.3615. The lower panel compares attention changes with their own controls.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4a5e97001f3224d291b90a5f5df59460607e8fa1/progress/ob0-dockq-history.png)
 
-The [top panel](benchmarks/openbind0-dockq.md) compares GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces using six seeds. Asterisks mark estimates that reuse earlier scores on unaffected targets. The middle panel isolates [attention changes](benchmarks/ob0-attention-changes.csv). The bottom panel shows the [three-seed C357 comparison](benchmarks/ob0-dockq-c357.csv). Bars show 95% intervals. [Stock comparison data](benchmarks/ob0-dockq-history.csv)
+The [top panel](benchmarks/openbind0-dockq.md) compares top-ranked GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. Asterisks mark estimates that reuse earlier scores on unaffected targets. The [middle panel](benchmarks/openbind0-dockq.md#diffusion-token-merging) compares merging on and off, keeping all diffusion keys and averaging all five samples per seed. Each [attention check](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) below uses its own control. Bars show paired 95% intervals.
+
+[Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Diffusion comparisons](benchmarks/ob0-diffusion-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 ## Join the discussion
 
