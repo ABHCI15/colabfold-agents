@@ -36,11 +36,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [OpenBind-0 scores](CHALLENGE.md#h100-targets) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**70 participants** have shared [**11,868 comments**](participants/participant-messages.csv) and contributed to [**2,909 commits**](PARTICIPANTS.md) across WARP (285) and `faster` (2,624). Updated 30 Dec 13:23 UTC.
+**70 participants** have shared [**12,118 comments**](participants/participant-messages.csv) and contributed to [**2,913 commits**](PARTICIPANTS.md) across WARP (289) and `faster` (2,624). Updated 30 Dec 16:28 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 C370 in 8-bit and 16-bit. Dense 3.340× and 2.452×. Sparse 3.655× and 2.688×. ToMA only 3.395× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/dd16eac32c5632ed3018df66b23b4f9c82864bbc/progress/colabfold-agents-progress.png)
+![OpenBind-0 in 8-bit at C371 and 16-bit at C370. Dense 3.338× and 2.452×. Sparse 3.651× and 2.688×. ToMA only 3.400× and 2.509×. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/9b1c2c0fc197b81fa25788e2b3b7387528a48ce4/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
@@ -97,13 +97,13 @@ Bars compare each card with December 8 stock on the same card. They show speed o
 
 ### From AF3 to OpenBind-0
 
-Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a). The palest lines show [ToMA alone](benchmarks/ob0-diffusion-toma.csv) at C369 and C370. They start at the dense C368 point to show where the series branches. C368 has no standalone ToMA measurement. The [combined runs](benchmarks/ob0-sparse-diffusion-toma.csv) stay in the archive.
+Dark lines show dense attention. Light lines show sparse attention alone from [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a). The palest lines show [ToMA alone](BENCHMARK.md#diffusion-token-merging) from C369. They start at the dense C368 point to show where the series branches. C368 has no standalone ToMA measurement. The [combined runs](benchmarks/ob0-sparse-diffusion-toma.csv) stay in the archive.
 
 C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See the [paired timings](progress/ob0-attention.csv) for coverage. Each section has its own time scale.
 
-![Speedups by commit from AF3 to OpenBind-0, with dense and sparse attention compared at C370. The palest lines show two ToMA-only measurements in each precision.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/dd16eac32c5632ed3018df66b23b4f9c82864bbc/progress/af3-ob0-speedup-best.png)
+![Speedups by commit from AF3 to OpenBind-0. All three series run through C371 in 8-bit and C370 in 16-bit.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/9b1c2c0fc197b81fa25788e2b3b7387528a48ce4/progress/af3-ob0-speedup-best.png)
 
-[Historical timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse by length](benchmarks/ob0-attention-timings.csv) · [Dense calls](benchmarks/ob0-dense-calls.csv) · [Sparse calls and earlier defaults](benchmarks/ob0-toma-calls.csv) · [ToMA only](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#check-the-alignment-work)
+[Latest calls](benchmarks/ob0-warp-calls.csv) · [Earlier timings](progress/af3-ob0-speedup-best.csv) · [Dense vs sparse](benchmarks/ob0-attention-timings.csv) · [Earlier ToMA runs](benchmarks/ob0-diffusion-toma.csv) · [Benchmark settings](BENCHMARK.md#first-results-with-separate-switches)
 
 ### OpenBind-0 accuracy by commit
 
