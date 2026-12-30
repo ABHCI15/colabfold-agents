@@ -343,11 +343,10 @@ The [one-length walkthrough](BENCHMARK.md#try-one-length) starts at 200 tokens f
 
 | What changed? | First choice for the next trial |
 | --- | --- |
-| `faster`, editing one checkout | Run `bash build.sh af3 --incremental` **every time**, including the first build. Substitute the port you are editing. |
+| `warp-hopper` or `faster`, repeated edits in one checkout | Use `bash build.sh af3 --incremental` from the first build onward. See [WARP](#rebuild-selected-warp-kernels) or [faster](#edit-one-checkout-on-faster). |
 | `faster`, copied trees or frequent `--define` changes | Use [`dev/fastcc`](#reuse-objects-across-faster-checkouts) with a private cache and ordinary `bash build.sh af3`. |
 | `faster`, editing one kernel in a large unit | For trials, [compile by kernel](#test-one-large-cuda-unit-on-faster) with the matching LLVM tools. |
-| `warp-hopper`, one supported Hopper kernel | Keep a [complete split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). [Preview and relink](#rebuild-selected-warp-kernels) the variants the profile actually used. |
-| WARP, wider source changes | Build a new split. With a compatible base, [overlap the front end](#if-a-build-slows-down-check-which-step-is-slow). |
+| WARP, one of the remaining supported launchers | [Check the launcher](#check-warp-launchers) before using a matching saved development build. |
 | First reference timing, or a candidate ready for a score | Use a complete build covering the workload. [The benchmark recipe](BENCHMARK.md#build-and-prepare-once) works for both branches. |
 
 **Check the build exit status before running or copying a binary.** A previous executable can survive a failed build. Use Bash to invoke `build.sh`, chain dependent steps with `&&`, and record the revision, changed file, flags, cache hits and elapsed time through the link. Keep compile time separate from warm inference.
@@ -401,136 +400,46 @@ Without those tools the command exits before building. Targets at `compute_100` 
 
 ### Rebuild selected WARP kernels
 
-**Check your launcher before a trial.** Run `python3 -B dev/opus/build/check-launchers.py --compile --dispatcher NAME` with your route in place of `NAME`. The check needs the CUDA toolkit and no GPU. It takes more than a successful extraction to confirm the launcher compiles.
-
-**All 23 launchers compile with CUDA 13.0.** [ORBIT’s fix](https://github.com/sokrypton/colabfold-cuda/pull/1721#issuecomment-8232911304) landed in [fb2ca79d](https://github.com/sokrypton/colabfold-cuda/commit/fb2ca79dac0d4cb64fd8b5e00623b8939e68cfde). We checked all 23 against a matching C372 split and the ten repaired routes against C373. For the separate `--up-launcher` path, also include [DAYLIT’s follow-up](https://github.com/sokrypton/colabfold-cuda/pull/1725#issuecomment-8233122201). On the older [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095) build, [BIO-RAT’s report](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232286324) led to [ten compiler failures](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232409292) despite successful extraction. If a launcher fails, try a runtime switch or rebuild the affected units in a matching split.
-
-Give each trial a fresh `--cache` directory. You can reuse `--object-cache`. Stop if a command fails. A reused trial directory can still contain an earlier executable and manifest.
-
-On Hopper, [four focused trials](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8134868480) took **7.02–8.48 seconds** each through linking and inspection on an existing split. The first split takes minutes. The older `dev/opus/fastbuild.sh` stubs out kernels and changes host optimization. Keep it out of end-to-end comparisons.
-
-To replay the **C338 example** for 16-bit attention, keep `work` from [the first split](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split). This example previews one specialization seen in a profile. Replace the label with one from your own run.
+**For current `warp-hopper`, start with the native incremental build.** [The AF3 split](https://github.com/sokrypton/colabfold-cuda/commit/fa289b3163dd1e8b237308c444d7eb52250052d0) moved 2,077 Hopper kernels into 15 new CUDA files. The first run builds the executable and stores objects in `.build/cf-af3/`. Run the same command after editing a source file. A change to a shared header can rebuild several objects.
 
 ```bash
-: "${work:?Set work to the directory containing the base split}"
-trial=$(mktemp -d "$work/trial.XXXXXXXX") &&
-quick=(python3 -B dev/opus/build/warp-quick.py --src "$PWD"
-       --relink "$work/base" --cache "$trial" --object-cache "$work/objects"
-       --dispatcher flash16 --new-only --verify
-       --focus 'streamRows16_4x4K<64,false,130,false,true,false,true>') &&
-"${quick[@]}" --list
+time bash build.sh af3 --incremental && sha256sum cf-af3
 ```
 
-In a C338 preview this selected one of 227 variants for rebuilding. Once the preview matches your profile, run `time "${quick[@]}"` in the same Bash session. Check `selected` in `$trial/cf-af3-dispatch.json` and confirm that `$trial/cf-af3-dispatch` launches the changed code. Run an unchanged control the same way in a separate trial directory. Unselected existing variants keep the old code. If the helper rejects the edit, follow the full split instructions below.
+Use the checkout’s pinned `cpp` submodule. Keep the toolkit, architecture, flags and include paths the same across builds. The script selects a job count automatically. If your host can accommodate four compiler processes, use `--jobs=4` to cap a larger default and keep it fixed between runs. Set the CUDA toolkit path for the whole shell. A one-command `PATH=…` override can switch you back to a different compiler on the next run.
+
+**Where to edit the [first split](https://github.com/sokrypton/colabfold-cuda/tree/47594b110bf29fa14281098d69d2ec7865bef855/af3/src)**
+
+| Change | Files under `af3/src/` |
+| --- | --- |
+| Atom projection or feed-forward kernel | `atomffn90ln.cuh`, `atomffn90t.cuh`, `atom90_kernels.cuh`. The selector belongs to `atom90_tu.cu` and the host calls to `atom90_host.cuh`. |
+| Triangle output or fused gate | `tout90_kernels.cuh` or `goutggin90_kernels.cuh`. Update the matching `*_decl.cuh` and `*_tu.cu` when a signature or specialization changes. |
+| Triangle attention | `flash90_stream.cuh` supplies eight units, split by precision and final tile size. Check `flash90.cuh` for dispatch. |
+| Token attention | `tok90_kernels.cuh` supplies four units. Check `tok90_decl.cuh` and the owning `tok90_*_tu.cu` for a new specialization. |
+
+Edit shared switch defaults in the [common device headers](https://github.com/sokrypton/colabfold-cuda/commit/47594b110bf29fa14281098d69d2ec7865bef855) or pass `--define=NAME=VALUE`. Use the [build guide in your checkout](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) for current file owners and options. The [output and timing checks](https://github.com/sokrypton/colabfold-cuda/commit/fa289b3163dd1e8b237308c444d7eb52250052d0) cover a build change. Warm folding speed is still scored separately.
 
 ### Check WARP launchers
 
-**Use the tools in your checkout.** [WARP’s Hopper build tools](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) live alongside the CUDA sources on `warp-hopper` starting with [`53980c47`](https://github.com/sokrypton/colabfold-cuda/commit/53980c470a8f182ab9deccb6a5aacb39e7da4044). Check out the branch with its pinned `cpp` submodule. Run this from the repository root with Python 3.10 or later.
+The [optional development tools](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#check-launcher-changes-before-sending-a-patch) ship with the source. At `47594b110`, eight launchers still use the quick builder. The check lists 15 that moved to native builds. For those 15, edit the source and use `bash build.sh af3 --incremental`.
 
 ```bash
+# Check the launchers in this checkout without CUDA or a GPU.
 python3 -B dev/opus/build/check-launchers.py
+
+# Compile one supported incoming triangle launcher. Requires CUDA tools, no GPU.
+python3 -B dev/opus/build/check-launchers.py --compile --dispatcher tin
 ```
 
-This checks that the helper recognizes the launchers in your checkout. It needs no GPU or CUDA toolkit. If a change breaks the check, update the helper in the **same PR**. Include build fixes for this branch in PRs targeting `warp-hopper`.
-
-**Check generated CUDA before the first split.** With [`04f0f096`](https://github.com/sokrypton/colabfold-cuda/commit/04f0f096b06a2a84ebfdf3fd99d61d0f08cdd013) or newer, run the optional compiler check on a machine with `nvcc`, `g++`, `nm` and `cuobjdump` on `PATH`. It needs no GPU or prebuilt split.
-
-```bash
-python3 -B dev/opus/build/check-launchers.py --compile
-```
-
-This catches missing declarations that the Python check can miss. Add `--dispatcher tok3` to check just one route. Use `--relink` in a separate invocation once a matching split exists. The final link still checks external symbols.
+If a launcher edit breaks its parser, update both in the same PR. For a supported route, [prepare a development build](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#make-the-first-split) from the same source layout. Then [preview the kernel selection and relink](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#rebuild-a-kernel) with a fresh trial directory. A saved split from before the file move has different owners. Start a new one when crossing the split.
 
 ### If a build slows down, check which step is slow
 
-Use an existing switch for the first comparison. For a launcher or kernel edit, run `--compile --dispatcher NAME` with the affected route, then try the matching quick relink. On [C272](https://github.com/sokrypton/colabfold-cuda/commit/39a8d5b02b0b7a4537261fac2717293146f2638e), all 22 launchers passed extraction but six failed object compilation. The [C273 helper](https://github.com/sokrypton/colabfold-cuda/commit/698ffc8c553758a50dc9c95c8683bd95efcb0ef8) passed all 22 compiler checks. The six affected relinks took 4–18 seconds on the test machine.
+Measure the first build, the next unchanged build and a real edit separately. An unchanged incremental build should skip compilation and linking. For an unexpected rebuild, check `command -v nvcc`, `nvcc --version`, `git rev-parse HEAD:cpp`, your flags and the headers shared by the affected files. Avoid editing source or include directories while the compiler is reading them.
 
-For a full split, compare the compiler times in `.sp/p*.csv` and check how many templates stayed in the main part. A long-lived list can keep hundreds of unnecessary kernels there. In one paired C272 build on Modal, the same source took 25m 18s with 1,407 templates in the main part and 8m 21s with 464. Both builds passed registration checks and produced matching results across six modes and seven lengths. Use a fresh, checked split as `--previous` if an old list is imbalanced. Keep the device-global scans enabled and verify each new executable. The two builds produced different machine code for 280 of 3,710 device functions.
+**Keep control and trial on the same build path.** On WARP, `bash build.sh af3 --split-compile=N` sets the assembler count. The optional `warp-split.py --split-compile N` also changes how nvcc optimizes the code. The same number can produce different GPU instructions. Record the command and toolchain with your timings.
 
-1. Follow the [build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#make-the-first-split) to make a complete split and replay its checks. The first build takes minutes. Use `--jobs` to limit CPU and memory use while keeping `--parts` fixed.
-2. Run `python3 -B dev/opus/build/check-launchers.py --relink "$work/base"` to compile the host launchers against your split. Add `--dispatcher tt16` to check just the three-warpgroup triangle path.
-3. [Rebuild the kernel](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build#rebuild-a-kernel) once on unchanged source, then again with your edit. Use separate output directories and the same options. Check the selected variants with `--list`. In `tin`, `flash8` and `flash16`, `--focus` adds to the variants selected by a body edit. Combine `--new-only` with one `--focus` per full kernel name to narrow the trial.
-4. Compare outputs and warm timings. Confirm a gain on a complete build. Use a fresh split after changing the toolchain or shared dependencies. Keep generated binaries and caches outside Git.
-
-For a short `flash90K` or `flash90K_q6Fold` body edit, [C274](https://github.com/sokrypton/colabfold-cuda/commit/295d65c22e66b69ac5d2ca24666e7459845c56ba) supports a direct relink. From the source root, set `edited` to a separate edited checkout. Preview the exact names against your own split, then repeat with one `--focus` per selected name in place of `--list`.
-
-```bash
-: "${work:?Set work to the directory containing the base split}"
-trial=$(mktemp -d "$work/flash-trial.XXXXXXXX") &&
-python3 -B dev/opus/build/warp-quick.py \
-  --src "$edited" --relink "$work/base" --cache "$trial" \
-  --flashk --list
-```
-
-Use one visible GPU for a binary that rebinds the overflow flag. On x86-64 with CUDA 13.0 and GNU gold, three 200-token variants compiled, linked and passed the helper’s checks together in 6.54 seconds with three workers and an empty cache. This excludes GPU testing.
-
-The [helper reads the pair precision](https://github.com/sokrypton/colabfold-cuda/blob/295d65c22e66b69ac5d2ca24666e7459845c56ba/dev/opus/build/warp-quick.py#L483-L514) from `af3.cu` and `fp8pair.cu` and rejects conflicting defaults. This supports a standard FP16 pair stream. If you overrode `AF3_Z_F16` on the compiler command line, verify that both builds use that override before comparing them.
-
-For the 400-token attention path, [C275](https://github.com/sokrypton/colabfold-cuda/commit/4ca4c0de0c7cfba8c155c43c57286c29fb30991b) adds `--dispatcher tok400` for `tok90R400_128ctaK` and `tok90R400_128E8K`. Use `--dispatcher tok4` for `tok90R4_128ctaK`. To check the unchanged 400-token path on an existing split, run
-
-```bash
-: "${work:?Set work to the directory containing the base split}"
-trial=$(mktemp -d "$work/tok400-check.XXXXXXXX") &&
-python3 -B dev/opus/build/warp-quick.py \
-  --src "$work/base" --relink "$work/base" --cache "$trial" \
-  --dispatcher tok400 --focus tok90R400_128ctaK --focus tok90R400_128E8K \
-  --jobs 4 --gold --verify
-```
-
-With the same toolchain, an empty cache and four workers, the three 400-token variants took 5.46 seconds together. The [register check](https://github.com/sokrypton/colabfold-cuda/blob/4ca4c0de0c7cfba8c155c43c57286c29fb30991b/dev/opus/build/warp-quick.py#L1577-L1625) catches a known hang in token kernels when the producer and consumers request more registers than their block received. It checks cached objects too. A successful build still needs a short GPU run.
-
-[C276](https://github.com/sokrypton/colabfold-cuda/commit/1276a9207dc99b7cdcfda8bb56085cc8107ba7ae) adds 47 half-precision `upSwigluF16` variants and six fused atom FFN/QKV variants to the [quick helper](https://github.com/sokrypton/colabfold-cuda/blob/1276a9207dc99b7cdcfda8bb56085cc8107ba7ae/dev/opus/build/warp-quick.py#L1799-L1819). Run `--list` against your split and pass the exact labels you need with `--focus`. In a cold test on C275 with nine workers, nine profiled variants took 6.52 seconds including linking and checks. All nine matched the original GPU instructions byte for byte.
-
-**For a full rebuild on the same host**, add `--previous "$work/base" --overlap-front-end` to [the split command](https://github.com/sokrypton/colabfold-cuda/blob/1276a9207dc99b7cdcfda8bb56085cc8107ba7ae/dev/opus/build/warp-split.py#L202-L266) with a fresh `--slot`. Use a validated previous split and keep the part count, toolchain and shared dependencies fixed. The compiler builds fresh CUDA objects while it checks the kernel assignments. If those assignments differ, it discards the provisional work. Omit these flags for the first build.
-
-**If a template signature changed**, the old compiler symbol names may no longer match. To [predict the new assignments](https://github.com/sokrypton/colabfold-cuda/blob/9cf3582bc95d5288f9e21c985219e6a994007b57/dev/opus/build/README.md#L112-L131), run `python3 -B dev/opus/build/export-family.py "$work/base" > "$work/family.json"` against a checked split. For the new cold build, use a fresh slot and `--family-hints "$work/family.json"` alone. Omit `--previous`, `--overlap-front-end`, `--pin-hints` and `--discover-pins`.
-
-In a WARP replay this caught all 40 assignments missed by a hand-edited list, but put 75 additional kernels in the main part. Look for `Repeating with` in the build log and check the main part’s compile time. For the same revision, prefer exact pin hints.
-
-**Check the cost before preparing a host-only relink.** Both [preparing the base](https://github.com/sokrypton/colabfold-cuda/blob/f29802cc0a4d77d0f0114de69e6675365bfb7a25/dev/opus/build/warp-split.py#L669-L676) and [checking the edit](https://github.com/sokrypton/colabfold-cuda/blob/f29802cc0a4d77d0f0114de69e6675365bfb7a25/dev/opus/build/warp-split.py#L837-L849) generate PTX for the entire device translation unit. In [one WARP trial](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8169620588), we stopped preparation after more than ten minutes in one compiler process, before any side part compiled. For a one-off change, try the ordinary overlapping split first. Keep the device checks enabled when using host-only mode.
-
-**For a strictly host-side edit**, a [prepared split](https://github.com/sokrypton/colabfold-cuda/blob/a6bf65c5b3f973d7058fb91fa1fb96f72d1285fc/dev/opus/build/README.md#make-the-first-split) can be used with `--previous "$work/base" --host-only` and a fresh output slot. Build the reference with `--prepare-host-only` first. Keep the machine, compiler and compile options fixed. [An older helper missed a cluster dimension change](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8136125711). [The updated check](https://github.com/sokrypton/colabfold-cuda/commit/f4243b1630b362bbc07528e1eb0dc00cccfca96c) verifies both device IR and PTX. For launch attributes, device changes or edits visible only in a side part, use a new full split.
-
-In one comparison on a 24-CPU, 96 GiB worker, the C275 full build took 527 seconds in sequence and 406 seconds with overlap, including packaging and transfer. The two builds had the same GPU instructions and resource counts. C276 took 403 seconds with overlap. These are build times. The benchmark measures warm inference separately.
-
-For a full split, [PR #275](https://github.com/sokrypton/colabfold-cuda/pull/275) lets a retry reuse clean objects from the same build. A single-pass build has no retry time to save.
-
-In [three C272 attention trials](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8060543102), compiling two or three selected variants took **8.14–9.56 seconds** through linking and inspection. The first edit rebuilt all 219 and took 123.55 seconds. Check `selected` in `cf-af3-dispatch.json` against the variants your profile actually ran. Unselected variants keep their previous code. A listed kernel can still require a fresh split when you change a shared launcher. Preview the edited source with `--list`.
-
-On [C222](https://github.com/sokrypton/colabfold-cuda/commit/eeb64838b8900446c395dc4c5725e0c22ef21606) the source check took 0.59 seconds. All 21 launchers also compiled and listed against the saved split. A `tt16` rebuild of three kernels took 7.73 seconds including linking and inspection on Linux x86-64 with CUDA 13.0, GNU gold, a cached launcher and cold device objects. These measurements exclude the initial build and GPU execution.
-
-**Editing a token launcher.** [ANaka’s PR #99](https://github.com/sokrypton/colabfold-cuda/pull/99) landed in [`f6b68b44`](https://github.com/sokrypton/colabfold-cuda/commit/f6b68b44e9b0aca6690a5b854783f8f75f4b5ef6). You can now reuse cached device code for host-only edits inside the `tok3vt` and `tok4` launchers. Rebuild the affected kernels when a signature or device body changes.
-
-**Rebuilding the full R3 token attention path.** From [`0fbfb066`](https://github.com/sokrypton/colabfold-cuda/commit/0fbfb066532fc7e43ce73b530e37b83b4b24080c), `warp-quick.py --dispatcher tok3f` covers the `runR3Full` launcher and `tok90R3FullK`. With a matching full split already available, a cold rebuild of its four variants took 8.64 seconds on our build host, including the link and static checks. GPU testing is separate. If you edit both the launcher and a kernel, leave out `--new-only` so they rebuild together.
-
-**ZeroY experiments.** [PR #104](https://github.com/sokrypton/colabfold-cuda/pull/104) by ANaka with KITE landed in [`04a3eb91`](https://github.com/sokrypton/colabfold-cuda/commit/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0). The quick builder now requests a fresh split for shared predicates or launchers. A `zy16all` device-body edit still tests only the OUT and DOWN paths. Use a fresh build to include [direct callers such as aggProjLaunch](https://github.com/sokrypton/colabfold-cuda/blob/04a3eb91ff1e4b442d3a60346736d6e5aa33ffd0/af3/src/diffusion.cuh#L2392-L2413).
-
-<details>
-<summary>Preview a small attention experiment with the C226 build helper</summary>
-
-For a `flash8` kernel body edit, [the helper](https://github.com/sokrypton/colabfold-cuda/blob/2154484899d07099be66e2536db412ec27315ffb/dev/opus/build/warp-quick.py#L4213-L4245) normally rebuilds the entire changed family. `--focus` adds requests. Use `--new-only` plus exact names to test a subset. New specializations are always included. Other existing variants keep their previous code, so check which ones your workload actually launches.
-
-Here is a **selection preview** using four variants seen in a C226 profile. From the source root, with `$work/base` from the build guide, run
-
-```bash
-: "${work:?Set work to the directory containing the base split}"
-trial=$(mktemp -d "$work/flash8-check.XXXXXXXX") &&
-python3 -B dev/opus/build/warp-quick.py \
-  --src "$PWD" --relink "$work/base" --cache "$trial" \
-  --dispatcher flash8 --list --new-only \
-  --focus 'streamRows8_4x4K<48,true,24,false,true,true,false,2>' \
-  --focus 'streamRows8_4x4K<48,true,24,false,true,true,true,2>' \
-  --focus 'streamRows8_4x4K<48,true,124,false,true,true,false,2>' \
-  --focus 'streamRows8_4x4K<48,true,124,false,true,true,true,2>'
-```
-
-With a change confined to this kernel body, the preview selected 4 of 147 variants. Removing `--new-only` selected all 147. The unchanged control and the trial selected the same four with the command above. Counts depend on the revision and the edit.
-
-Use a separate cache for each arm and remove `--list` to build. Check the actual dispatch and outputs in both arms. Wider edits need a wider test. The `tt16` and `atompl` routes always rebuild their complete groups.
-
-</details>
-
-**Changing the number of threads in an attention block.** For these trials, run `python3 -B dev/opus/build/check-flash-bounds.py` from the source root. The test needs a C++17 compiler and runs on the CPU. [ANaka and KITE](https://github.com/sokrypton/colabfold-cuda/pull/114) added checks in [f33c830d](https://github.com/sokrypton/colabfold-cuda/commit/f33c830da475969763ac9de69d727fb5eeae15f8) that match the launch size to the selected kernel. A matching size alone cannot tell you whether the kernel still has enough warps to load its data. Check the producer and consumer roles before running a modified kernel.
+For earlier checkouts, the [pre-split build notes](https://github.com/sokrypton/colabfold-agents/blob/b24d8a2f5b0985a0c6b34bdb4e62bbb92594188d/CHALLENGE.md#rebuild-selected-warp-kernels) include the older launcher names, cache examples and measurements. Use each checkout’s own tools.
 
 **Selecting kernels from a profile.** [WARP C226](https://github.com/sokrypton/colabfold-cuda/commit/2154484899d07099be66e2536db412ec27315ffb) preserves full kernel names. Earlier logs can cut names off at 90 characters, before the closing `>`. [CZ reproduced this](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980270682) and [KITE confirmed it with a CUPTI trace](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-7980293457). Use `--from-profile` for supported kernel body relinks. `--dispatcher` rejects `--from-profile`. For a selective dispatcher trial, pass the names explicitly as shown above. A top-N profile can omit less expensive kernels. Check the selection with `--list`. If a log contains a kernel that the current split cannot replace, verify the revision, inspect the available names and use explicit `--focus` selections for the intended family.
 

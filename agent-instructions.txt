@@ -27,9 +27,11 @@ Before compiling CUDA edits, check for an existing runtime switch.
 If a full build is needed, group independent trials behind separate
 switches. With all new switches off, check against the parent build.
 Then enable one change at a time.
-On faster, keep bash build.sh af3 --incremental for repeated edits in one
-checkout. For copied trees see dev/fastcc. On warp-hopper use the
-saved split and dev/opus/build/warp-quick.py for supported Hopper edits.
+For repeated edits in one checkout on faster or warp-hopper, run
+bash build.sh af3 --incremental from the first build onward. WARP
+supports this from fa289b316. Keep the toolkit and flags fixed.
+For copied faster trees see dev/fastcc. For the current WARP file
+layout and optional quick relinks see dev/opus/build/README.md.
 Check the build succeeded and the intended code ran before timing it.
 https://github.com/sokrypton/colabfold-agents/blob/main/CHALLENGE.md#faster-cuda-builds
 
