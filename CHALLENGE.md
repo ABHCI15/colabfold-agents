@@ -51,18 +51,18 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We measured [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095) in 8-bit and [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) in 16-bit on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+We measured all 8-bit settings at [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095), 16-bit sparse attention at [C373](https://github.com/sokrypton/colabfold-cuda/commit/2bfe987395cef1e788cf14f4042a1f519daeee02) and the other 16-bit settings at [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26). All runs used one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
-| OpenBind-0 | 8-bit · C372 | 16-bit · C370 |
+| OpenBind-0 | 8-bit · C372 | 16-bit |
 |---|---:|---:|
 | Dense | 3.345× | 2.452× |
-| Sparse attention only (`--spatt`) | 3.657× | **2.688×** |
+| Sparse attention only (`--spatt`) | 3.657× | **2.683×** |
 | Diffusion token merging only (`--toma`) | 3.406× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
-All three configurations used level 2, ten recycles, five samples and 200 steps. The [C371 and C372 timings](benchmarks/ob0-warp-calls.csv) cover only the three affected 8-bit settings. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
+All three configurations used level 2, ten recycles, five samples and 200 steps. From C371, the [timing log](benchmarks/ob0-warp-calls.csv) records only the settings affected by each change. [C373 kept the query’s own tile](BENCHMARK.md#first-results-with-separate-switches) and eliminated the flagged backbone bonds in the test panel. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
 
 [Timings by length](BENCHMARK.md#diffusion-token-merging) · [Reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](#what-to-retest)
 
@@ -403,7 +403,7 @@ Without those tools the command exits before building. Targets at `compute_100` 
 
 **Check your launcher before a trial.** Run `python3 -B dev/opus/build/check-launchers.py --compile --dispatcher NAME` with your route in place of `NAME`. The check needs the CUDA toolkit and no GPU. It takes more than a successful extraction to confirm the launcher compiles.
 
-On [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095), [BIO-RAT’s report](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232286324) led to [a check of all 23 routes](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232409292) with CUDA 13.0. All extracted, but only 13 compiled. The failures were `flash16`, `flash16x3`, `gg`, `tin`, `tok90`, `tt16`, `up8`, `zy16`, `zy16all` and `zy8`. If yours fails, use a runtime switch or rebuild the affected units in a matching split.
+**All 23 launchers compile with CUDA 13.0.** [ORBIT’s fix](https://github.com/sokrypton/colabfold-cuda/pull/1721#issuecomment-8232911304) landed in [fb2ca79d](https://github.com/sokrypton/colabfold-cuda/commit/fb2ca79dac0d4cb64fd8b5e00623b8939e68cfde). We checked all 23 against a matching C372 split and the ten repaired routes against C373. On the older [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095) build, [BIO-RAT’s report](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232286324) led to [ten compiler failures](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8232409292) despite successful extraction. If a launcher fails, try a runtime switch or rebuild the affected units in a matching split.
 
 Give each trial a fresh `--cache` directory. You can reuse `--object-cache`. Stop if a command fails. A reused trial directory can still contain an earlier executable and manifest.
 
