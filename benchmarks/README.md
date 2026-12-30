@@ -7,7 +7,8 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
 | H100 SXM, dense vs sparse attention | [Geometric means](../progress/ob0-attention.csv) · [Per length](ob0-attention-timings.csv) · [Dense calls](ob0-dense-calls.csv) · [Protocol](../BENCHMARK.md#dense-and-sparse-attention) |
-| H100 SXM, C322–C357 with archived token-merging runs through C351 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
+| H100 SXM, C361 8-bit CUPTI profile | [Warm times and interpretation](ob0-c361-cupti/README.md) · [By length](ob0-c361-cupti/profiles.csv) | [120 kernels](ob0-c361-cupti/kernels.csv) · [By family](ob0-c361-cupti/families.csv) |
+| H100 SXM, WARP results since C322 with archived token-merging runs through C351 | [Per length](ob0-toma-timings.csv) · [Sweeps](ob0-toma-sweeps.csv) | [Calls](ob0-toma-calls.csv) · [Paired gain](ob0-toma-comparison.csv) · [Controls](../BENCHMARK.md#check-the-alignment-work) |
 | H100 SXM, C351 with sparse attention and merging | [Test and stage times](ob0-sparse-toma-c351.md) · [By length](ob0-sparse-toma-c351.csv) | [42 calls](ob0-sparse-toma-c351-calls.csv) · [Three-seed DockQ](ob0-sparse-toma-dockq-c351.md) |
 | H100 SXM, WARP C312 | [December 27 sweep](bench7-c312.csv) | [Calls](bench7-c312-calls.csv) · [Baseline and build](../BENCHMARK.md#measured-example) |
 | H100 SXM, WARP C219 | [Reported sweep](bench7-c219.csv) · [First sweep](bench7-c219-first.csv) | [Reported](bench7-c219-calls.csv) · [First](bench7-c219-first-calls.csv) |
