@@ -2,10 +2,12 @@
 
 import argparse
 import csv
+import math
 from collections import Counter, defaultdict
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from statistics import geometric_mean
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +86,23 @@ def reconcile(key, pair, rollup, reference, dense, default):
     return changed, before - after, dense_ms[1:], default_ms[1:]
 
 
+def check_summary(key, rollup, rows):
+    # The per-length means have already been reconciled against calls 2 and 3.
+    def speedup(field):
+        ratios = [float(Decimal(row["stock_ms"]) / Decimal(row[field])) for row in rows]
+        require(all(math.isfinite(x) and x > 0 for x in ratios), f"{key}: invalid {field} speedup")
+        return geometric_mean(ratios)
+
+    dense, sparse = speedup("dense_ms"), speedup("sparse_ms")
+    expected = {"dense_geomean": dense, "sparse_geomean": sparse, "sparse_speedup_vs_dense": sparse / dense,
+                "time_saved_pct": 100 * (1 - dense / sparse)}
+    for field, value in expected.items():
+        # Older percentages have five decimal places. Ratios have nine.
+        tol = 5e-6 if field == "time_saved_pct" else 5e-10
+        require(math.isfinite(value) and math.isclose(float(rollup[field]), value, rel_tol=0, abs_tol=tol),
+                f"{key}: mismatched {field}")
+
+
 def tally(rows):
     wins = sum(delta > 0 for delta, _, _ in rows)
     ties = sum(delta == 0 for delta, _, _ in rows)
@@ -138,6 +157,7 @@ def audit(root, through=None):
         starts[key[0]].add((reference["measurement_start_utc"], dense_calls[0]["measurement_start_utc"]))
         jobs.add(reference["job_sha256"])
     for key in groups:
+        check_summary(key, rollups[key], [pairs[(*key, length)] for length in LENGTHS])
         require(wins[key] == int(rollups[key]["sparse_faster_lengths"]), f"{key}: mismatched faster-length count")
 
     offsets = []
