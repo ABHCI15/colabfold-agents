@@ -61,18 +61,18 @@ We tested sparse attention and diffusion token merging **separately** on 23 prot
 
 | Option | Seeds | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Sparse, 8-bit | 12 | 0.3519 → 0.3391 | −0.0128 [−0.0240, −0.0023] | −0.0133 [−0.0255, −0.0017] | 105 → 101 |
+| Sparse, 8-bit | 18 | 0.3484 → 0.3353 | −0.0131 [−0.0252, −0.0025] | −0.0122 [−0.0245, −0.0012] | 153 → 139 |
 | Sparse, 16-bit | 6 | 0.3294 → 0.3302 | +0.0008 [−0.0141, +0.0135] | −0.0004 [−0.0147, +0.0123] | 53 → 64 |
 | ToMA, 8-bit | 6 | 0.3449 → 0.3410 | −0.0039 [−0.0113, +0.0026] | −0.0071 [−0.0139, −0.0013] | 55 → 49 |
 | ToMA, 16-bit | 6 | 0.3294 → 0.3287 | −0.0008 [−0.0062, +0.0038] | −0.0024 [−0.0076, +0.0019] | 53 → 60 |
 
-**8-bit sparse attention remains experimental.** The change in mean DockQ was −0.0085 for the first six seeds and −0.0170 for six more. With all 12, both intervals fall below zero and include a loss of 0.02. The largest mean drop across all five samples was 0.0686 on `8iqa`. The mean for `8bvf` fell by 0.0441 over 12 seeds, compared with 0.133 in the first six. We kept every target.
+**8-bit sparse attention remains experimental.** Across three groups of six seeds, mean DockQ changed by −0.0085, −0.0170 and −0.0139. The sparse result was lower on 14 of 18 seeds across all five samples and on 15 of 18 for the top-ranked prediction. Both intervals fall below zero and include a loss of 0.02. The largest mean drop was 0.0929 on `8iqa`. On `8bvf`, the first six seeds showed a loss of 0.133, which narrowed to 0.0439 over 18 seeds. We kept all 23 targets.
 
-**8-bit ToMA** also needs follow-up. The interval for the top-ranked prediction is below zero. The interval for all five samples includes zero. Its six-seed control differs from the 12-seed sparse control. Use the [first six seeds](ob0-c370-dockq-summary.csv) to compare the options on the same seeds.
+**8-bit ToMA** also needs follow-up. The interval for the top-ranked prediction is below zero. The interval for all five samples includes zero. Its six-seed control differs from the 18-seed sparse control. Use the [first six seeds](ob0-c370-dockq-summary.csv) to compare the options on the same seeds.
 
 **ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0049** in 8-bit and **−0.0010** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) produced the same outputs with and without ToMA at both precisions. We keep them in the table. Sparse attention changed all 23 targets.
 
-**Scoring.** All settings use seeds 2221–2226. Only 8-bit sparse attention and its dense control also use 2241–2246. With 23 targets, 45 interfaces and five samples per seed, the six-seed comparisons have 690 predictions per arm, and the 12-seed comparison has 1,380 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
+**Scoring.** All settings use seeds 2221–2226. Only 8-bit sparse attention and its dense control also use 2241–2246 and 2261–2266. With 23 targets, 45 interfaces and five samples per seed, the six-seed comparisons have 690 predictions per arm, and the 18-seed comparison has 2,070 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
 
 For each interval, resample paired target differences with replacement 100,000 times. Use the mean of each resample and the 2.5th and 97.5th percentiles. We use sorted target names, Python’s `random.Random(136).choices` and the 2,500th and 97,500th ordered means. The intervals capture target variation with the seeds held fixed. The [summary](ob0-c370-current-summary.csv) also reports variation across seeds and the share of interface scores reaching DockQ 0.23, averaged per target.
 
@@ -80,7 +80,7 @@ For each interval, resample paired target differences with replacement 100,000 t
 
 [Updated intervals and overlaps](ob0-c370-current-summary.csv) · [Changes by target](ob0-c370-current-targets.csv)
 
-[First 8,100 interface scores](ob0-c370-dockq.csv) · [Additional 2,700 scores](ob0-c370-dockq-extra.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
+[First 8,100 interface scores](ob0-c370-dockq.csv) · [Additional 5,400 scores](ob0-c370-dockq-extra.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
 
 ## Attention settings on affected targets
 

@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 BITS = ("8", "16")
 SEEDS = tuple(range(2221, 2227))
-EXTRA = tuple(range(2241, 2247))
+EXTRA = tuple(range(2241, 2247)) + tuple(range(2261, 2267))
 SAMPLES = range(5)
 MODES = ("dense", "spatt", "toma")
 SELECTIONS = ("all_five", "rank_selected")
