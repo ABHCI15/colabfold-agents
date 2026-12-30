@@ -59,24 +59,28 @@ C342 restores two-bit trimming for eligible signed 8-bit trunk operations. Again
 
 We tested sparse attention and diffusion token merging **separately** on 23 protein complexes with at least 705 tokens. Both comparisons use dense attention with merging off at the same precision. The latest [comparison with December 8 stock](#change-from-december-8-stock) still covers C352.
 
-| Option | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
-| --- | ---: | ---: | ---: | ---: |
-| Sparse, 8-bit | 0.3449 → 0.3364 | −0.0085 [−0.0246, +0.0051] | −0.0119 [−0.0275, +0.0001] | 55 → 51 |
-| Sparse, 16-bit | 0.3294 → 0.3302 | +0.0008 [−0.0141, +0.0135] | −0.0004 [−0.0147, +0.0123] | 53 → 64 |
-| ToMA, 8-bit | 0.3449 → 0.3410 | −0.0039 [−0.0113, +0.0026] | −0.0071 [−0.0139, −0.0013] | 55 → 49 |
-| ToMA, 16-bit | 0.3294 → 0.3287 | −0.0008 [−0.0062, +0.0038] | −0.0024 [−0.0076, +0.0019] | 53 → 60 |
+| Option | Seeds | Mean DockQ, dense → option | Change, all five samples [95% interval] | Change, top ranked [95% interval] | Interchain overlaps, dense → option |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sparse, 8-bit | 12 | 0.3519 → 0.3391 | −0.0128 [−0.0240, −0.0023] | −0.0133 [−0.0255, −0.0017] | 105 → 101 |
+| Sparse, 16-bit | 6 | 0.3294 → 0.3302 | +0.0008 [−0.0141, +0.0135] | −0.0004 [−0.0147, +0.0123] | 53 → 64 |
+| ToMA, 8-bit | 6 | 0.3449 → 0.3410 | −0.0039 [−0.0113, +0.0026] | −0.0071 [−0.0139, −0.0013] | 55 → 49 |
+| ToMA, 16-bit | 6 | 0.3294 → 0.3287 | −0.0008 [−0.0062, +0.0038] | −0.0024 [−0.0076, +0.0019] | 53 → 60 |
 
-**The 8-bit results warrant a closer look.** The sparse interval includes a loss of 0.02 against dense. With ToMA, the interval for the top-ranked samples is entirely below zero. The largest individual losses in the five-sample means were 0.133 on `8bvf` with sparse attention and 0.060 on `8fxv` with ToMA. These are exploratory comparisons on the same six seeds. A different set of targets or seeds could change the estimates.
+**8-bit sparse attention remains experimental.** The change in mean DockQ was −0.0085 for the first six seeds and −0.0170 for six more. With all 12, both intervals fall below zero and include a loss of 0.02. The largest mean drop across all five samples was 0.0686 on `8iqa`. The mean for `8bvf` fell by 0.0441 over 12 seeds, compared with 0.133 in the first six. We kept every target.
+
+**8-bit ToMA** also needs follow-up. The interval for the top-ranked prediction is below zero. The interval for all five samples includes zero. Its six-seed control differs from the 12-seed sparse control. Use the [first six seeds](ob0-c370-dockq-summary.csv) to compare the options on the same seeds.
 
 **ToMA changed 18 of 23 targets.** On those 18, the five-sample means changed by **−0.0049** in 8-bit and **−0.0010** in 16-bit. The other five (`8g86`, `8gxb`, `8oiv`, `8oja` and `8x5v`) produced the same outputs with and without ToMA at both precisions. We keep them in the table. Sparse attention changed all 23 targets.
 
-**Scoring.** Each setting produced 690 predictions across six seeds (2221–2226), five samples and 23 targets. The 45 interfaces yielded 1,350 DockQ scores per setting. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
+**Scoring.** All settings use seeds 2221–2226. Only 8-bit sparse attention and its dense control also use 2241–2246. With 23 targets, 45 interfaces and five samples per seed, the six-seed comparisons have 690 predictions per arm, and the 12-seed comparison has 1,380 per arm. We first average within each target, then weight targets equally. For the top-ranked comparison we select the highest `ranking_score` independently for each target, seed and setting. We count each prediction once if two CA or P atoms in CIF `ATOM` records with different `label_asym_id` values are less than 3 Å apart. This check excludes ligands and shorter inputs.
 
-For each interval, resample paired target differences with replacement 100,000 times. Use the mean of each resample and the 2.5th and 97.5th percentiles. We use sorted target names, Python’s `random.Random(136).choices` and the 2,500th and 97,500th ordered means. The intervals capture target variation with the seeds held fixed. The [summary](ob0-c370-dockq-summary.csv) also reports variation across seeds and the share of interface scores reaching DockQ 0.23, averaged per target.
+For each interval, resample paired target differences with replacement 100,000 times. Use the mean of each resample and the 2.5th and 97.5th percentiles. We use sorted target names, Python’s `random.Random(136).choices` and the 2,500th and 97,500th ordered means. The intervals capture target variation with the seeds held fixed. The [summary](ob0-c370-current-summary.csv) also reports variation across seeds and the share of interface scores reaching DockQ 0.23, averaged per target.
 
 **Build.** Claude ran [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) with two experimental features disabled (early selection and the density probe) on one GH200. That build used nvcc 13.0 and cuBLAS 13.1 (binary SHA-256 prefix `119413504cc0eb71`). The speed measurements used a separate H100 SXM executable. Every accuracy run used `--model=openbind0 --approx=2 --recycles=10 --samples=5 --steps=200`, with `--no-fp8` for 16-bit. C370 predates `--spatt`. Its ordinary selector supplied the sparse run. Dense and [diffusion ToMA](../BENCHMARK.md#diffusion-token-merging) used `AF3_FL_SP_MODE=0`. Sparse diffusion token selection stayed off in all six settings.
 
-[All 8,100 interface scores and rankings](ob0-c370-dockq.csv) · [Changes by target](ob0-c370-dockq-targets.csv) · [Means, intervals and overlaps](ob0-c370-dockq-summary.csv)
+[Updated intervals and overlaps](ob0-c370-current-summary.csv) · [Changes by target](ob0-c370-current-targets.csv)
+
+[First 8,100 interface scores](ob0-c370-dockq.csv) · [Additional 2,700 scores](ob0-c370-dockq-extra.csv) · [Original six-seed intervals](ob0-c370-dockq-summary.csv)
 
 ## Attention settings on affected targets
 

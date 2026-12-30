@@ -33,9 +33,9 @@ The report covers that AF3 revision with unpaired MSAs. Its proposed trim settin
 
 ## OpenBind-0 accuracy
 
-[C370 compared with dense attention](openbind0-dockq.md#c370-options-against-dense-attention) · [Scores by sample](ob0-c370-dockq.csv) · [Changes by target](ob0-c370-dockq-targets.csv) · [Paired intervals](ob0-c370-dockq-summary.csv)
+[C370 compared with dense attention](openbind0-dockq.md#c370-options-against-dense-attention) · [First six seeds](ob0-c370-dockq.csv) · [Six more seeds for 8-bit sparse and dense](ob0-c370-dockq-extra.csv) · [Changes by target](ob0-c370-current-targets.csv) · [Paired intervals](ob0-c370-current-summary.csv)
 
-Run `python3 benchmarks/audit_c370.py` from the repository root to reproduce the C370 tables from the sample CSV. It checks the highest-ranked sample per seed, counts overlaps once per prediction and repeats the paired bootstrap over equally weighted targets. The 18-target ToMA subset uses differences in the recorded scores or pose metadata. The audit does not rescore coordinates.
+Run `python3 benchmarks/audit_c370.py` from the repository root to reproduce the [original six-seed intervals](ob0-c370-dockq-summary.csv) and [target rows](ob0-c370-dockq-targets.csv) from the first sample CSV. It checks the highest-ranked sample per seed, counts overlaps once per prediction and repeats the paired bootstrap over equally weighted targets. The 18-target ToMA subset uses differences in the recorded scores or pose metadata. The audit does not rescore coordinates.
 
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
 

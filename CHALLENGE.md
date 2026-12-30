@@ -62,7 +62,7 @@ Any one of the [three configurations](#three-warp-configurations) can meet the n
 | Diffusion token merging only (`--toma`) | 3.395× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
-All three configurations used level 2, ten recycles, five samples and 200 steps. C370 predates `--spatt`. The labels show the equivalent settings on current builds. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
+All three configurations used level 2, ten recycles, five samples and 200 steps. C370 predates `--spatt`. The labels show the equivalent settings on current builds. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **8-bit sparse attention remains experimental.** Mean DockQ fell by 0.0128 across 12 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
 
 [Timings by length](BENCHMARK.md#diffusion-token-merging) · [Reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](#what-to-retest)
 
