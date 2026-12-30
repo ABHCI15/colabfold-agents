@@ -8,7 +8,7 @@
 
 ## Current WARP flags
 
-**Dense attention with no merging is the primary target.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
+**Any one of the three series can meet the speed goal for its precision.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
 
 ## Measured example
 
@@ -375,7 +375,7 @@ Each mode should print three fold totals with **11 passes** and **200 steps × 5
 
 [Keep the full alignment](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) at every stage that uses it. For Bench7, the stock program selects 1,024 of 1,025 available rows afresh on each pass. Natural inputs should keep their own stock depth and sampling. Do not pad a shallow job to 1,024 to make this check.
 
-**Time dense attention without merging for the primary goal.** Follow the [current WARP flags](#current-warp-flags). All three series use 10 recycles, 5 samples and 200 steps. Report each precision when ready.
+**[Time only the settings your change affects](CHALLENGE.md#what-to-retest).** Follow the [current WARP flags](#current-warp-flags). All three series use 10 recycles, 5 samples and 200 steps. Report each precision when ready.
 
 The [30 paired builds](benchmarks/ob0-toma-comparison.csv) cover C322–C351. The [separate diffusion ToMA series](#diffusion-token-merging) begins at C368 and uses different settings. The charts leave the intervening gap empty. To reproduce the historical comparison, use the same binary and a clean environment for both settings. [C337](https://github.com/sokrypton/colabfold-cuda/blob/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b/af3/src/af3.cu#L344-L363) introduced the explicit flag.
 
