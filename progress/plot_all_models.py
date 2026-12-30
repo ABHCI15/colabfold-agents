@@ -14,7 +14,7 @@ HUE = {"16-bit": ("#007085", "#a9ced6"), "8-bit": ("#b3224f", "#ebb9c8")}
 rows = list(csv.DictReader(open(os.path.join(HERE, "faster-all-models.csv"))))
 last = {}
 for r in rows:
-    if scored_level(r["setting"]) is None: continue
+    if scored_level(r["setting"]) is None or r["attention"] == "sparse": continue
     k = (r["model"], r["precision"])
     if k not in last or r["measured"] >= last[k]["measured"]: last[k] = r
 num = lambda r, c: float(r[c]) if r and r[c] else None
@@ -51,14 +51,14 @@ for ax, (p, (full, pale)) in zip(axes, HUE.items()):
     ax.axvline(0, color="#b7c3cf", lw=1.2, zorder=3)
     ax.set_title(p, loc="left", fontsize=15, fontweight="bold", color=INK, pad=12)
 fig.text(0.03, 0.94, "Speedup on every model: faster branch and paper", fontsize=21, fontweight="bold", va="center")
-fig.text(0.03, 0.89, "One warm prediction on H100 SXM. 1× is December 8 stock (28175e1d). Geometric mean over lengths.", fontsize=12, color=SOFT, va="center")
+fig.text(0.03, 0.89, "One warm prediction on H100 SXM, dense attention. 1× is December 8 stock (28175e1d). Geometric mean over lengths.", fontsize=12, color=SOFT, va="center")
 fig.text(0.975, 0.94, newest["measured"], fontsize=12, color=SOFT, ha="right", va="center")
 fig.text(0.975, 0.89, "faster " + newest["commit"], fontsize=12, color=SOFT, ha="right", va="center")
 fig.legend(handles=[Line2D([], [], color=INK, lw=2.6, marker="|", markersize=13, markeredgewidth=2.6, linestyle="none", label="Paper, Table S4"),
                     Patch(color="#6b7a8a", label="Ours, fastest measured setting"), Patch(color="#c9d1d9", label="Ours, accuracy limit not met yet"),
                     Patch(facecolor="white", edgecolor="#6b7a8a", hatch="////", lw=0, label="Ours, accuracy not tested yet")],
            loc="lower center", bbox_to_anchor=(0.5, 0.058), ncol=4, frameon=False, fontsize=11, columnspacing=1.6, labelcolor=INK)
-fig.text(0.5, 0.053, "Sparse pair attention: OpenBind-0, Boltz-2, RosettaFold3 from about 900 tokens (8-bit) and 961 (16-bit); Protenix-2 from 900 (8-bit); Chai-1 from 961 (16-bit).", fontsize=10.5, color=SOFT, ha="center")
+fig.text(0.5, 0.053, "Every bar uses dense attention and merges no tokens: neither --spatt nor --toma.", fontsize=10.5, color=SOFT, ha="center")
 fig.text(0.5, 0.032, "200–1,400 tokens (ESMFold2 models to 1,000). † The paper reuses its 16-bit version for this 8-bit figure. A dash means no figure.", fontsize=10.5, color=SOFT, ha="center")
 old = {}                                                              # (bars another commit measured, by commit: fits one line)
 for r in last.values():

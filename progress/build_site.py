@@ -8,7 +8,7 @@ recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample
 import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
-from timing_flags import precision_flag, scored_level
+from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
 from warp_diffusion_toma import diffusion_toma
 
 HERE = os.path.dirname(os.path.abspath(__file__)); STOCK = "28175e1d"
@@ -31,7 +31,7 @@ stages = lambda r: [r["trunk_ms"], r["diffusion_ms"], r["confidence_ms"]]
 
 def timings(path):
     with open(path, encoding="utf-8") as log:
-        runs = [r for r in map(json.loads, log) if r["warm"] and not r.get("defines")]
+        runs = [r for r in map(json.loads, log) if r["warm"] and set((r.get("defines") or "").split()) <= DENSE_BUILD]
     for g in sorted({r["gpu"] for r in runs} - set(CARDS)): print("no name for card", g, file=sys.stderr)
     runs = [r for r in runs if r["gpu"] in CARDS and r["model"] in MODELS]
     base, new = {}, {}
@@ -42,7 +42,7 @@ def timings(path):
     for r in runs:
         if r["commit"].startswith(STOCK): continue
         m = mode(r)
-        if m is None: continue
+        if m is None or attention(r["gpu"], r["model"], r["tokens"], m.split()[0], r["flags"], r["commit"], r["ts"], r.get("defines")) == "sparse": continue
         s = r["samples"]; b = base.get(key(r, s)); more = 0
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
         if not b: continue
@@ -83,7 +83,7 @@ BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP
 def table(f):
     with open(os.path.join(HERE, f), encoding="utf-8", newline="") as src:
         for r in csv.DictReader(src):
-            if f == "faster-all-models.csv" and scored_level(r["setting"]) is None: continue
+            if f == "faster-all-models.csv" and (scored_level(r["setting"]) is None or r["attention"] == "sparse"): continue
             if f in (BEST, TOMA) and r["level"] not in ("0", "1", "2"): continue
             yield r
 
