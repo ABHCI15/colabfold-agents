@@ -94,13 +94,15 @@ We’re testing whether storing an intermediate in fewer bits and decoding it be
 
 ### Check other lengths
 
+**Vary the input as well as the length.** The timing jobs repeat the same 261-residue sequence and alignment. In an [8-bit selector check](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 natural complexes retained more attention tiles than the benchmark input with the same tile count and selector settings. For a sparse change, try a natural input and report how many tiles it keeps alongside warm time. Keep this check separate from the seven-length score.
+
 A result on the seven reference inputs is useful for tracking progress. To check whether a change transfers, try other sizes too. On [14 extra sizes](lengths/c232/README.md), C232’s speedup fell by 6.8% in 8-bit and 5.2% in 16-bit. The seven inputs skip a common short-input attention path.
 
 [C364 at seven other lengths](lengths/c364/README.md) improved on C234 in all 14 comparisons. The same H100 executable reached 3.406× in 8-bit and 2.471× in 16-bit on those inputs, compared with 3.648× and 2.686× on the benchmark. The report also separates a GH200 slowdown at 2,049 tokens from H100 results on `faster` through 4,000.
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C366](https://github.com/sokrypton/colabfold-cuda/commit/27130d30d6f1d2bb79884d37edb1c93c8b703904) reached [3.633× in 8-bit and 2.688× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 6.11% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
+**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C367](https://github.com/sokrypton/colabfold-cuda/commit/41b857bc90e01b5ca0f3a18d64ecc56ee16ad902) reached [3.659× in 8-bit and 2.689× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 5.45% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
 ### A measured example
 
