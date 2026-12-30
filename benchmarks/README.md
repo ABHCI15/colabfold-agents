@@ -23,6 +23,14 @@ The [input checksums](bench7-inputs.sha256) cover four files per length for the 
 
 For checks beyond the seven scored lengths, see the [C232](../lengths/c232/README.md) and [C234](../lengths/c234/README.md) reports.
 
+## AF3 accuracy
+
+FOLDJET ([@SanggeunParrk](https://github.com/SanggeunParrk)) compared 16-bit approximation levels 0 and 2 on [AF3 at b9d68fb5](https://github.com/sokrypton/colabfold-cuda/tree/b9d68fb5405a002ec2e40a67621e954881907534/af3). Across two seeds and five predictions per seed, mean DockQ fell by 0.0249 on protein–peptide, 0.0204 on antibody–antigen and 0.0104 on protein–DNA interfaces. Choosing the top-ranked prediction alone hid all three declines. Five targets accounted for most of the peptide and antibody losses in each group. The DNA changes were more widespread.
+
+[Read the original one-page report (PDF)](af3-b9d68fb5/cf-af3-16bit-accuracy-1page.pdf) · [See the audit and follow-up](https://github.com/sokrypton/colabfold-cuda/issues/1389)
+
+The report covers that AF3 revision with unpaired MSAs. Its proposed trim setting applies to the [earlier implementation](https://github.com/sokrypton/colabfold-cuda/issues/1389#issuecomment-8207419650). The separate five-seed antibody study also predates the [later 8-bit changes](https://github.com/sokrypton/colabfold-cuda/issues/1389#issuecomment-8207719227). OpenBind-0 has its own comparisons below.
+
 ## OpenBind-0 accuracy
 
 [Choose a quick check from ten stock seeds](openbind0-seed-difficulty.md) · [Six easy targets](ob0-easy-quick.txt) · [Difficulty by target](ob0-stock-difficulty.csv)
