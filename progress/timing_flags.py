@@ -17,7 +17,7 @@ def scored_level(flags):
 # Reports of `faster` count dense attention only: neither --spatt nor --toma (owner, December 30).
 # Up to batch 48 (0a9d2434) --approx could leave attention keys out by itself; from batch 49 only --spatt allows it.
 DENSE_BUILD = {"LF_FL_SP_PASSES=0", "LF_SPARSE_GRID80=0"}      # (a build without any sparse form)
-SPATT_SINCE = None                                             # (commit time of batch 49 on `faster`, once it is there)
+SPATT_SINCE = "2026-12-30T14:48:32Z"                           # (commit time of batch 49, 009fa7a1: --approx=2 alone is dense from there)
 HOPPER = {("openbind0", "8-bit"): ("2026-12-28T13:24", 769, 1), ("openbind0", "16-bit"): ("2026-12-29T09:18", 961, 2),
           ("boltz2", "8-bit"): ("2026-12-29T14:34", 900, 2), ("boltz2", "16-bit"): ("2026-12-29T19:16", 961, 2),
           ("rosettafold3", "8-bit"): ("2026-12-29T14:34", 900, 2), ("rosettafold3", "16-bit"): ("2026-12-29T19:16", 961, 2),
