@@ -10,6 +10,14 @@
 
 **Any one of the three series can meet the speed goal for its precision.** We [track three configurations](CHALLENGE.md#three-warp-configurations) on `warp-hopper`. From [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343) use `--approx=2` for dense, `--approx=2 --spatt` for sparse and `--approx=2 --toma` with the [diffusion settings](#diffusion-token-merging) for merging alone. Add `--no-fp8` to any of these for 16-bit. Keep all MSA rows, ten recycles, five samples and 200 diffusion steps. Record the revision and effective mode because older builds selected sparse attention automatically.
 
+### First results with separate switches
+
+At [C371](https://github.com/sokrypton/colabfold-cuda/commit/f06a01493540296084e20d52d2d0790c0308da89), WARP retimed all three **8-bit** settings on one H100 SXM. The [21 rows](benchmarks/ob0-warp-calls.csv) include the warm-up and both warm calls at each length. Dense reached **3.338×**, sparse attention alone **3.651×** and diffusion token merging alone **3.400×**. The 16-bit paths at the seven scored lengths were unchanged, so the latest 16-bit measurements remain at [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26).
+
+We checked 19 files per call, covering structures, confidence data and rankings. They matched across all three calls in each of the 21 cases. Against C370, only the 600-token sparse output changed. C371 changed how the sparse attention gate samples the first pass at 577–768 tokens. The [18-seed accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) still describes C370.
+
+Each call used seed 1, ten recycles, five samples and 200 steps. The score uses the mean of calls 2 and 3 against stock at each length. For these runs, `measurement_start_utc` records when the harness wrote the three-call batch file immediately before launch. `mean_plddt` averages the five samples from call 2.
+
 ## Measured example
 
 On December 27, [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) ran OpenBind-0 on one H100 SXM 80 GB with ten recycles, five samples and 200 diffusion steps. Both modes used `--approx=2`. The 16-bit run also used `--no-fp8`. See the [latest WARP scores](CHALLENGE.md#h100-targets) for current results.
