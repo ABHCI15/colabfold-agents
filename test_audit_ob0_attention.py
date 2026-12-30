@@ -1,15 +1,18 @@
 import csv
 from pathlib import Path
+from statistics import geometric_mean
 import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
 from benchmarks.audit_ob0_attention import ROOT, audit, checkpoint_number
+from progress.plot_ob0_lengths import measurements
 
 
 ROLLUP = "progress/ob0-attention.csv"
 PAIR = "benchmarks/ob0-attention-timings.csv"
 DENSE = "benchmarks/ob0-dense-calls.csv"
+TOMA = "benchmarks/ob0-diffusion-toma.csv"
 DEFAULTS = ("benchmarks/ob0-toma-timings.csv", "benchmarks/ob0-toma-calls.csv")
 SOURCES = ((ROLLUP, "geometric-mean summaries"), (PAIR, "per-length attention timings"), (DENSE, "dense calls"))
 
@@ -34,6 +37,35 @@ class Ob0AttentionCoverage(unittest.TestCase):
             writer = csv.DictWriter(stream, fields)
             writer.writeheader()
             writer.writerows(edit_rows(rows))
+
+    def toma_to_c369(self):
+        shutil.copyfile(ROOT / TOMA, self.root / TOMA)
+        self.edit(TOMA, lambda rows: (r for r in rows if r["commit"] in ("C368", "C369")))
+
+    def test_length_plot_uses_all_three_measured_series(self):
+        self.toma_to_c369()
+        label, data = measurements(self.root)
+        self.assertEqual(label, "C369")
+        self.assertEqual(set(data), {"8", "16"})
+        for bits, expected in (("8", [3.333723, 3.657120, 3.725933]),
+                               ("16", [2.453399, 2.689162, 2.757314])):
+            self.assertEqual([len(series) for series in data[bits]], [7, 7, 7])
+            self.assertEqual([round(geometric_mean(series), 6) for series in data[bits]], expected)
+        self.assertAlmostEqual(data["16"][-1][-1], 22261.35 / 6563.75)
+
+    def test_length_plot_keeps_both_panels_on_one_commit(self):
+        self.toma_to_c369()
+        self.edit(TOMA, lambda rows: (r for r in rows if (r["commit"], r["precision_bits"]) != ("C369", "16")))
+        self.assertEqual(measurements(self.root)[0], "C368")
+        self.edit(TOMA, lambda rows: (r for r in rows if r["precision_bits"] == "8"))
+        with self.assertRaisesRegex(ValueError, "both precisions"):
+            measurements(self.root)
+
+    def test_length_plot_rejects_a_partial_sweep(self):
+        self.toma_to_c369()
+        self.edit(TOMA, lambda rows: rows[:-1])
+        with self.assertRaisesRegex(ValueError, "incomplete ToMA sweep"):
+            measurements(self.root)
 
     def drop_checkpoint(self, name):
         self.edit(name, lambda rows: [row for row in rows if row["commit"] != "C360"])

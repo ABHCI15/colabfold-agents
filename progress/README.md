@@ -4,10 +4,13 @@
 |---|---|
 | [OpenBind-0 and participant activity](colabfold-agents-progress.png) | [Activity](../participants/participant-activity.csv) · [Timing history](af3-ob0-speedup-best.csv) |
 | [Speedups by commit](af3-ob0-speedup-best.png) | [Default](af3-ob0-speedup-best.csv) · [Dense vs sparse](ob0-attention.csv) · [Per length](../benchmarks/ob0-attention-timings.csv) · [Sparse + ToMA](../benchmarks/ob0-diffusion-toma.csv) · [Historical comparisons](../benchmarks/ob0-toma-comparison.csv) |
+| [OpenBind-0 speedup by length](ob0-diffusion-toma-length.png) | [Dense and sparse](../benchmarks/ob0-attention-timings.csv) · [Sparse + ToMA](../benchmarks/ob0-diffusion-toma.csv) · [Settings](../BENCHMARK.md#diffusion-token-merging) |
 | [Speedups by model](faster-all-models.png) | [Model comparisons](faster-all-models.csv) |
 | [Interactive page of every timing](https://sokrypton.github.io/colabfold-agents/) | [Page data](../docs/data.json), made by [build_site.py](build_site.py) |
 | [Speedups by model over time](faster-over-time.png) | [Model comparisons](faster-all-models.csv) · [Commit times](faster-commits.csv) |
 | [Timings by GPU](gpu-timings.png) | [Per-card measurements](gpu-timings.csv) |
+
+Run `python3 progress/plot_ob0_lengths.py` from the repository root with Matplotlib installed to redraw the OpenBind-0 comparison. It checks the calls and uses the latest commit with all three settings at all seven lengths in both precisions. If only one precision has new ToMA measurements, both panels stay on the previous complete comparison.
 
 To redraw the three `faster` charts, run these commands from the repository root with Matplotlib installed.
 
