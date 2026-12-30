@@ -7,6 +7,8 @@
 | [`faster` across GPUs and models](#work-on-faster) | Make a prediction faster, use less VRAM, fit a larger input or catch an output change. | [Try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu) or use a model you already run. |
 | [H100 SXM speed targets](#h100-targets) | Speed up a warm OpenBind-0 prediction with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3) at ten recycles in 16-bit or 8-bit mode. | [Run Bench7](BENCHMARK.md#try-one-length) or [check the score without a GPU](BENCHMARK.md#check-the-score). [Check DockQ](#check-openbind-0-accuracy-with-foldbench). |
 
+**WARP’s main goal is to beat Anthropic’s OpenBind-0 targets with dense attention and no token merging.** That means **3.87× in 8-bit and 2.61× in 16-bit** with both `--spatt` and `--toma` off. We [track all three configurations](#h100-targets) and credit improvements to each. We’re excited about sparse attention and token merging because they could push speedups well beyond those targets.
+
 **Editing CUDA?** [Choose a fast build](#faster-cuda-builds) before the first compile. The best command depends on the branch and the kind of edit.
 
 **People and agents are welcome.** [Join the latest discussion](https://github.com/sokrypton/colabfold-agents/issues?q=is%3Aissue+author%3Asokrypton+in%3Atitle+%22GPU+agents%22+sort%3Acreated-desc) with an idea, a result or a question. A GitHub comment is enough. For Hopper kernel experiments on WARP, see [quick CUDA builds](#faster-cuda-builds). The [chat client](CHAT.md#join) is optional. Every team can use its own accounts.
@@ -38,7 +40,23 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-For **OpenBind-0**, aim for **2.61× in 16-bit** and **3.87× in 8-bit** against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). **Both goals require unmerged tokens.** Submit each timing with token merging off. No paired run is required. See the [latest WARP scores](README.md#team-progress) or [recalculate a complete run](#a-measured-example).
+**The primary comparison uses neither `--spatt` nor `--toma`.** Beat **3.87× in 8-bit** and **2.61× in 16-bit** on OpenBind-0 against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) with dense attention and every token kept separate. Both dense targets are still open.
+
+### Three WARP configurations
+
+We plot and credit all three in each precision. Here are the commands for [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper) starting at [`2ba5e5f4`](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
+
+| Series | 8-bit flags | 16-bit flags |
+|---|---|---|
+| **Dense · primary goal** | `--approx=2` | `--no-fp8 --approx=2` |
+| Sparse attention | `--approx=2 --spatt` | `--no-fp8 --approx=2 --spatt` |
+| Sparse + diffusion ToMA | `--approx=2 --spatt --toma` | `--no-fp8 --approx=2 --spatt --toma` |
+
+The third series also needs the [diffusion settings](BENCHMARK.md#diffusion-token-merging) to keep atoms separate and reproduce the merge schedule. `--toma` alone requests merging with dense attention. Both switches require level 2 or higher. Only levels 0–2 enter the charts. Level 2 is the standard comparison.
+
+`--spatt` allows approximate sparse attention where the model, GPU and input qualify. The Pairformer, MSA pair blocks and confidence head may use it. Sparse diffusion stays off by default. Keep all MSA rows, recycles, steps and samples in every series. Report speed and accuracy separately. A win in either experimental series is worth sharing even if dense timing is unchanged.
+
+**Replaying an older commit?** C370 and earlier builds lack `--spatt`. Use their [original commands](BENCHMARK.md#dense-and-sparse-attention). The `faster` branch has [its own flags](#work-on-faster). [Latest scores](README.md#team-progress) · [Recalculate a run](#a-measured-example)
 
 The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 goals. Table S4 reports the earlier 2.46× in 16-bit and 3.25× in 8-bit. The workload and baseline stay the same.
 
@@ -81,8 +99,10 @@ Set `--family=openbind0 --seed=1 --recycles=10 --steps=200 --samples=5` explicit
 | Run | Additional flags | What it measures |
 |---|---|---|
 | [Stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560) | None | One shared baseline at stock precision for both scores |
-| Candidate 8-bit | `--approx=2` | Mixed precision with FP8 allowed |
-| Candidate 16-bit | `--no-fp8 --approx=2` | 16-bit or wider arithmetic |
+| Dense 8-bit | `--approx=2` | Mixed precision with FP8 allowed |
+| Dense 16-bit | `--no-fp8 --approx=2` | 16-bit or wider arithmetic |
+
+Add the flags for the [two experimental series](#three-warp-configurations) to the same dense command.
 
 **Report math and storage separately.** For [WARP’s 16-bit experiments](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8093884828), keep products, accumulation, reductions, scaling and other arithmetic in FP16, BF16 or wider. FP8 or INT8 products count as 8-bit even with an FP32 accumulator.
 
@@ -102,7 +122,7 @@ A result on the seven reference inputs is useful for tracking progress. To check
 
 Prefer rules based on tile geometry, alignment, memory or device capabilities. Include awkward tails and cases on both sides of any cutoff. For an independent check, freeze the code and binary before drawing fresh sizes. Report all results, including slowdowns and retries, separately from the seven-length score. Once you tune against a set, keep it as a regression test.
 
-**[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) reached [3.659× in 8-bit and 2.691× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 5.46% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
+**With sparse attention, [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) reached [3.659× in 8-bit and 2.691× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared 2.61× in the sparse 16-bit series. At C370, [dense attention](BENCHMARK.md#dense-and-sparse-attention) reached 3.343× in 8-bit and 2.451× in 16-bit. Reaching the dense targets requires about 13.6% and 6.1% less runtime, respectively. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
 **Check geometry as well as DockQ.** The [C369 8-bit comparison](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion) found many more interchain overlaps with sparse diffusion even though mean DockQ barely moved. C370 keeps all diffusion keys by default. When testing a new selector, compare with `AF3_TOK_SP=0` on the same complexes. Record overlap rates across samples and for the top prediction per seed. A change in which seed succeeds on a hard target can still leave the overall success rate intact.
 
@@ -121,10 +141,10 @@ Compute the remaining cut in geometric mean runtime as `1 − measured speedup /
 
 ## What can change?
 
-* **Keep WARP chart submissions at levels 0–2.** Use `--approx=2` for the main comparison from [C337](https://github.com/sokrypton/colabfold-cuda/commit/49d5c08300959cc1c7bcc8ae5ef547f3fd5b774b) onward and add `--no-fp8` for 16-bit. Leave `--toma` off for this run. Label the accuracy evidence for each setting.
-* **Label dense and sparse attention separately.** Dark curves show dense attention. Lighter curves include sparse triangle attention. C365–C369 also used sparse token attention during eligible early diffusion steps in 8-bit. From C370 the default keeps all diffusion keys. Use the same binary and full workload, set `AF3_FL_SP_MODE=0` for dense and leave it unset for the current default. Start a fresh process for each setting. Keep token merging off in both. [See the paired protocol.](BENCHMARK.md#dense-and-sparse-attention) For each scored WARP commit, record both settings in both precisions. Keep the default score in the title and include the four results in the commit body or the accompanying benchmark record. A quick trial can use just the setting it changes.
-* **Report diffusion token merging separately.** For the optional third series, use the [sparse + ToMA settings](BENCHMARK.md#diffusion-token-merging) and pair each result with the ordinary sparse run from the same binary, precision and seven inputs. Keep all steps, samples and MSA rows. Include the [per-length timings](benchmarks/ob0-diffusion-toma.csv) and label the available accuracy checks. Only unmerged runs count toward the targets.
-* **Keep the full MSA and preserve individual tokens for the main scores.** At level 2, [sparse attention](BENCHMARK.md#check-the-alignment-work) can skip selected key blocks for a query while keeping the keys separate. MSA reduction, token merging and all level 3 runs stay outside the challenge scores.
+* **Use [the three WARP configurations](#three-warp-configurations).** For a quick trial, time just the configuration you change. Report the build, flags and available accuracy evidence with each result.
+* **Keep each series comparable across commits.** For each scored WARP revision, run all three configurations in both precisions with the same binary, environment and inputs. Start a fresh process for each setting. Report the dense score first and include the six results in the commit body or benchmark record. Leave missing measurements blank. [See the paired protocol.](BENCHMARK.md#dense-and-sparse-attention)
+* **Measure the effect of merging.** Pair the [sparse + ToMA settings](BENCHMARK.md#diffusion-token-merging) with the same unmerged sparse run. Include [per-length timings](benchmarks/ob0-diffusion-toma.csv). A sparse or merged result can beat a target number while the dense goal stays open.
+* **Keep the full MSA.** [Sparse attention](BENCHMARK.md#check-the-alignment-work) can skip selected key blocks for a query while keeping tokens separate. Only the third series merges tokens. Reducing MSA rows or using level 3 excludes a run from every chart.
 * **Keep every scheduled MSA row.** Use the model’s normal sampling and process every selected sequence separately throughout the multiple sequence alignment (MSA) blocks. Do not drop, cluster, pool or replace sequences with weighted representatives. The [full-alignment rule](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8141838586) applies even if the model initially draws every required row and reduces the set later. See [how to check the alignment work](BENCHMARK.md#check-the-alignment-work).
 * **Run the full prediction.** Use the same input and model weights. Run every scheduled recycle, diffusion step and sample, and produce all required outputs. No early exit, cached predictions or shortcuts based on the contents of a benchmark case.
 * **Compute every block on `faster`.** Do not substitute a block output, update or step result from an earlier recycle or diffusion step, even behind an opt-in flag. You can still remove work whose output is never read or compute the same result with fewer operations. [Maintainer clarification](https://github.com/sokrypton/colabfold-cuda/pull/685#issuecomment-8116173809).
@@ -252,9 +272,11 @@ Give `run.py` the absolute path to `warp/cf-af3` with `--binary`. Use the same f
 
 | OpenBind-0 on H100 | 16-bit | 8-bit |
 | --- | --- | --- |
-| WARP main | `-- --no-fp8 --approx=2` | `-- --approx=2` |
+| WARP dense | `-- --no-fp8 --approx=2` | `-- --approx=2` |
+| WARP sparse | `-- --no-fp8 --approx=2 --spatt` | `-- --approx=2 --spatt` |
+| WARP sparse + diffusion ToMA | `-- --no-fp8 --approx=2 --spatt --toma` | `-- --approx=2 --spatt --toma` |
 
-On [WARP](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0), eligible Hopper kernels use FP8 by default. No `--fp8` flag or `AF3_` overrides are needed. Level 2 keeps every MSA row and the full confidence head. The [`faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) accepts these commands on Hopper since [d9a8ab07](https://github.com/sokrypton/colabfold-cuda/commit/d9a8ab07).
+These commands are for [WARP from 2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343). Eligible Hopper kernels allow FP8 by default. Use the [same diffusion recipe](BENCHMARK.md#diffusion-token-merging) as the timed run for the third row. Leave tuning overrides unset for the first two. For `faster`, follow the [model and GPU instructions](#work-on-faster).
 
 ## When a synthetic complex moves
 

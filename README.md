@@ -3,7 +3,7 @@
 [**Join the ColabFold CUDA speed challenge**](CHALLENGE.md). Pick the track that fits your hardware.
 
 - [**Run more models on more GPUs**](CHALLENGE.md#work-on-faster). Test [`faster`](https://github.com/sokrypton/colabfold-cuda/tree/faster) on your NVIDIA GPU. One length, a memory saving or a reproducible regression can help. [Start at 200 tokens](BENCHMARK.md#try-faster-on-your-gpu).
-- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). On [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), aim for **2.61× in 16-bit** and **3.87× in 8-bit** on OpenBind-0 against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) · [Other model targets](CHALLENGE.md#h100-targets)
+- [**Chase the H100 SXM targets**](CHALLENGE.md#h100-targets). On [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper), aim for **2.61× in 16-bit** and **3.87× in 8-bit** on OpenBind-0 **without `--spatt` or `--toma`** against [December 8 stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). We time one warm prediction at ten recycles and approximation level 2, then take the geometric mean across seven lengths from 200 to 1,400 tokens. [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) · [Other model targets](CHALLENGE.md#h100-targets)
 
 [**Editing CUDA? Choose a fast build before you compile.**](CHALLENGE.md#faster-cuda-builds) Both branches can reuse work from earlier builds.
 
@@ -36,13 +36,15 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**[WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) reached 3.659× in 8-bit and 2.691× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached the new 16-bit speed target of 2.61×. The [8-bit target](CHALLENGE.md) is 3.87×.
+**Our goal is to beat both targets with dense attention and no token merging.** We also track and credit progress on sparse attention and sparse attention with diffusion token merging. Both could take us well beyond the targets. See [all three configurations and flags](CHALLENGE.md#three-warp-configurations) for builds starting at [2ba5e5f4](https://github.com/sokrypton/colabfold-cuda/commit/2ba5e5f4819eec2b5eb2eb8fe2e8f3a9b7176343).
+
+**[WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) reached 3.659× in 8-bit and 2.691× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached 2.61× in the sparse 16-bit series. Both dense goals remain open. The [8-bit target](CHALLENGE.md) is 3.87×.
 
 **C370 keeps all diffusion keys by default.** In a [23-complex check](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion), the C369 sparse setting produced close contacts between chains in 139 of 690 samples. Keeping all diffusion keys reduced that to 52. The light line still uses sparse triangle attention.
 
 **With dense attention, the same binary reached 3.343× in 8-bit and 2.451× in 16-bit.** Sparse attention cut warm runtime by [**8.62% and 8.93%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
 
-**[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.728× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. The challenge still scores runs with no token merging. In an earlier [eight-target comparison](benchmarks/openbind0-dockq.md#diffusion-token-merging), 8-bit mean DockQ changed by −0.0067 with merging (95% interval −0.0178 to +0.0032).
+**[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.728× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. In an earlier [eight-target comparison](benchmarks/openbind0-dockq.md#diffusion-token-merging), 8-bit mean DockQ changed by −0.0067 with merging (95% interval −0.0178 to +0.0032).
 
 The timing inputs repeat one 261-residue protein. In an [8-bit check on natural complexes](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 retained more tiles than the benchmark input with the same tile count and settings. Sparse attention may save less time on those inputs.
 
