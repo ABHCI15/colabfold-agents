@@ -4,7 +4,7 @@ import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
-from benchmarks.audit_ob0_attention import ROOT, audit
+from benchmarks.audit_ob0_attention import ROOT, audit, checkpoint_number
 
 
 ROLLUP = "progress/ob0-attention.csv"
@@ -65,11 +65,18 @@ class Ob0AttentionCoverage(unittest.TestCase):
 
     def test_default_only_checkpoints_do_not_define_paired_coverage(self):
         expected = audit(self.root)
-        # C353 already exists in the default sweep. Simulate future default data.
+        last_paired = expected[0][-1]
+        labels = set()
+        for name in (ROLLUP, PAIR, DENSE, *DEFAULTS):
+            with (self.root / name).open(newline="", encoding="utf-8") as stream:
+                labels.update(row["commit"] for row in csv.DictReader(stream))
+        future = f"C{max(map(checkpoint_number, labels)) + 1}"
         for name in DEFAULTS:
-            self.edit(name, lambda rows: rows + [dict(row, commit="C366") for row in rows if row["commit"] == "C365"])
+            self.edit(name, lambda rows: rows + [
+                dict(row, commit=future) for row in rows if row["commit"] == last_paired
+            ])
         self.assertEqual(audit(self.root), expected)
-        for cutoff in ("C353", "C366"):
+        for cutoff in ("C353", future):
             with self.subTest(cutoff=cutoff), self.assertRaisesRegex(ValueError, "no paired records"):
                 audit(self.root, cutoff)
 
