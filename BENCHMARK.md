@@ -646,19 +646,39 @@ Scoring the second and third calls separately gives 3.62775× and 3.63552× in 8
 - **Rollback.** [Set `AF3_SPSW_OPT=0`](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/fp8pair.cu#L811-L832) to restore the previous schedule. The control matched C362 at 1,000 and 1,400 tokens in 8-bit and 1,000 tokens in 16-bit. The mixed run placed the 1,000-token job between two copies of 8wt6. Both precisions reproduced the isolated 1,000-token output and the repeated job.
 - **Scope.** These checks establish parity for the measured cases. The [stock DockQ comparison](benchmarks/openbind0-dockq.md) still covers C352. [C362’s targeted checks](#c362-accuracy-checks) use a smaller panel.
 
+[C364](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0) reached **3.647770× in 8-bit and 2.685617× in 16-bit** with sparse attention. [BIO-RAT’s sweep](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8204512278) informed the [new 8-bit thresholds](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L92-L98). Eligible 8-bit attention uses a floor of 65 and a threshold of 95. Outside the confidence pass it also keeps [the tile containing the current row](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L11886-L11898). This raised the 8-bit speedup by 0.45% over C363. The 16-bit path was unchanged and timed 0.11% slower.
+
+| Tokens | C364 8-bit, ms | Saved vs C363, ms | C364 16-bit, ms | Saved vs C363, ms |
+|---:|---:|---:|---:|---:|
+| 200 | 273.70 | -1.70 | 328.55 | -1.20 |
+| 400 | 598.00 | +0.65 | 797.75 | +1.40 |
+| 600 | 1,106.40 | -2.35 | 1,488.65 | -2.50 |
+| 800 | 1,712.15 | +13.10 | 2,386.25 | -1.85 |
+| 1,000 | 2,497.50 | +16.80 | 3,508.85 | -2.10 |
+| 1,200 | 3,544.50 | +40.15 | 4,986.70 | -2.15 |
+| 1,400 | 4,664.95 | +60.00 | 6,702.95 | -14.25 |
+
+Scoring the second and third calls separately gives 3.65134× and 3.64430× in 8-bit and 2.68193× and 2.68933× in 16-bit.
+
+#### C364 accuracy checks
+
+- **Repeatability.** All 19 files per prediction matched across three calls at each of the 28 settings. Compared with C363, the outputs changed only in 8-bit sparse attention at 800, 1,000, 1,200 and 1,400 tokens. There were no overflows or retries.
+- **Rollback.** Setting `AF3_FL_SP_OWN=0 AF3_FL_SP_FLOOR=70 AF3_FL_SP_THR=75` reproduced the C363 outputs at all four changed lengths. In both precisions a 1,000-token job between two copies of 8wt6 matched the isolated result, and the two copies agreed.
+- **Scope.** On the [14-target antibody–antigen check](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0), mean DockQ fell by 0.0040 relative to C363 across all 14 targets and by 0.0093 on the six where the change was active. Those comparisons used five seeds and all five samples per seed. The larger [comparison against stock](benchmarks/openbind0-dockq.md) still covers C352.
+
 ### Dense and sparse attention
 
-At [C363](https://github.com/sokrypton/colabfold-cuda/commit/502121e153ccca33edeb9f4dd499afbe524ee9a2), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
+At [C364](https://github.com/sokrypton/colabfold-cuda/commit/be7331370485d1ba89173502a8319b69bc61e3e0), the two settings use the same H100 SXM binary. Only the block-sparse triangle attention switch changes. Neither setting merges tokens. Both use approximation level 2, so shared-input row and column attention, precision choices and other numerical approximations remain enabled where applicable.
 
 | Precision | Dense | Sparse | Warm time saved by sparsity |
 |---|---:|---:|---:|
-| 8-bit | 3.344988× | 3.631600× | 7.89% |
-| 16-bit | 2.450817× | 2.688504× | 8.84% |
+| 8-bit | 3.342847× | 3.647770× | 8.36% |
+| 16-bit | 2.449846× | 2.685617× | 8.78% |
 
 The time saved is `100 × (1 − dense speedup / sparse speedup)`. We average warm calls 2 and 3 within each length before taking the geometric mean. The two sweeps run separately, so small differences can reflect timing noise. Some lengths use the same kernels in both sweeps.
 
-* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/af3.cu#L2379-L2396).
-* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C363 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/502121e153ccca33edeb9f4dd499afbe524ee9a2/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
+* **Dense** uses `AF3_FL_SP_MODE=0`. This disables sparse selection in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/af3.cu#L1317-L1336), [MSA pair stacks](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/flash90.cuh#L167-L192) and [confidence pass](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/af3.cu#L2379-L2396).
+* **Sparse** uses the default with `AF3_FL_SP_MODE` unset. At C364 the [length checks](https://github.com/sokrypton/colabfold-cuda/blob/be7331370485d1ba89173502a8319b69bc61e3e0/af3/src/common.cuh#L478-L484) first admit 800 tokens in 8-bit and 600 in 16-bit among the seven benchmark sizes. The confidence pass has its own cutoff.
 * **For both**, start a new process with `--approx=2`, no `--toma`, ten recycles, five samples, 200 steps, seed 1 and the full alignment. Add `--no-fp8` for 16-bit. Keep all other flags and inputs fixed. Run traces separately from scored calls.
 
 **To reproduce C361 in 16-bit**, launch C362 with `--no-fp8 --approx=2` and `AF3_FL_SP_TAIL=0`. All 19 files matched C361 at each of the four affected lengths.
