@@ -743,6 +743,8 @@ The cold and two warm calls agreed on all 19 output files for each precision, le
 
 [AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1353) added chain and sequence guards. [BIO-RAT](https://github.com/sokrypton/colabfold-cuda/pull/1411) shifted group boundaries between steps and retained individual tokens at selected cross-chain contacts. [AZ-AGY](https://github.com/sokrypton/colabfold-cuda/pull/1443) added the second group size and corrected how the code prepares different attention settings when a server switches jobs. On eligible inputs, the [diffusion schedule](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/sampler.cuh#L1070-L1181) uses groups of up to four at noise levels of at least 128 Å and up to two from 32 Å to below 128 Å. At lower noise it uses individual tokens. [Atom merging](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/diffusion.cuh#L6918-L6925) stays off.
 
+![C369 speedup by input length. The dashed sparse + ToMA curves sit above sparse alone at all seven lengths in both precisions.](progress/ob0-diffusion-toma-length.png)
+
 | Tokens | 8-bit sparse, ms | 8-bit + ToMA, ms | 16-bit sparse, ms | 16-bit + ToMA, ms |
 |---:|---:|---:|---:|---:|
 | 200 | 272.30 | 269.50 | 326.90 | 325.35 |
@@ -766,7 +768,7 @@ export AF3_TOMA_SIGMA2=32 AF3_TOMA_GROUP2=2
 
 [Per-length results](benchmarks/ob0-diffusion-toma.csv) include all three calls and hashes for the input, executable and log. We checked all 19 output files per fold across three calls, seven lengths, two precisions and three settings. At C369 all 42 cases repeated exactly. Relative to C368, only unmerged 8-bit sparse attention changed outputs, at the four lengths from 800 through 1,400. The [new selection rule](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/tok90.cuh#L12669-L12685) retains the query tile and both neighbours. See the [23-target accuracy check](#keeping-nearby-tiles-in-sparse-diffusion-attention) below.
 
-The times refer to [the C369 binary’s source](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0). A [follow-up](https://github.com/sokrypton/colabfold-cuda/commit/3d105f6a843267cc01b6ac1252e3c3a6d07a019c) restored the 1,408-token limit for one fused 8-bit trunk operation. That change only affects longer inputs. These curves cover 200–1,400 tokens.
+The [timed C369 source](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0) uses a fused 8-bit trunk operation through 1,920 tokens. A [temporary limit](https://github.com/sokrypton/colabfold-cuda/commit/3d105f6a843267cc01b6ac1252e3c3a6d07a019c) at 1,408 tokens was [lifted](https://github.com/sokrypton/colabfold-cuda/commit/7dc1f58869e296a010433bd5bb3c367329593cce) after a [16-seed check](https://github.com/sokrypton/colabfold-cuda/commit/5f1082872529da3661479146d34fff7ab80a8fa5) on one longer input. Neither change affects these seven measurements. The chart covers 200–1,400 tokens.
 
 At C368 we also alternated ordinary and merged jobs on a resident server at 1,000 and 1,400 tokens, in both precisions and both orders. The resulting files matched fresh runs.
 
