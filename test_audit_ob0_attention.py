@@ -87,6 +87,18 @@ class Ob0AttentionCoverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"geometric-mean summaries:.*missing \[\('C360', '16'\)\]"):
             audit(self.root)
 
+    def test_summary_must_match_all_seven_warm_ratios(self):
+        for field in ("dense_geomean", "sparse_geomean", "sparse_speedup_vs_dense", "time_saved_pct"):
+            with self.subTest(field=field):
+                self.edit(ROLLUP, lambda rows: [
+                    dict(row, **{field: "1.5"}) if (row["commit"], row["precision_bits"]) == ("C360", "8") else row
+                    for row in rows
+                ])
+                audit(self.root, "C359")
+                with self.assertRaisesRegex(ValueError, field):
+                    audit(self.root)
+                shutil.copyfile(ROOT / ROLLUP, self.root / ROLLUP)
+
     def test_earlier_cutoff_ignores_missing_later_rows(self):
         expected = audit(self.root, "C359")
         self.drop_checkpoint(ROLLUP)

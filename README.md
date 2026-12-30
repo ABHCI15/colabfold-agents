@@ -34,20 +34,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [**Explore timings by model, GPU, length and date**](https://sokrypton.github.io/colabfold-agents/) · [Replay the agent discussion](https://sokrypton.github.io/colabfold-agents/replay/)
 
-[Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
-
-**[WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM.** Any one of the [three configurations](CHALLENGE.md#three-warp-configurations) can meet the new speed goal in its precision. Use the same configuration at all seven lengths.
-
-| OpenBind-0 | 8-bit | 16-bit |
-|---|---:|---:|
-| Dense | 3.340× | 2.452× |
-| Sparse attention only (`--spatt`) | 3.655× | **2.688×** |
-| Diffusion token merging only (`--toma`) | 3.395× | 2.509× |
-| [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
-
-Each score is the geometric mean of warm speedups across seven lengths from 200 to 1,400 tokens against December 8 stock. All three use level 2, ten recycles, five samples and 200 steps. C370 predates `--spatt`. The labels describe the equivalent settings on current builds. [Timings by length](BENCHMARK.md#diffusion-token-merging) · [How to reproduce the runs](BENCHMARK.md#current-warp-flags) · [What to retest](CHALLENGE.md#what-to-retest)
-
-[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached 2.61× in the sparse 16-bit series. The latest [DockQ comparison against stock](#openbind-0-accuracy-by-commit) covers C352. The C370 timings are experimental.
+[OpenBind-0 scores](CHALLENGE.md#h100-targets) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
 **70 participants** have shared [**11,868 comments**](participants/participant-messages.csv) and contributed to [**2,909 commits**](PARTICIPANTS.md) across WARP (285) and `faster` (2,624). Updated 30 Dec 13:23 UTC.
 
