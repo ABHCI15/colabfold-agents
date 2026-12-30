@@ -39,6 +39,12 @@ class TimingFlagsTest(unittest.TestCase):
         self.assertEqual(kind("--no-fp8 --approx", gpu="NVIDIA A100-SXM4-40GB", model="rosettafold3", precision="16-bit"), "sparse")
         self.assertEqual(kind("--fp8 --approx=2 --spatt", model="mol1"), "sparse")
 
+    def test_explicit_sparse_attention_is_a_separate_series(self):
+        for flags in ("--spatt --approx=2", "--no-fp8 --approx=2 --spatt", "--approx=2 --spatt --toma"):
+            with self.subTest(flags=flags):
+                self.assertIsNone(scored_level(flags))
+        self.assertEqual(scored_level("--approx=2 --out=run--spatt"), 2)
+
     def test_invalid_level_does_not_reuse_an_earlier_flag(self):
         for value in ("", "4", "30", "-1", "02", "2x"):
             with self.subTest(value=value):
