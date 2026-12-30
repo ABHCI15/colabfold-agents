@@ -768,9 +768,23 @@ export AF3_TOMA_SIGMA2=32 AF3_TOMA_GROUP2=2
 
 #### Eight-target accuracy check
 
-Claude tested the earlier [308bb35d revision](https://github.com/sokrypton/colabfold-cuda/commit/308bb35d2c5a4bfadd143f6abaf5e614b377e933) in 8-bit on a GH200. We averaged [OpenStructure DockQ from the FoldBench kit](benchmarks/ob0-diffusion-toma-dockq-8x8.csv) over interfaces, all five samples and seeds 2031–2038 for each complex. Giving each of the [eight targets](benchmarks/ob0-diffusion-toma-dockq-8x8-targets.csv) equal weight, mean DockQ was **0.3530 without merging and 0.3615 with the experimental setting**. Individual changes ranged from −0.0093 to +0.0271.
+**Merging lowered mean DockQ by 0.0067 on this panel.** Claude tested the [308bb35d revision](https://github.com/sokrypton/colabfold-cuda/commit/308bb35d2c5a4bfadd143f6abaf5e614b377e933) on a GH200 in 8-bit. All three settings used the same sparse trunk and `AF3_FL_SP_8_600=0`. The difference below concerns diffusion token attention only.
 
-Both runs used the sparse trunk and the controls above with `AF3_FL_SP_8_600=0`. The targets ranged from 812 to 1,384 tokens. Only the experimental run added `--toma`, which also disabled sparse diffusion attention. This small check compares two experimental settings on an earlier build. It cannot isolate the effect of merging or establish accuracy against stock for either C368 precision.
+| Diffusion token attention | CSV label | Mean DockQ | Change from full attention |
+|---|---|---:|---:|
+| All keys, no merging (`AF3_TOK_SP=0`) | `full` | 0.3682 | — |
+| All keys, diffusion ToMA (`--toma`) | `toma` | 0.3615 | −0.0067 |
+| Sparse by attention mass, no merging | `mass` | 0.3530 | −0.0152 |
+
+The first comparison used the third row as its control. Its **+0.0085** included the effect of switching off sparse diffusion attention. Comparing the first two rows isolates merging. Changes ranged from −0.0368 on 8fxv to +0.0126 on 8phb. The 95% interval from resampling the eight targets was **−0.0178 to +0.0032**. We enumerated all draws of eight targets with replacement, keeping each target’s seeds together.
+
+The [1,800 OpenStructure DockQ scores](benchmarks/ob0-diffusion-toma-dockq-8x8.csv) cover 15 interfaces in eight complexes of 812–1,384 tokens. We averaged over interfaces, five samples and seeds 2031–2038 within a target, then gave [each target](benchmarks/ob0-diffusion-toma-dockq-8x8-targets.csv) equal weight. The CSV uses `mass` for the row formerly called `control`. This small experiment leaves accuracy against stock and 16-bit accuracy open.
+
+#### Keeping nearby tiles in sparse diffusion attention
+
+In a separate 8-bit GH200 test without merging, Claude kept the query tile’s own key tile and its two neighbours in addition to the keys selected by attention mass. Mean DockQ was **0.3311** with neighbours, **0.3277** with mass alone and **0.3310** with full diffusion token attention. All three settings used sparse trunk attention. The change with neighbours versus full was **+0.0001**, with a 95% target bootstrap interval of **−0.0035 to +0.0045**.
+
+[All 4,050 scores](benchmarks/ob0-diffusion-neighbours-dockq-23x6.csv) cover 45 interfaces in [23 targets](benchmarks/ob0-diffusion-neighbours-dockq-23x6-targets.csv) of at least 705 tokens. We averaged all five samples and seeds 2071–2076 as above. We resampled 23 targets with replacement 100,000 times using Python’s `random.Random(136).choices` on sorted target IDs. In both tables, `seed_se` measures variation across seeds of the paired differences. These panels use different targets and seeds, so compare settings within each panel.
 
 ### How inputs affect sparse attention
 
