@@ -107,11 +107,11 @@ C365–C369 also used sparse diffusion attention on eligible 8-bit inputs. See t
 
 ### OpenBind-0 accuracy by commit
 
-![OpenBind-0 DockQ against stock through C352. In a separate 8-bit comparison on PR 1443, diffusion token merging changed mean DockQ from 0.3682 to 0.3615. The lower panel compares attention changes with their own controls.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/4a5e97001f3224d291b90a5f5df59460607e8fa1/progress/ob0-dockq-history.png)
+![OpenBind-0 DockQ compared with stock through C352. At C370 the 8-bit mean changed by −0.0085 with sparse attention and −0.0039 with ToMA against dense. In 16-bit both mean changes were below 0.001 in magnitude.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/fdf7b8252bfc7361f780e58a42ea053871b3beae/progress/ob0-dockq-history.png)
 
-The [top panel](benchmarks/openbind0-dockq.md) compares top-ranked GH200 predictions with H100 SXM stock on 85 targets and 132 interfaces. Asterisks mark estimates that reuse earlier scores on unaffected targets. The [middle panel](benchmarks/openbind0-dockq.md#diffusion-token-merging) compares merging on and off on an earlier eight-target panel with sparse triangle attention in both runs. It averages all five samples per seed. Standalone C370 ToMA accuracy is still being checked. Each [attention check](benchmarks/openbind0-dockq.md#attention-settings-on-affected-targets) below uses its own control. Bars show paired 95% intervals.
+The [stock comparison](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers 85 targets through C352. The [C370 check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention on 23 complexes. The 8-bit sparse interval still includes a 0.02 drop in mean DockQ.
 
-[Stock comparisons](benchmarks/ob0-dockq-history.csv) · [Diffusion comparisons](benchmarks/ob0-diffusion-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
+[Stock scores](benchmarks/ob0-dockq-history.csv) · [C370 scores and intervals](benchmarks/ob0-c370-dockq-summary.csv) · [Interchain overlaps](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion)
 
 ## Join the discussion
 
