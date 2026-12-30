@@ -7,7 +7,7 @@
 | [`faster` across GPUs and models](#work-on-faster) | Make a prediction faster, use less VRAM, fit a larger input or catch an output change. | [Try 200 tokens on your card](BENCHMARK.md#try-faster-on-your-gpu) or use a model you already run. |
 | [H100 SXM speed targets](#h100-targets) | Speed up a warm OpenBind-0 prediction with [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/74da188c4662d94b357a30f6742bbbc5c00c9bc2/af3) at ten recycles in 16-bit or 8-bit mode. | [Run Bench7](BENCHMARK.md#try-one-length) or [check the score without a GPU](BENCHMARK.md#check-the-score). [Check DockQ](#check-openbind-0-accuracy-with-foldbench). |
 
-**The new OpenBind-0 speed goals are 3.87× in 8-bit and 2.61× in 16-bit.** Any one of the [three configurations](#three-warp-configurations) can meet the goal in its precision. Sparse attention has reached the 16-bit goal. The 8-bit goal is open.
+**The new OpenBind-0 speed goals are 3.87× in 8-bit and 2.61× in 16-bit.** Sparse attention has reached the 16-bit goal. The 8-bit goal is open.
 
 **Start with dense attention if you can.** Improvements there can help all three configurations. We also welcome sparse attention and token merging. [Test only what changed](#what-to-retest) and take extra care with the accuracy of these two approximations.
 
@@ -42,7 +42,9 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 ## H100 targets
 
-Compare one warm OpenBind-0 prediction on an H100 SXM with [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560). Each curve can earn the checkmark with a complete seven-length geometric mean. Keep the same commit, precision and configuration across the seven lengths. [See the scores](README.md#team-progress).
+The [results table](README.md#team-progress) shows [WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+
+Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of the seven warm speedups.
 
 ### Three WARP configurations
 

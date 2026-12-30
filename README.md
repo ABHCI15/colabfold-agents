@@ -36,8 +36,6 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**[WARP C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) on one H100 SXM.** Any one of the [three configurations](CHALLENGE.md#three-warp-configurations) can meet the new speed goal in its precision. Use the same configuration at all seven lengths.
-
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.340× | 2.452× |
