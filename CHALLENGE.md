@@ -104,6 +104,8 @@ Prefer rules based on tile geometry, alignment, memory or device capabilities. I
 
 **[C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared both original speed targets without token merging.** [C369](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0) reached [3.657× in 8-bit and 2.689× in 16-bit with sparse attention](benchmarks/ob0-toma-timings.csv) over seven lengths on one H100 SXM. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first cleared the new 2.61× speed target in 16-bit. The 8-bit target requires another 5.50% cut in runtime. The latest [six-seed DockQ estimate](benchmarks/openbind0-dockq.md) covers **C352** and clears both historical limits in 8-bit. Its 16-bit mean DockQ change was −0.00519, with a 95% interval from −0.02470 to +0.00893. This interval crosses the −0.02 limit.
 
+**Check geometry as well as DockQ.** The [C369 8-bit comparison](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion) found many more interchain overlaps with sparse diffusion even though mean DockQ barely moved. When testing a new selector, compare with `AF3_TOK_SP=0` on the same complexes. Record overlap rates across samples and for the top prediction per seed. A change in which seed succeeds on a hard target can still leave the overall success rate intact.
+
 ### A measured example
 
 [WARP C312](https://github.com/sokrypton/colabfold-cuda/commit/3dd787d6acbdfae2f12c28ff9d9381a123f634cc) is a fixed example from December 27. It uses approximation level 2 on an H100 SXM and WARP’s archived stock times. For a fresh comparison, time stock and the candidate on the same GPU.

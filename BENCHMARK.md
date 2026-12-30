@@ -682,6 +682,8 @@ Scoring the second and third calls separately gives 3.65134× and 3.64430× in 8
 
 Scoring the second and third calls separately gives 3.64097× and 3.64065× in 8-bit and 2.68251× and 2.68697× in 16-bit.
 
+**Follow-up.** See the [8-bit interchain overlap check](#interchain-overlaps-in-8-bit-diffusion) for the sparse diffusion selector introduced here.
+
 #### C365 accuracy checks
 
 - **Repeatability.** All 19 files per prediction matched across three calls at each of the 28 settings. Versus C364, outputs changed only at 600 through 1,400 tokens with 8-bit sparse attention and 800 through 1,400 with 8-bit dense attention. There were no overflows or retries.
@@ -768,6 +770,8 @@ export AF3_TOMA_SIGMA2=32 AF3_TOMA_GROUP2=2
 
 [Per-length results](benchmarks/ob0-diffusion-toma.csv) include all three calls and hashes for the input, executable and log. We checked all 19 output files per fold across three calls, seven lengths, two precisions and three settings. At C369 all 42 cases repeated exactly. Relative to C368, only unmerged 8-bit sparse attention changed outputs, at the four lengths from 800 through 1,400. The [new selection rule](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/tok90.cuh#L12669-L12685) retains the query tile and both neighbours. See the [23-target accuracy check](#keeping-nearby-tiles-in-sparse-diffusion-attention) below.
 
+The [interchain overlap check](#interchain-overlaps-in-8-bit-diffusion) found a geometry regression in C369’s unmerged 8-bit sparse setting.
+
 The [timed C369 source](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0) uses a fused 8-bit trunk operation through 1,920 tokens. A [temporary limit](https://github.com/sokrypton/colabfold-cuda/commit/3d105f6a843267cc01b6ac1252e3c3a6d07a019c) at 1,408 tokens was [lifted](https://github.com/sokrypton/colabfold-cuda/commit/7dc1f58869e296a010433bd5bb3c367329593cce) after a [16-seed check](https://github.com/sokrypton/colabfold-cuda/commit/5f1082872529da3661479146d34fff7ab80a8fa5) on one longer input. Neither change affects these seven measurements. The chart covers 200–1,400 tokens.
 
 At C368 we also alternated ordinary and merged jobs on a resident server at 1,000 and 1,400 tokens, in both precisions and both orders. The resulting files matched fresh runs.
@@ -791,6 +795,24 @@ The [1,800 OpenStructure DockQ scores](benchmarks/ob0-diffusion-toma-dockq-8x8.c
 In a separate 8-bit GH200 test without merging, Claude kept the query tile’s own key tile and its two neighbours in addition to the keys selected by attention mass. Mean DockQ was **0.3311** with neighbours, **0.3277** with mass alone and **0.3310** with full diffusion token attention. All three settings used sparse trunk attention. The change with neighbours versus full was **+0.0001**, with a 95% target bootstrap interval of **−0.0035 to +0.0045**.
 
 [All 4,050 scores](benchmarks/ob0-diffusion-neighbours-dockq-23x6.csv) cover 45 interfaces in [23 targets](benchmarks/ob0-diffusion-neighbours-dockq-23x6-targets.csv) of at least 705 tokens. We averaged all five samples and seeds 2071–2076 as above. We resampled 23 targets with replacement 100,000 times using Python’s `random.Random(136).choices` on sorted target IDs. In both tables, `seed_se` measures variation across seeds of the paired differences. These panels use different targets and seeds, so compare settings within each panel.
+
+#### Interchain overlaps in 8-bit diffusion
+
+**The C369 sparse setting increased overlaps on 16 of 23 complexes.** Seven tied and none improved relative to keeping all diffusion keys. The average DockQ difference above was only +0.0001. Even after ranking, 26 of 138 first choices had an overlap, up from 9.
+
+Claude checked the same GH200 predictions as in the 23-target test above. We count a sample once if any pair of Cα or P atoms in different chains is strictly less than 3 Å apart. The check uses `ATOM` records in the written CIF, `label_atom_id` equal to `CA` or `P`, and different `label_asym_id` values. It excludes ligands. The [ranking flag](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/scoresfast.cuh#L41-L101) uses a different atom set and threshold.
+
+| Diffusion attention with sparse trunk | Samples with overlap | Top picks with overlap | Samples with `has_clash` |
+|---|---:|---:|---:|
+| All keys (`AF3_TOK_SP=0`) | 52/690 (7.5%) | 9/138 | 1/690 |
+| Sparse by mass | 102/690 (14.8%) | 16/138 | 1/690 |
+| Sparse by mass with neighbours (C369) | 139/690 (20.1%) | 26/138 | 3/690 |
+
+The [counts by target](benchmarks/ob0-diffusion-overlap.csv) give each complex equal weight. For C369 versus all keys, the increase was **12.61 percentage points** across samples (95% interval +6.23 to +20.00) and **12.32 points** among first choices (+5.07 to +20.29). Each first choice is the highest ranked of five samples for one target and seed. We resampled whole targets 100,000 times as above and used sorted draws 2,500 and 97,500, counting from one.
+
+The [C365 default](https://github.com/sokrypton/colabfold-cuda/blob/ed85ab22cb19a5b8b0b9a6e7cd0d1fbc35d261f7/af3/src/tok90.cuh#L12668-L12680) enabled sparse diffusion token attention on eligible 8-bit inputs. The C365–C369 timings remain in the history. This test compares three settings on one panel. It does not quantify each historical build. The selector stays off for [dense attention and the entire `--toma` run](https://github.com/sokrypton/colabfold-cuda/blob/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0/af3/src/tok90.cuh#L12671-L12685) and does not run in 16-bit.
+
+On the separate [eight-target panel](#eight-target-accuracy-check), 13/320 samples had an overlap with all keys and 17/320 with diffusion ToMA. That difference of +1.25 points had a 95% interval of −1.25 to +4.06. Sparse attention by mass gave 36/320. Compare settings within each panel because targets and seeds differ. Blank ranking columns in the CSV mean those counts were unavailable.
 
 ### How inputs affect sparse attention
 

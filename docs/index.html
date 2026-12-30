@@ -266,7 +266,7 @@ function time() {
       const earlier = r.slice(0, last + 1);
       const sparse = r.slice(last + 1);
       if (sparse.length) {
-        const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}`]);
+        const pts = sparse.map(q => [T(q), q.speedup, `WARP · ${p} · sparse attention · ${q.speedup.toFixed(3)}×\n${day(q.time)}, ${q.name}` + (p === "8-bit" && /^C36[5-9]$/.test(q.name) ? "\nSparse diffusion · check interchain overlaps" : "")]);
         pts.unshift([T(r[last]), r[last].speedup]);
         series.push({pts, color: COLOR[p], faint: true, bare: true, opacity: .46});
       }
@@ -302,6 +302,9 @@ function time() {
       k.push([swatch("color-mix(in srgb, var(--soft) 89%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP · thin dark lines before C344 and on dense reruns")]);
       k.push([swatch("color-mix(in srgb, var(--soft) 46%, transparent)"), h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/progress/ob0-attention.csv"}, "WARP · light lines with sparse attention from C344")]);
     } else k.push([swatch("color-mix(in srgb, var(--soft) 55%, transparent)"), h("a", {href: csv + "best.csv"}, "WARP's branch (thin lines, latest CSV)")]);
+    if (D.warp.some(q => q.precision === "8-bit" && /^C36[5-9]$/.test(q.name))) {
+      k.push(["", h("a", {href: "https://github.com/sokrypton/colabfold-agents/blob/main/BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion"}, "C365–C369 · 8-bit sparse geometry warning")]);
+    }
     if (D.warp_toma?.length) {
       const labels = ["8-bit", "16-bit"].map(p => {
         const last = D.warp_toma.filter(q => q.precision === p).at(-1);

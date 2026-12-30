@@ -38,6 +38,8 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 **[WARP C369](https://github.com/sokrypton/colabfold-cuda/commit/a8f556b79e2ee0379daf8c3a9a76d7700d1412e0) reached 3.657× in 8-bit and 2.689× in 16-bit with sparse attention.** These are geometric means over seven lengths on one H100 SXM against December 8 stock. [C344](https://github.com/sokrypton/colabfold-cuda/commit/1b956bb43f9cd270d03e6bbef4970afdf793219a) cleared the original 3.25× and 2.46× goals. [C356](https://github.com/sokrypton/colabfold-cuda/commit/df8921963588c66c1b719810976a1fbf47a85bc6) first reached the new 16-bit speed target of 2.61×. The [8-bit target](CHALLENGE.md) is 3.87×.
 
+**8-bit geometry warning for C365–C369.** In a [23-complex check](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion), the C369 sparse setting produced close contacts between chains in 139 of 690 samples. Keeping all diffusion keys reduced that to 52. This selector is off in dense, 16-bit and `--toma` runs.
+
 **With dense attention, the same binary reached 3.334× in 8-bit and 2.453× in 16-bit.** Sparse attention cut warm runtime by [**8.84% and 8.77%**](BENCHMARK.md#dense-and-sparse-attention), respectively. Both runs keep all tokens and alignment rows.
 
 **[Sparse + ToMA](BENCHMARK.md#diffusion-token-merging) reached 3.726× in 8-bit and 2.757× in 16-bit.** This experimental series merges tokens during early diffusion and keeps atoms separate. The challenge still scores runs with no token merging. A separate [eight-target check](BENCHMARK.md#eight-target-accuracy-check) estimated a 0.0067 drop in mean DockQ from merging in 8-bit.
