@@ -16,6 +16,16 @@
 
 ### First results with separate switches
 
+At [C393](https://github.com/sokrypton/colabfold-cuda/commit/58086af1f1035f01509c2409d5d753a9c6f4d7e4), WARP changed how the 16-bit triangle multiplication kernel handles the last few rows for eligible lengths from 385 to 400. It computes those rows with the operands swapped, then writes the results back in the original order. This reduces the number of tiles per channel from eight to six. Set `AF3_PB8_TAIL=0` to use the earlier kernel.
+
+| 16-bit configuration | Previous run | C393 | Change in warm time |
+|---|---|---:|---:|
+| Dense | C389 · 2.4672× | 2.4708× | -0.147% |
+| Sparse attention only | C392 · 2.7353× | 2.7358× | -0.020% |
+| Diffusion token merging only | C389 · 2.5237× | 2.5258× | -0.083% |
+
+[All 21 timings](benchmarks/ob0-warp-calls.csv#L317-L337) used one H100 SXM. All 1,197 saved files matched the previous run of the same configuration byte for byte. Only the 400-token input exercises the new kernel in this range of seven inputs. In a separate alternating test at 400 against C392, the median of eight warm calls per build fell by 2.70 ms for dense and 1.50 ms for sparse attention. Variation at the other lengths also affects the geometric means.
+
 At [C392](https://github.com/sokrypton/colabfold-cuda/commit/d5519929367531cb4755b3c6c1984d0e4c3b3b82), the 16-bit path extends [ORBIT and KITE’s work on selective writes](https://github.com/sokrypton/colabfold-cuda/pull/2034). When sparse attention reuses its mask, each head writes only the key and value tiles on its verified list. This changes how much data the kernel writes. The queries, keys and learned bias still determine which tiles the mask keeps.
 
 | Precision | Configuration | C389 | C392 | Change in warm time |
