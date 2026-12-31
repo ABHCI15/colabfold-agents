@@ -51,7 +51,7 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-We measured dense 8-bit at [C383](https://github.com/sokrypton/colabfold-cuda/commit/6616b3fdc690c7a5573556e75d8d1195e020abed), 8-bit sparse attention at [C382](https://github.com/sokrypton/colabfold-cuda/commit/1481edfc5b57506511276a40f47cc78445feff4b), and both dense and sparse 16-bit at [C381](https://github.com/sokrypton/colabfold-cuda/commit/a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35). Diffusion token merging uses [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da) for 8-bit and [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) for 16-bit. All runs used one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+We measured dense 8-bit at [C383](https://github.com/sokrypton/colabfold-cuda/commit/6616b3fdc690c7a5573556e75d8d1195e020abed), 8-bit sparse attention at [C382](https://github.com/sokrypton/colabfold-cuda/commit/1481edfc5b57506511276a40f47cc78445feff4b), and both dense and sparse 16-bit at [C381](https://github.com/sokrypton/colabfold-cuda/commit/a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35). Diffusion token merging uses [C384](https://github.com/sokrypton/colabfold-cuda/commit/05632b02680cddf3b43e8d824a6cbfd11784e431) for 8-bit and [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26) for 16-bit. All runs used one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
@@ -59,7 +59,7 @@ Any one of the [three configurations](#three-warp-configurations) can meet the n
 |---|---:|---:|
 | Dense | 3.371× | 2.459× |
 | Sparse attention only (`--spatt`) | 3.718× | **2.724×** |
-| Diffusion token merging only (`--toma`) | 3.419× | 2.509× |
+| Diffusion token merging only (`--toma`) | 3.430× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
 Dense 16-bit measured 2.459011× at C381 and 2.460988× at [C380](https://github.com/sokrypton/colabfold-cuda/commit/7129c0754552ddfaba9be045f64661184b6d739e). The difference is smaller than the run-to-run variation seen on [C377](https://github.com/sokrypton/colabfold-cuda/commit/ebf728b0f34b5d18f4b33091d6753c048539c52b). Its first run measured 2.460099× and a [repeat on the same binary](benchmarks/ob0-c377-dense16-repeat.csv) measured 2.457005×. The [C378 length control](lengths/tracking/summary.csv) measured 2.456242×.
