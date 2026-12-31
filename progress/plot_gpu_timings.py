@@ -4,10 +4,11 @@
   python3 progress/plot_gpu_timings.py --from runs.jsonl    rebuild gpu-timings.csv from a benchmark log first
 
 A row is one warm prediction: a card, a model, a length and a setting, beside December 8 stock with its default settings on the same
-card, by the same person and at the same recycles, steps and samples. The newest row of each that has such a partner is kept."""
+card, by the same person and at the same recycles, steps and samples. Keep the newest measurement with a partner. Prefer stock timed
+in the same session, then the newest compatible stock for older reports with separate timestamps."""
 import csv, io, json, math, os, re, shutil, sys, tempfile
 from pathlib import Path
-from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
+from timing_flags import DENSE_BUILD, attention, paired_stock, precision_flag, scored_level
 
 HERE = os.path.dirname(os.path.abspath(__file__)); at = lambda f: os.path.join(HERE, f)
 CARDS = [("NVIDIA H100 80GB HBM3", "H100 SXM"), ("NVIDIA H200", "H200"), ("NVIDIA B200", "B200"), ("NVIDIA A100-SXM4-40GB", "A100"),
@@ -42,7 +43,7 @@ if "--from" in sys.argv:
         if r["gpu"] not in card or r["model"] not in MODELS or r["tokens"] not in LENGTHS or not r["warm"] or not set((r.get("defines") or "").split()) <= DENSE_BUILD: continue
         k = (r["gpu"], r["model"], r["tokens"], same(r))
         if r["commit"].startswith(STOCK):
-            if not r["flags"] and (k not in base or stamp(r) >= stamp(base[k])): base[k] = r
+            if not r["flags"]: base.setdefault(k, []).append(r)
             continue
         level = scored_level(r["flags"])
         if level is None: continue
@@ -57,7 +58,8 @@ if "--from" in sys.argv:
     with io.StringIO(newline="") as f:
         w = csv.writer(f, lineterminator="\n"); w.writerow("card,model,tokens,precision,setting,seconds,stock_seconds,speedup,measured,commit".split(","))
         for k in sorted(new, key=lambda k: ([c for c, _ in CARDS].index(k[0]), list(MODELS).index(k[1]), k[2:])):
-            r = new[k]; b = base[k[:3] + (same(r),)]
+            r = new[k]
+            b = paired_stock(base[k[:3] + (same(r),)], r)
             if not all(type(t) in (int, float) and math.isfinite(t) and t > 0 for t in (r.get("total_ms"), b.get("total_ms"))):
                 raise SystemExit(f"Expected positive finite times for {card[k[0]]}, {MODELS[k[1]]}, {k[2]} tokens")
             w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",

@@ -9,7 +9,7 @@ The separate elapsed list has warm runtimes without matching stock, excluding st
 import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
-from timing_flags import DENSE_BUILD, attention, precision_flag, scored_level
+from timing_flags import DENSE_BUILD, attention, paired_stock, precision_flag, scored_level
 from warp_diffusion_toma import diffusion_toma
 from warp_sweeps import sweeps
 
@@ -51,7 +51,7 @@ def timings(path):
             # Stage sums and experimental builds do not give an elapsed time for the regular build.
             if "stage sum" in (r.get("note") or "").lower() or r.get("defines"): continue
         else:
-            b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=stamp))        # (the stock run of the same session, else the newest)
+            b = paired_stock(b, r)
         k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], m, r["commit"][:8], r["recycles"], r["steps"], s)
         if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (stamp(r), bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
         new[k] = (stamp(r), r, b, more)

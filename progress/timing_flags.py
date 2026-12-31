@@ -1,3 +1,12 @@
+def paired_stock(choices, run):
+    """Prefer the stock arm from this session among rows with matching card, author and work."""
+    for row in choices:
+        if row["ts"] == run["ts"]:
+            return row
+    # Older reports can have one timestamp per arm. Keep their newest compatible stock.
+    return max(choices, key=lambda row: row["ts"].removesuffix("Z"))
+
+
 def precision_flag(flags):
     """The last explicit precision switch wins. Each report handles missing flags separately."""
     return next((f for f in reversed(flags.split()) if f in ("--fp8", "--no-fp8")), None)

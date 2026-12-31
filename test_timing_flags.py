@@ -1,9 +1,18 @@
 import unittest
 
-from progress.timing_flags import scored_level, attention
+from progress.timing_flags import scored_level, attention, paired_stock
 
 
 class TimingFlagsTest(unittest.TestCase):
+    def test_pair_stock_across_chart_refreshes(self):
+        candidate = {"ts": "2026-12-29T10:00:00Z"}
+        same = dict(candidate, total_ms=2000)
+        newer = {"ts": "2026-12-31T10:00:00Z", "total_ms": 3000}
+        last = {"ts": "2026-12-31T10:00:00.5Z", "total_ms": 3100}
+        for choices in ([same, newer, last], [last, same, newer]):
+            self.assertIs(paired_stock(choices, candidate), same)
+        self.assertIs(paired_stock([last, newer], candidate), last)
+
     def test_last_approx_flag(self):
         cases = {
             "--fp8": 0, "--approx": 1, "--approx=0": 0, "--approx=1": 1, "--approx=2": 2,
