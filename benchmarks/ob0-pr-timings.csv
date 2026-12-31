@@ -1,4 +1,10 @@
 change,commit,baseline,switch,before,after,recipe,tokens,calls,count_per_arm,before_ms,after_ms,status,precision_bits
+#1825,1481edfc5b57506511276a40f47cc78445feff4b,C381 schedule,AF3_FL_SP_LATE8 + AF3_FL_SP_XC,0+0,3+2,spatt,800,warm,8,1712.50,1691.95,active,8
+#1825,1481edfc5b57506511276a40f47cc78445feff4b,C381 schedule,AF3_FL_SP_LATE8 + AF3_FL_SP_XC,0+0,3+2,spatt,1000,warm,8,2494.65,2462.60,active,8
+#1825,1481edfc5b57506511276a40f47cc78445feff4b,C381 schedule,AF3_FL_SP_LATE8 + AF3_FL_SP_XC,0+0,3+2,spatt,1200,warm,8,3518.15,3471.55,active,8
+#1825,1481edfc5b57506511276a40f47cc78445feff4b,C381 schedule,AF3_FL_SP_LATE8 + AF3_FL_SP_XC,0+0,3+2,spatt,1400,warm,8,4645.50,4588.50,active,8
+#1923,8af2e7368513ce9e0c5496d3bdd8c9d25542e411,tile 20,AF3_TC16_LT_TILE,20,165,dense,896,warm,4,3256.15,3232.80,active,16
+#1935,91c1b55bbf0cf57552dfe0027d8bc78c8bc64c95,PAD 2,AF3_BLK32K_PAD,2,3,dense,1357,warm,4,8256.50,8186.00,active,16
 #1138,fd7e87ada2ed7e67a11c7172720516807fb988b1,separate shuffles,AF3_TRI16_PB8_PAIR,0,2,dense,400,warm,12,795.00,794.30,active,16
 #1138,fd7e87ada2ed7e67a11c7172720516807fb988b1,separate shuffles,AF3_TRI16_PB8_PAIR,0,2,dense,600,warm,12,1558.30,1559.15,active,16
 ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,600,warm,8,1073.65,1068.95,active,8
