@@ -12,6 +12,12 @@
 
 ### First results with separate switches
 
+At [C377](https://github.com/sokrypton/colabfold-cuda/commit/ebf728b0f34b5d18f4b33091d6753c048539c52b), **dense OpenBind-0 measured 3.361× in 8-bit and 2.460× in 16-bit**. The 8-bit sparse attention and diffusion token merging runs measured 3.677× and 3.417× separately. The [four sweeps](benchmarks/ob0-warp-calls.csv) used the same H100 SXM binary. Compared with the previous sweep of each configuration, dense and sparse outputs changed at 200 tokens only. With `--toma`, outputs changed at 200 and 400. All three calls within each test gave identical files.
+
+The first dense 16-bit sweep measured 2.460099× and the [repeat](benchmarks/ob0-c377-dense16-repeat.csv) measured 2.457005×. We chart the first sweep. Averaging the four warm times per length before computing the geometric mean gives 2.458551×. Both runs produced identical outputs across all 399 files. The difference between runs exceeds the margin over the original 2.46× goal.
+
+The [paired trials](progress/#warp-pull-request-timings) isolate the change to bias storage at 193–208 tokens. It saved 1.40 ms in 8-bit and 1.30 ms in 16-bit at 200. Of the seven dense benchmark inputs, only the 200-token job takes this path. The 8-bit dense average moved down slightly from 3.364×. The previous full 16-bit dense sweep was at [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26), so the change since then includes other commits.
+
 At [C376](https://github.com/sokrypton/colabfold-cuda/commit/d977d634c826788bed517b267d7077535572e999), **8-bit dense reached 3.364×, sparse attention 3.671× and diffusion token merging 3.414×**. These are warm geometric means over seven lengths on one H100 SXM. We ran the three configurations separately on the same binary. The 16-bit results remain at C374 for sparse attention and C370 for the other two configurations.
 
 The [63 calls](benchmarks/ob0-warp-calls.csv) used the same inputs as [C372](https://github.com/sokrypton/colabfold-cuda/commit/1406e084c44adb66f82579ba1f7b94e1a908e095). All 19 files per prediction matched C372 byte for byte across all 1,197 files. There were no retries. This checks reproducibility on the timing inputs. The [DockQ comparison](benchmarks/openbind0-dockq.md) uses separate complexes.
