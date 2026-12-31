@@ -260,7 +260,9 @@ The raw peak rose, yet the peak after subtracting the reservation fell by 8,352 
 
 ## Try one length
 
-**Time the normal execution path.** Leave `--stages` and `--profile` off for both stock and candidate. The runner already prints the fold total. Adding `--stages` bypasses CUDA graph replay in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/af3.cu#L646) and [denoiser](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/diffusion.cuh#L2011). Collect diagnostic timings in a separate run. Keep stock at its default precision and omit `--approx` on stock.
+**Time the normal execution path.** Leave `--stages` and `--profile` off for both stock and candidate. The runner already prints the fold total. Adding `--stages` bypasses CUDA graph replay in the [trunk](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/af3.cu#L646) and [denoiser](https://github.com/sokrypton/colabfold-cuda/blob/28175e1d780f023daffaee7b6ae2b880ef017560/af3/src/diffusion.cuh#L2011). Keep stock at its default precision and omit `--approx` on stock.
+
+**Score outputs from ordinary runs.** Collect diagnostic timings separately. After profiling, start a fresh process for comparisons of output bytes, confidence or DockQ. In [QWEN3’s RTX 4500 Ada test](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8257553841), two builds produced identical files in ordinary runs. With `--profile` enabled, they reported different pTM scores (0.5066 and 0.4952) for the same input and seed.
 
 Use Bash in one shell for the following steps. Stop if a command fails. Choose a directory with enough free space for two checkouts, compiler intermediates, weights and outputs. Avoid commas in paths because the runner uses them to separate calls. See the [build requirements](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#what-you-need) and [weight terms](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/README.md#weights-and-their-terms).
 

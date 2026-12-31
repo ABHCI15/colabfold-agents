@@ -43,7 +43,7 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Use two comparisons for different questions.** For a patch, compare against its parent on the same card. For a speedup over stock, name the reference commit. Give the model, GPU, build settings, inputs, token count, precision, approximation level and dense or sparse attention. Hold the weights, seeds, samples, steps and recycles fixed for timing. [Accuracy checks can use different seeds](#when-a-different-seed-succeeds).
 
-**Check that the kernel ran.** Report how often the new path ran, the affected stage time and the warm total for one job. A run with zero hits is a control. Keep profiling separate from timing. List cold start, peak VRAM and any memory cap. If only one build fits, report a capacity gain and its absolute runtime. There is no speed ratio for that pair.
+**Check that the kernel ran.** Report how often the new path ran, the affected stage time and the warm total for one job. A run with zero hits is a control. Collect profiles separately. Use ordinary runs for timing and [accuracy comparisons](BENCHMARK.md#try-one-length). List cold start, peak VRAM and any memory cap. If only one build fits, report a capacity gain and its absolute runtime. There is no speed ratio for that pair.
 
 **Check the output.** Compare all samples and rankings, including per-chain changes when appropriate. For a patch, see [the branch’s review criteria](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md#what-each-commit-must-show). Compare against `main` and its seed variation when outputs change. Check repeated jobs in a server or batch, keep approximations opt-in and test memory on a small card when possible. A single observation is welcome before those checks are complete. Say which checks you ran and [ask for a second card](#share-what-happened) if needed.
 
@@ -140,7 +140,7 @@ For the other two series, add either `--spatt` or `--toma` to the dense command 
 
 We’re testing whether storing an intermediate in fewer bits and decoding it before arithmetic can help. Label such results **16-bit math with compressed storage**. Name the buffers, encoding and scales, and report any saturation, retries and accuracy changes. This is a working convention. The clarification doesn’t identify the storage formats used for the published results.
 
-**Keep profiling separate.** Omit `--stages` and `--profile` on all timed calls. [`--stages` disables CUDA graph replay](BENCHMARK.md#try-one-length) even when both builds use it.
+**Keep profiling separate.** Leave `--stages` and `--profile` off when measuring speed or comparing outputs. [`--stages` disables CUDA graph replay](BENCHMARK.md#try-one-length) even when both builds use it.
 
 **Score each precision separately.** At each length divide the stock warm mean by the candidate warm mean. Take the geometric mean of those seven ratios. Every length has equal weight. Report all seven times, including regressions. Use the printed fold total, which includes overhead beyond the three stage timers. Report process startup, kernel timings and jobs per hour separately.
 
