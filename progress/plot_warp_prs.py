@@ -18,7 +18,10 @@ def read_trials(path):
             bits = r["precision_bits"]
             if bits not in ("8", "16"):
                 raise ValueError(f"Unknown precision {bits}")
-            key = r["change"], r["baseline"], r["calls"], int(r["count_per_arm"]), bits
+            statistic = r.get("statistic", "median")
+            if statistic not in ("mean", "median"):
+                raise ValueError(f"Unknown timing statistic {statistic}")
+            key = r["change"], r["baseline"], r["calls"], int(r["count_per_arm"]), bits, statistic
             test = key, r["recipe"], int(r["tokens"])
             before, after = Decimal(r["before_ms"]), Decimal(r["after_ms"])
             if test in seen or min(before, after) <= 0 or key[3] < 1:
@@ -51,14 +54,14 @@ def draw(groups, output):
                 ha=align, fontfamily="DejaVu Sans")
 
     text(38, 42, "OpenBind-0  ·  time saved per prediction", 22, weight="bold")
-    text(39, 81, "H100 SXM     /     approximation level 2     /     median per setting", 13, gray)
+    text(39, 81, "H100 SXM     /     approximation level 2     /     paired timings", 13, gray)
     y = 108
-    for (change, baseline, calls, count, bits), rows in groups.items():
+    for (change, baseline, calls, count, bits, statistic), rows in groups.items():
         color = green if calls == "warm" else blue
         ax.plot([39, width - 39], [y, y], lw=0.85, color="#D9E1E9")
         text(39, y + 32, f"{change}  vs  {baseline}     ·     {bits}-bit", 15, ink, "bold")
         protocol = "warm runs" if calls == "warm" else "first calls"
-        text(1020, y + 32, f"{count} {protocol} per setting", 12.5, gray, align="right")
+        text(1020, y + 32, f"{statistic} of {count} {protocol} per setting", 12.5, gray, align="right")
         y += 66
         for mode, tokens, ms, gain in rows:
             text(39, y, f"{tokens:,} tokens", 13)

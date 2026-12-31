@@ -14,6 +14,12 @@
 
 ### First results with separate switches
 
+At [C387](https://github.com/sokrypton/colabfold-cuda/commit/981c965c31353c4e10dc209a1e6fe783a022f698), OpenBind-0 measured **3.378× dense**, **3.717× with `--spatt`** and **3.435× with diffusion token merging** in 8-bit. We timed the same build before committing it. The [three seven-length runs](benchmarks/ob0-warp-calls.csv#L212-L232) use the start of each run’s log directory as the measurement timestamp. The diffusion series uses the [pinned settings](#diffusion-token-merging). A separate run with the program defaults also merged atoms and is excluded.
+
+The [paired trials](progress/#warp-pull-request-timings) showed improvements at 200 and 400 tokens. The complete sparse sweep moved from 3.718× to 3.717×. Small changes at lengths outside the patch outweighed the short-input gain. All 1,026 saved outputs at 400–1,400 tokens matched the previous measurements for their respective settings. At 200 tokens the new conversion changes rounding in all three configurations.
+
+In a separate **dense 8-bit** check of the conversion at 12 seeds and five samples per target, mean DockQ changed by **+0.0005** relative to the same build with `AF3_FL_200_OUT8=0`. Four targets used the conversion (`7yul`, `8gad`, `8rzv` and `8t48`). Two others exceeded 256 tokens after ligand atoms were counted. This check covers protein interfaces. It does not establish ligand placement, performance on the other settings or accuracy relative to stock.
+
 At [C386](https://github.com/sokrypton/colabfold-cuda/commit/cf70cc84e486d0db8ed7e80ad873a4594ca7987b), OpenBind-0 reached **2.465× dense** and **2.729× with `--spatt`** in 16-bit. The fused writer now fills the unused part of the last key tile once, after it writes the column keys and values. This takes a boundary check out of the inner loops. The [seven-length sweeps](benchmarks/ob0-warp-calls.csv#L198-L211) measured 2.465152× and 2.728558×. At 1,200 tokens the dense job took 18.05 ms less than at C385. At 1,400 it took 0.90 ms more.
 
 All 798 saved output files from these runs matched C385 byte for byte. Separate checks covered 803 and 1,024 tokens and a process that reused buffers across different lengths. The 8-bit and diffusion merging curves keep their last measured points.
