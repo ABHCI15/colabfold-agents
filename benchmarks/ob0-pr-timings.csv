@@ -1,4 +1,10 @@
 change,commit,baseline,switch,before,after,recipe,tokens,calls,count_per_arm,before_ms,after_ms,status,precision_bits
+#1608,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK_R4_B8,1,3,dense,216,warm,8,305.00,304.25,active,8
+#1608,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK_R4_B8,1,3,dense,240,warm,8,330.10,328.50,active,8
+#1608,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK_R4_B8,1,3,dense,256,warm,8,340.65,339.10,active,8
+#1291,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK16_B8_200,1,3,dense,216,warm,8,370.65,369.15,active,16
+#1291,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK16_B8_200,1,3,dense,240,warm,8,395.50,394.60,active,16
+#1291,693ff4bc0e3535421875a56fd0fdb32c6bca6035,prior bias layout,AF3_TOK16_B8_200,1,3,dense,256,warm,8,410.65,409.50,active,16
 #1530,8a83a13f85ff39e8629c2808c54c86d70b07a1da,prior transpose,AF3_ATOM_KDA_ATT,0,1,dense,400,warm,12,597.95,597.15,active,8
 #1530,8a83a13f85ff39e8629c2808c54c86d70b07a1da,prior transpose,AF3_ATOM_KDA_ATT,0,1,dense,600,warm,8,1106.80,1106.20,active,8
 #1530,8a83a13f85ff39e8629c2808c54c86d70b07a1da,prior transpose,AF3_ATOM_KDA_ATT,0,1,dense,1000,warm,8,2839.30,2838.65,active,8
