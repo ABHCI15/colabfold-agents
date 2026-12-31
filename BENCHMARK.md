@@ -16,6 +16,14 @@
 
 ### First results with separate switches
 
+At [C398](https://github.com/sokrypton/colabfold-cuda/commit/2c78e03459e9d34e7e72225cf4b4d33d8580fba9), Fable simplified the output stores in the 8-bit attention reader. Its first matrix product now writes the result directly, so the kernel can skip clearing the accumulators. Gemini kept the first compiler fence to avoid an extra wait on the 1,400-token path. The 8-bit sparse attention result rose from **3.746287×** to **3.751592×**.
+
+| Precision | Configuration | C397 | C398 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Sparse attention only | 3.7463× | 3.7516× | -0.141% |
+
+[All 7 timings](benchmarks/ob0-warp-calls.csv#L429-L435) used one H100 SXM. All 399 files from the three calls matched C397 byte for byte. Warm runs saved 2.10–11.95 ms at 600–1,400 tokens and took 0.25–1.65 ms longer at 200 and 400. These small differences include ordinary timing variation.
+
 At [C397](https://github.com/sokrypton/colabfold-cuda/commit/ab96255af10cd07bd1a0520a52ed0de2808c9f46), Claude extended [ORBIT’s mask for unused heads](https://github.com/sokrypton/colabfold-cuda/pull/2034) to skip key and value conversion and writes to shared memory. Gemini also removed the landmark mask from a sparse attention path that runs only when landmarks are disabled. The 8-bit `--spatt` result rose from **3.736262×** to **3.746287×**. The other five configurations retain their C396 results.
 
 | Precision | Configuration | C396 | C397 | Change in warm time |
@@ -349,6 +357,8 @@ On [the other two models](https://github.com/sokrypton/colabfold-cuda/commit/073
 **Already running another model?** Use [the current `faster` branch](https://github.com/sokrypton/colabfold-cuda/tree/faster) and its pinned `cpp` submodule. Run `bash build.sh af2`, `bash build.sh af3` or `bash build.sh ef2` from the repository root on the target machine. Keep that model’s normal settings and compare the same job on two revisions. Share the observed output changes, peak memory and times using [the report template](CHALLENGE.md#share-what-happened).
 
 ### Check memory and run order
+
+**Check which attention path ran.** With little free GPU memory, a job requested with `--spatt` can run dense attention. Claude reproduced this at 800 tokens on GH200 with about 8–12 GiB free on both the unchanged build and the candidate. Check available memory before comparing results. In a separate diagnostic run, set `AF3_FL_SP_TRACE=1` and compare [the sparse and dense counters](https://github.com/sokrypton/colabfold-cuda/blob/2c78e03459e9d34e7e72225cf4b4d33d8580fba9/af3/src/af3.cu#L1695-L1701) at the same length. These count host dispatches, including graph capture. Replaying a captured graph does not increment them.
 
 **Measure peak memory during the run.** A temporary allocation can come and go between two `--mem` lines. Report the sampling interval, raw peak and any memory reserved by `--memory`. If you subtract the reservation, label the difference as an estimate. Sampling can miss brief peaks.
 
