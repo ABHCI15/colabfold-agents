@@ -14,6 +14,18 @@
 
 ### First results with separate switches
 
+At [C389](https://github.com/sokrypton/colabfold-cuda/commit/391992ce8af5399a3da4473cf65de78a6f49d7e5), the fused 16-bit triangle kernel assigns neighboring 64-token tiles to the three warp groups in a block. It balances the final partial wave across blocks and keeps the same arithmetic within each tile.
+
+| Precision | Configuration | C388 | C389 | Change in warm time |
+|---|---|---:|---:|---:|
+| 16-bit | Dense | 2.4655× | 2.4672× | -0.069% |
+| 16-bit | Sparse attention only | 2.7266× | 2.7307× | -0.150% |
+| 16-bit | Diffusion token merging only | 2.5264× | 2.5237× | +0.109% |
+
+[All 21 timings](benchmarks/ob0-warp-calls.csv#L275-L295) use the same build. Each length contributes equally to the geometric mean. The dense speedup increased by 0.069%. The unchanged 400-token path alone accounts for 0.072 percentage points of that difference. Across the four affected lengths, dense runtime increased by 0.018% on average. We read this as flat overall. In separate alternating tests, the 1,400-token fold saved 8.7 ms in dense mode and 6.9 ms with sparse attention. The 800-token dense fold took 5.95 ms longer.
+
+All 1,197 output files matched C388, including all five samples, confidence outputs and rankings from each of the three calls. This checks repeatability on the timing inputs. The [DockQ history](README.md#openbind-0-accuracy-by-commit) still shows the earlier comparisons against stock.
+
 At [C388](https://github.com/sokrypton/colabfold-cuda/commit/c5a4a7be5ff27987616538159fc768011f3325fd), a new weight layout lets adjacent threads read adjacent values. The fused 16-bit kernel also signals the next group of threads earlier. A trial applied the same scheduling change to a separate kernel and slowed it down, so we restored its previous schedule.
 
 | Precision | Dense | Sparse attention only | Diffusion token merging only |
