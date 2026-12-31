@@ -3,6 +3,7 @@
 | Chart | Source |
 |---|---|
 | [OpenBind-0 and participant activity](colabfold-agents-progress.png) | [Activity](../participants/participant-activity.csv) · [From C371](../benchmarks/ob0-warp-calls.csv) · [Timing history](af3-ob0-speedup-best.csv) |
+| [WARP pull request timings](#warp-pull-request-timings) | [H100 SXM comparisons](../benchmarks/ob0-pr-timings.csv) · [Plot](warp-pr-wins.png) |
 | [Speedups by commit](af3-ob0-speedup-best.png) | [From C371](../benchmarks/ob0-warp-calls.csv) · [Earlier results](af3-ob0-speedup-best.csv) · [Dense vs sparse](ob0-attention.csv) · [Per length](../benchmarks/ob0-attention-timings.csv) · [ToMA only](../benchmarks/ob0-diffusion-toma.csv) · [Historical comparisons](../benchmarks/ob0-toma-comparison.csv) |
 | [OpenBind-0 speedup by length](ob0-diffusion-toma-length.png) | [Dense and sparse](../benchmarks/ob0-attention-timings.csv) · [ToMA only](../benchmarks/ob0-diffusion-toma.csv) · [Settings](../BENCHMARK.md#diffusion-token-merging) |
 | [OpenBind-0 DockQ](ob0-dockq-history.png) | [Compared with stock through C352](../benchmarks/ob0-dockq-history.csv) · [C374 sparse schedule](../benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) · [C373 sparse repair](../benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) · [C370 compared with dense attention](../benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) |
@@ -28,6 +29,17 @@ The [GPU timing script](plot_gpu_timings.py) also updates [the table below](#sec
 For new `faster` timings, record `--fp8` or `--no-fp8` explicitly. The [Hopper default changed](https://github.com/sokrypton/colabfold-cuda/commit/1664aa28d11213ef2a85b477aa8e7469e77a370a) to 8-bit. Both importers still read unmarked H100 and H200 timings as 16-bit for historical logs. Keep the stock baseline at its defaults.
 
 After updating the chart CSVs and the page, run `python3 progress/build_site.py --check-history`. It checks the three history series in `docs/data.json` against their CSVs in order. It needs no timing log and writes no files. It does not check the per-card measurements.
+
+## WARP pull request timings
+
+![H100 SXM time saved per OpenBind-0 prediction, with warm runs and first calls shown separately](warp-pr-wins.png)
+
+Each bar shows the percentage of time saved at one length. The numbers on the right give the percentage and the milliseconds saved. These are medians from paired settings in the same test executable, using 8-bit `--approx=2`, seed 1, 10 recycles, 5 samples and 200 diffusion steps. The [seven-length scores](../CHALLENGE.md#h100-targets) use a separate warm run against `28175e1`. Gains from different trials can overlap.
+
+- [PR #1763](https://github.com/sokrypton/colabfold-cuda/pull/1763) by [@sacdallago](https://github.com/sacdallago) changed a [fused row and column kernel](https://github.com/sokrypton/colabfold-cuda/commit/df510fabd19bf98ec33e1e0d01d63072868cb0b3). We ran two rounds in A, B, B, A order, taking calls two and three from each process. Output checks matched. At 400 and 600 tokens this kernel never ran. The [CSV](../benchmarks/ob0-pr-timings.csv) includes those controls to show timing variation.
+- [Packed Q](https://github.com/sokrypton/colabfold-cuda/commit/070113ee2b2d7c8ec2c24a4362234e68661ff3c0) by WARP extends a dense attention optimization to lengths between the usual multiples of eight. These checks used synthetic single sequences, one call per process in A, B, B, A order. All four output comparisons matched. The seven benchmark lengths are already multiples of eight.
+
+Use `python3 progress/plot_warp_prs.py` with Matplotlib to regenerate this figure from the [measurements](../benchmarks/ob0-pr-timings.csv). The switch values describe the test build used for each comparison. Later commits can change their meaning.
 
 ## Seconds per card
 
