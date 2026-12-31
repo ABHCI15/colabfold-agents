@@ -16,6 +16,14 @@
 
 ### First results with separate switches
 
+At [C392](https://github.com/sokrypton/colabfold-cuda/commit/d5519929367531cb4755b3c6c1984d0e4c3b3b82), the 16-bit path extends [ORBIT and KITE’s work on selective writes](https://github.com/sokrypton/colabfold-cuda/pull/2034). When sparse attention reuses its mask, each head writes only the key and value tiles on its verified list. This changes how much data the kernel writes. The queries, keys and learned bias still determine which tiles the mask keeps.
+
+| Precision | Configuration | C389 | C392 | Change in warm time |
+|---|---|---:|---:|---:|
+| 16-bit | Sparse attention only | 2.7307× | 2.7353× | -0.166% |
+
+[All seven timings](benchmarks/ob0-warp-calls.csv#L310-L316) used one H100 SXM. All 399 saved output files matched C389 byte for byte. In a separate alternating test against C391, selective writes saved 15.2 ms at 1,000 tokens, 7.0 ms at 1,200 and 4.8 ms at 1,400. Set `AF3_ORBIT_SELECTIVE16=0` to disable them. Only the 16-bit `--spatt` series has a new point.
+
 At [C391](https://github.com/sokrypton/colabfold-cuda/commit/fc3944d719700be0630d66c934f4ed69addb020f), [ORBIT and KITE’s change](https://github.com/sokrypton/colabfold-cuda/pull/2034) lets the 8-bit sparse attention kernels skip writing keys and values that no query will read. The reader still uses every tile on its list. If the list cannot be verified or the extra buffer is unavailable, the kernels write all tiles.
 
 | Precision | Configuration | C388 | C391 | Change in warm time |

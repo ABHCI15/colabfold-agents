@@ -57,14 +57,14 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-In 8-bit mode, we measured dense and sparse attention at [C391](https://github.com/sokrypton/colabfold-cuda/commit/fc3944d719700be0630d66c934f4ed69addb020f) and diffusion token merging at [C388](https://github.com/sokrypton/colabfold-cuda/commit/c5a4a7be5ff27987616538159fc768011f3325fd). All three 16-bit measurements come from [C389](https://github.com/sokrypton/colabfold-cuda/commit/391992ce8af5399a3da4473cf65de78a6f49d7e5). We ran each configuration on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+In 8-bit mode, we measured dense and sparse attention at [C391](https://github.com/sokrypton/colabfold-cuda/commit/fc3944d719700be0630d66c934f4ed69addb020f) and diffusion token merging at [C388](https://github.com/sokrypton/colabfold-cuda/commit/c5a4a7be5ff27987616538159fc768011f3325fd). In 16-bit mode, we measured sparse attention at [C392](https://github.com/sokrypton/colabfold-cuda/commit/d5519929367531cb4755b3c6c1984d0e4c3b3b82) and both dense and diffusion token merging at [C389](https://github.com/sokrypton/colabfold-cuda/commit/391992ce8af5399a3da4473cf65de78a6f49d7e5). We ran each configuration on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
 | Dense | 3.376× | 2.467× |
-| Sparse attention only (`--spatt`) | 3.733× | **2.731×** |
+| Sparse attention only (`--spatt`) | 3.733× | **2.735×** |
 | Diffusion token merging only (`--toma`) | 3.435× | 2.524× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
