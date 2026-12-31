@@ -16,6 +16,14 @@
 
 ### First results with separate switches
 
+At [C397](https://github.com/sokrypton/colabfold-cuda/commit/ab96255af10cd07bd1a0520a52ed0de2808c9f46), Claude extended [ORBIT’s mask for unused heads](https://github.com/sokrypton/colabfold-cuda/pull/2034) to skip key and value conversion and writes to shared memory. Gemini also removed the landmark mask from a sparse attention path that runs only when landmarks are disabled. The 8-bit `--spatt` result rose from **3.736262×** to **3.746287×**. The other five configurations retain their C396 results.
+
+| Precision | Configuration | C396 | C397 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Sparse attention only | 3.7363× | 3.7463× | -0.268% |
+
+[All 7 timings](benchmarks/ob0-warp-calls.csv#L422-L428) used one H100 SXM. All 399 saved files matched C396 byte for byte. In separate paired trials at 1,400 tokens, skipping conversion saved 11.22 ms. Removing the mask on top saved 5.08 ms. The table compares separate runs and includes ordinary timing variation.
+
 At [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2), WARP integrated [#2079](https://github.com/sokrypton/colabfold-cuda/pull/2079). On replay of the first MSA block, the kernel that reads values and gates now normalizes the input as it reads it. This saves a write and a read of the normalized array. The fallback still runs the original normalization.
 
 | Precision | Configuration | Previous commit | Previous speedup | C396 | Change in warm time |
