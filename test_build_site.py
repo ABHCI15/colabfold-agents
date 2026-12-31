@@ -87,6 +87,21 @@ class BuildSiteTest(unittest.TestCase):
                 self.assertIn("400 tokens", err.exception.stderr)
                 self.assertEqual(dest.read_bytes(), saved)
 
+    def test_absolute_history_never_invents_a_stock_match(self):
+        base = self.run_row(commit="28175e1d", total_ms=2000)
+        pair = self.run_row()
+        other = self.run_row(steps=50, reps=4, total_ms=723, commit="abcdef12")
+        skip = [dict(other, commit="summed", note="stage sum"),
+                dict(other, commit="sparse", flags="--spatt"), dict(other, commit="cold", warm=False)]
+        page = self.root / "docs/data.json"
+        expected = self.build([base, pair])
+        self.assertEqual(self.build([base, pair, other, *skip]), expected)
+        rows = json.loads(page.read_bytes())["elapsed"]
+        self.assertEqual([(r["commit"], r["seconds"], r["reps"]) for r in rows], [("abcdef12", 0.723, 4)])
+        self.assertTrue({"stock", "speedup"}.isdisjoint(rows[0]))
+        self.assertEqual(len(self.build([base, pair, other, dict(base, steps=50)])), 2)
+        self.assertEqual(json.loads(page.read_bytes())["elapsed"], [])
+
     def test_only_selected_durations_are_checked(self):
         base = self.run_row(commit="28175e1d", total_ms=2000)
         old = self.run_row(total_ms=False, ts="2026-12-28T09:00:00Z")

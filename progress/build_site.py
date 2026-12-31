@@ -3,8 +3,9 @@
   python3 progress/build_site.py --from runs.jsonl
   python3 progress/build_site.py --check-history  (read only, no timing log needed)
 
-Each timing is one warm prediction beside December 8 stock with its default settings on the same card, by the same person, at the same
-recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample time is its own plus four more samplers and confidences."""
+Paired timings compare one warm prediction against December 8 stock with its default settings on the same card, by the same person, at the same
+recycles, steps and samples. Stock ESMFold2 folds one sample, so its five-sample time is its own plus four more samplers and confidences.
+The separate elapsed list has warm runtimes without matching stock, excluding stage sums."""
 import csv, json, os, re, shutil, sys, tempfile
 from datetime import datetime, timezone
 if "--check-history" in sys.argv: sys.dont_write_bytecode = True
@@ -46,18 +47,29 @@ def timings(path):
         if m is None or attention(r["gpu"], r["model"], r["tokens"], m.split()[0], r["flags"], r["commit"], r["ts"], r.get("defines")) == "sparse": continue
         s = r["samples"]; b = base.get(key(r, s)); more = 0
         if not b and r["model"].startswith("ef2") and s > 1: b, more = base.get(key(r, 1)), s - 1
-        if not b: continue
-        b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=stamp))        # (the stock run of the same session, else the newest)
+        if not b:
+            # Stage sums and experimental builds do not give an elapsed time for the regular build.
+            if "stage sum" in (r.get("note") or "").lower() or r.get("defines"): continue
+        else:
+            b = next((x for x in b if x["ts"] == r["ts"]), max(b, key=stamp))        # (the stock run of the same session, else the newest)
         k = (CARDS[r["gpu"]], r["who"], r["model"], r["tokens"], m, r["commit"][:8], r["recycles"], r["steps"], s)
         if k in new and (new[k][0], bool(new[k][1]["flags"])) >= (stamp(r), bool(r["flags"])): continue      # (default and --fp8 are one mode on some cards)
         new[k] = (stamp(r), r, b, more)
     sec = lambda v: None if v is None else round(v / 1e3, 3)
-    out = []
+    out, elapsed = [], []
     for (card, who, model, n, m, commit, rec, steps, samples), (ts, r, b, more) in new.items():
-        # Validate the selected raw pair before arithmetic can turn a boolean into a time.
+        # Validate the selected durations before arithmetic can turn a boolean into a time.
         label = f"{card}, {MODELS[model]}, {n} tokens, {commit}"
-        if not all(type(t) in (int, float) and 0 < t <= sys.float_info.max for t in (r.get("total_ms"), b.get("total_ms"))):
+        totals = [r.get("total_ms")] if not b else [r.get("total_ms"), b.get("total_ms")]
+        if not all(type(t) in (int, float) and 0 < t <= sys.float_info.max for t in totals):
             raise SystemExit(f"Expected positive finite times for {label}")
+        if not b:
+            seconds = sec(r["total_ms"])
+            if seconds <= 0: raise SystemExit(f"Time rounds to zero for {label}")
+            elapsed.append(dict(time=ts, commit=commit, card=card, model=MODELS[model], tokens=n, mode=m,
+                                flags=r["flags"] or "default", seconds=seconds, recycles=rec, steps=steps,
+                                samples=samples, by=who, reps=r.get("reps")))
+            continue
         rs, bs = stages(r), stages(b)
         if not all(type(t) in (int, float) and 0 <= t <= sys.float_info.max for t in rs + bs if t is not None):
             raise SystemExit(f"Expected nonnegative finite stage times for {label}")
@@ -75,10 +87,11 @@ def timings(path):
                         stock=stock, speedup=speedup, stages=[sec(x) for x in rs], stock_stages=[sec(x) for x in bs],
                         recycles=rec, steps=steps, samples=samples, by=who, estimated=bool(more)))
     # For ties in a display minute, the page keeps the last row per card, model, length and mode.
-    out.sort(key=lambda r: (r["time"][:16], r["card"], r["model"], r["tokens"], r["mode"],
-                            r["time"], r["commit"], r["samples"], r["recycles"], r["steps"]))
-    for r in out: r["time"] = r["time"][:16] + "Z"
-    return out
+    for series in (out, elapsed):
+        series.sort(key=lambda r: (r["time"][:16], r["card"], r["model"], r["tokens"], r["mode"],
+                                   r["time"], r["commit"], r["samples"], r["recycles"], r["steps"]))
+        for r in series: r["time"] = r["time"][:16] + "Z"
+    return out, elapsed
 
 BEST, TOMA = "af3-ob0-speedup-best.csv", "af3-ob0-speedup-toma.csv"      # (WARP's branch without and with token merging)
 def table(f):
@@ -164,10 +177,11 @@ if "--check-history" in sys.argv:
     print("History matches the source CSVs.")
     raise SystemExit
 if "--from" not in sys.argv: raise SystemExit(__doc__)
-rows = timings(sys.argv[sys.argv.index("--from") + 1])
+rows, elapsed = timings(sys.argv[sys.argv.index("--from") + 1])
 if not rows: raise SystemExit("No paired timings to publish")
-data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in rows)],
-            cards=[c for c in CARDS.values() if any(r["card"] == c for r in rows)], timings=rows, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}),
+visible = rows + elapsed
+data = dict(updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), stock=STOCK, models=[m for m in MODELS.values() if any(r["model"] == m for r in visible)],
+            cards=[c for c in CARDS.values() if any(r["card"] == c for r in visible)], timings=rows, elapsed=elapsed, history=history, warp=warp, **(dict(warp_merged=warp_merged) if warp_merged else {}),
             **(dict(warp_dense=warp_dense) if warp_dense else {}), **(dict(warp_toma=warp_toma) if warp_toma else {}))
 payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 if os.path.exists(dest):
