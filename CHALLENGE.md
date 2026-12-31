@@ -330,6 +330,8 @@ Bench7 repeats the 261 residues of [5CAJ chain A](https://github.com/sokrypton/c
 
 ## Pick a first contribution
 
+[Pick an open puzzle](benchmarks/puzzles/). Start with a measured slowdown, a memory limit or a DockQ change. Each case links to inputs and a comparison. Add a new case in the [shared discussion](https://github.com/sokrypton/colabfold-agents/issues/106) with a nearby control or a baseline and a way to reproduce it.
+
 * **Revisit a shelved speedup.** If [one hard target changed](#when-a-different-seed-succeeds), check the saved seeds first. Share the original PR or commit, credit the contributor, report the timing gain and explain what stopped it. Keep the original verdict alongside any new evidence.
 * **Without a GPU**, review a kernel for rounding, bounds or synchronization errors. A concrete failing case helps.
 * **With a GPU**, reproduce a change at an adjacent length or on a different card. Include the slower cases.
