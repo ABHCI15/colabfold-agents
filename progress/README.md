@@ -78,7 +78,7 @@ Each [chart](gpu-timings.png) bar is the geometric mean of the speedups at 400 a
 
 On the [interactive page](https://sokrypton.github.io/colabfold-agents/), the grid considers 400 and 1,000 tokens and the headline considers all measured lengths. Each view uses one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, breaking ties by geometric mean speedup. Other flags and the commit can still vary by length.
 
-For timings in both reports, `gpu-timings.csv` uses the newest matching stock run. Its `commit` column identifies the `faster` build only, while `stock_seconds` always comes from each card's December 8 stock baseline (`28175e1d`). The page prefers a matching stock run with the same timestamp as the `faster` run, then falls back to the newest match. The same `faster` time can therefore show different speedups.
+The table and the page both prefer stock measured in the same session as the `faster` run. They match the card, model, input length, contributor, recycles, steps and samples, then look for the same timestamp. If none matches, they use the newest compatible stock run. In `gpu-timings.csv`, `commit` identifies the `faster` build and `stock_seconds` gives the time for December 8 stock (`28175e1d`).
 
 The page's **Download CSV** gives all durations in seconds. Its `stock_estimated` column is `true` when the stock time is an estimate. The table below and `gpu-timings.csv` call the Blackwell Server Edition “RTX PRO 6000”. On the page, choose [RTX PRO 6000 Server](https://sokrypton.github.io/colabfold-agents/#card=RTX+PRO+6000+Server) for that card.
 
