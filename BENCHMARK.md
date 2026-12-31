@@ -14,6 +14,10 @@
 
 ### First results with separate switches
 
+At [C383](https://github.com/sokrypton/colabfold-cuda/commit/6616b3fdc690c7a5573556e75d8d1195e020abed), dense 8-bit measured **3.371×** across seven lengths. The previous run at [C379](https://github.com/sokrypton/colabfold-cuda/commit/df35b7ae2f45709f4676ba53515c1e938e86af8c) measured 3.370×. The change lets row and column attention overlap on more shapes. Only 1,400 tokens qualified among the seven. Its warm time fell from 5,736.60 to 5,706.55 ms. All 399 output files matched C379 byte for byte, including the five samples and the ranked output for each call.
+
+In a separate comparison with the same binary at 1,400 tokens, the median fell from 5,737.40 to 5,705.05 ms with overlap enabled. It won all 12 pairs. At 1,392 tokens it saved 26.75 ms in the median and won all six pairs. At 1,360 it saved 5.45 ms and won five of six. At 1,408 the existing kernel still ran. These checks stay outside the seven-length average.
+
 At [C382](https://github.com/sokrypton/colabfold-cuda/commit/1481edfc5b57506511276a40f47cc78445feff4b), 8-bit sparse attention measured **3.718×**, up from 3.687×. [PR #1825](https://github.com/sokrypton/colabfold-cuda/pull/1825) adjusts how many keys attention retains by block and recycle. The change applies to the 8-bit trunk with `--spatt` from 769 tokens. We reran that setting at all seven lengths and kept the last measurements for the other five settings.
 
 On 2f2h, the previous sparse path put 128 of 200 ligand poses within 2 Å. The preliminary build of #1825 put 101 of 200 within that distance. Both runs used five poses per seed. Mean ligand lDDT fell in the first 16 seeds and recovered in the next 24. These tests preceded [the cross-chain guard repair](https://github.com/sokrypton/colabfold-cuda/pull/1825#issuecomment-8247247902).
