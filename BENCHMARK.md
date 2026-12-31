@@ -16,6 +16,18 @@
 
 ### First results with separate switches
 
+At [C395](https://github.com/sokrypton/colabfold-cuda/commit/4d48b76ca2e3293c6b8cd4e63126c4da0588e066), WARP extended the existing 16-bit level-2 approximations to lengths from 193 through 399. The threshold controls rounding in the pair stack and the choice of kernels for early passes. Set `AF3_RND16_MIN=400` to restore the previous threshold.
+
+| 16-bit configuration | C393 | C395 | Change in warm time |
+|---|---:|---:|---:|
+| Dense | 2.4708× | 2.4704× | +0.014% |
+| Sparse attention only | 2.7358× | 2.7365× | -0.025% |
+| Diffusion token merging only | 2.5258× | 2.5267× | -0.036% |
+
+Of the seven inputs, only the 200-token job crosses the new threshold. Dense time there went from 326.20 to 325.00 ms. The geometric means also include timing variation at the six unchanged lengths.
+
+[The 21 runs](benchmarks/ob0-warp-calls.csv#L359-L379) used one H100 SXM. All three calls at each setting agreed byte for byte. Against C393 the files changed only at 200 tokens. The 1,026 files at the other lengths matched. The [dense accuracy screen](https://github.com/sokrypton/colabfold-cuda/commit/4d48b76ca2e3293c6b8cd4e63126c4da0588e066) compared the new and previous thresholds over 12 seeds. Mean DockQ increased by 0.0050 across 21 scorable targets. Six of those targets were unchanged. DockQ fell by 0.028 on 9c69 and by 0.025 on 8t48. This screen did not score ligand poses or cover the short sparse and token merging configurations separately. See [the accuracy protocol](CHALLENGE.md#check-openbind-0-accuracy-with-foldbench) for comparisons against stock.
+
 At [C394](https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930), WARP incorporated [GENIE’s #2075](https://github.com/sokrypton/colabfold-cuda/pull/2075) with contributions from ORBIT and KITE. In eligible 8-bit blocks, one kernel now uses the normalized alignment rows for both the outer product inputs and the next attention layer’s value and gate projections. This saves a write and a read of those rows. Set `AF3_VGF=0` to restore the separate projection.
 
 | 8-bit configuration | Previous run | C394 | Change in warm time |
