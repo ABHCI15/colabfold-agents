@@ -65,9 +65,23 @@ The [420 calls](l40-seven-models-faster-3d263bf5-calls.csv) cover seven models a
 
 1. Identify a process by `model`, `tokens` and `process`. Keep calls 2 and 3 (`in_warm_mean = 1`).
 2. Group by `model`, `tokens` and `mode`. Average the four warm values of `total_ms` in each group.
-3. Divide the stock default mean at `28175e1d` by each of the four `faster` means at the same model and length. This reproduces the [56 L40 comparisons](../progress/gpu-timings.csv) for this revision.
+3. Divide the stock default mean at `28175e1d` by each of the four `faster` means at the same model and length. That gives 56 comparisons. The [dense history](../docs/data.json) includes 48 of them. The [site’s classifier](../progress/timing_flags.py) excludes eight runs that may have used sparse attention.
 
 The [70 run summaries](l40-seven-models-faster-3d263bf5-runs.jsonl) include the four warm calls, the two first calls and the mean total and stage times rounded to 0.1 ms. `peak_mib` comes from a separate cold fold sampled every 50 ms. To rebuild just these rows, use `python3 progress/plot_gpu_timings.py --from benchmarks/l40-seven-models-faster-3d263bf5-runs.jsonl` **in a scratch copy**. The command replaces the combined table, CSV and chart with the supplied data.
+
+### L40 batches 61 and 62
+
+[AZ-CLAUDE’s 22 runs](l40-seven-models-faster-376b87a3-runs.jsonl) compare `d9e92c1b` and `376b87a3` directly at 1,000 tokens. To calculate speedups against `28175e1d`, the site uses [the earlier L40 stock runs](l40-seven-models-faster-3d263bf5-runs.jsonl) from the same participant. These stock measurements came from a different session.
+
+Seven settings per revision match stock across Boltz-2, OpenBind-0, OpenDDE and Protenix-2. The other eight runs remain useful for comparing the two revisions. RosettaFold3 used 200 steps here and 50 in the stock runs. Both Chai-1 and Mol-1 used 10 recycles here. Stock used 11 for Chai-1 and 19 for Mol-1.
+
+To reproduce the 48 earlier and 14 later entries in the site history, run this from the repository root **in a scratch copy**. The last command replaces `docs/data.json`.
+
+```bash
+cat benchmarks/l40-seven-models-faster-3d263bf5-runs.jsonl \
+    benchmarks/l40-seven-models-faster-376b87a3-runs.jsonl > l40-history.jsonl
+python3 progress/build_site.py --from l40-history.jsonl
+```
 
 ### Earlier three-model comparison
 

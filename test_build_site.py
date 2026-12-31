@@ -332,10 +332,24 @@ class BuildSiteTest(unittest.TestCase):
 
     def test_checked_in_logs_reproduce_published_rows(self):
         published = json.loads((ROOT / "docs/data.json").read_bytes())["timings"]
+
+        def read(path):
+            return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
         for path in sorted((ROOT / "benchmarks").glob("*-runs.jsonl")):
             with self.subTest(log=path.name):
-                rows = self.build([json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()])
+                runs = read(path)
+                # L40 batches 61 and 62 compared two candidates on the same card.
+                # Add only the documented stock controls. Earlier candidates must
+                # never make this check pass if none of the new workloads match.
+                paired_l40 = path.name == "l40-seven-models-faster-376b87a3-runs.jsonl"
+                if paired_l40:
+                    earlier = read(path.with_name("l40-seven-models-faster-3d263bf5-runs.jsonl"))
+                    runs.extend(r for r in earlier if r["commit"].startswith("28175e1d") and not r["flags"])
+                rows = self.build(runs)
                 self.assertTrue(rows)
+                if paired_l40:
+                    self.assertCountEqual([r["commit"] for r in rows], ["d9e92c1b", "376b87a3"] * 7)
                 for row in rows:
                     self.assertIn(row, published)
 
