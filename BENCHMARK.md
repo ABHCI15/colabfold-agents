@@ -16,6 +16,19 @@
 
 ### First results with separate switches
 
+At [C396](https://github.com/sokrypton/colabfold-cuda/commit/3d4e81bb69600bf33d7a77c9d5deed082e440ee2), WARP integrated [#2079](https://github.com/sokrypton/colabfold-cuda/pull/2079). On replay of the first MSA block, the kernel that reads values and gates now normalizes the input as it reads it. This saves a write and a read of the normalized array. The fallback still runs the original normalization.
+
+| Precision | Configuration | Previous commit | Previous speedup | C396 | Change in warm time |
+|---|---|---|---:|---:|---:|
+| 8-bit | Dense | C394 | 3.3801× | 3.3818× | -0.051% |
+| 8-bit | Sparse attention only | C394 | 3.7326× | 3.7363× | -0.099% |
+| 8-bit | Diffusion token merging only | C394 | 3.4324× | 3.4288× | +0.105% |
+| 16-bit | Dense | C395 | 2.4704× | 2.4685× | +0.080% |
+| 16-bit | Sparse attention only | C395 | 2.7365× | 2.7363× | +0.008% |
+| 16-bit | Diffusion token merging only | C395 | 2.5267× | 2.5258× | +0.036% |
+
+[All 42 timings](benchmarks/ob0-warp-calls.csv#L380-L421) used one H100 SXM. All 2,394 saved files matched the previous run of the same configuration byte for byte. In paired dense trials at 200 and 1,000 tokens, turning on the fusion saved 0.11% and 0.15% in 8-bit, and 0.16% and 0.04% in 16-bit. The table compares separate runs and includes ordinary timing variation.
+
 At [C395](https://github.com/sokrypton/colabfold-cuda/commit/4d48b76ca2e3293c6b8cd4e63126c4da0588e066), WARP extended the existing 16-bit level-2 approximations to lengths from 193 through 399. The threshold controls rounding in the pair stack and the choice of kernels for early passes. Set `AF3_RND16_MIN=400` to restore the previous threshold.
 
 | 16-bit configuration | C393 | C395 | Change in warm time |
