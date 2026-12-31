@@ -14,6 +14,8 @@
 
 ### First results with separate switches
 
+At [C381](https://github.com/sokrypton/colabfold-cuda/commit/a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35), sparse attention measured **3.687× at 8-bit** and **2.724× at 16-bit**. Dense 16-bit measured **2.459×**. Each result uses the same setting at all seven lengths. The [paired checks](progress/#warp-pull-request-timings) isolate the balanced sparse schedule and the dense shuffle change. We carried forward the last measurements for dense 8-bit and both diffusion token merging runs.
+
 At [C380](https://github.com/sokrypton/colabfold-cuda/commit/7129c0754552ddfaba9be045f64661184b6d739e), dense 16-bit OpenBind-0 measured **2.461×**. The [fused triangle projection](progress/#warp-pull-request-timings) activates from 960 tokens. The [seven-length run](benchmarks/ob0-warp-calls.csv) repeated deterministically. Output files differed from C378 at 1,000, 1,200 and 1,400 tokens. The 0.04% margin over 2.46× is smaller than the earlier C377 repeat spread. Sparse attention and diffusion token merging keep their last measured values.
 
 At [C379](https://github.com/sokrypton/colabfold-cuda/commit/df35b7ae2f45709f4676ba53515c1e938e86af8c), dense 8-bit OpenBind-0 measured **3.370×**. [Overlapping row attention and column preparation](progress/#warp-pull-request-timings) raised the seven-length speedup by 0.25% over C378. The [seven runs](benchmarks/ob0-warp-calls.csv) produced 399 files that matched C378 byte for byte. Other configurations keep their previous scores because they do not use this path.

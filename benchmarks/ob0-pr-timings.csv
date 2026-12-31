@@ -1,4 +1,16 @@
 change,commit,baseline,switch,before,after,recipe,tokens,calls,count_per_arm,before_ms,after_ms,status,precision_bits
+#1138,fd7e87ada2ed7e67a11c7172720516807fb988b1,separate shuffles,AF3_TRI16_PB8_PAIR,0,2,dense,400,warm,12,795.00,794.30,active,16
+#1138,fd7e87ada2ed7e67a11c7172720516807fb988b1,separate shuffles,AF3_TRI16_PB8_PAIR,0,2,dense,600,warm,12,1558.30,1559.15,active,16
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,600,warm,8,1073.65,1068.95,active,8
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,800,warm,8,1710.85,1702.15,active,8
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,1000,warm,8,2491.90,2483.05,active,8
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,1200,warm,8,3518.85,3511.45,active,8
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,1,spatt,1400,warm,8,4658.80,4645.70,active,8
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,2,spatt,600,warm,8,1489.30,1488.10,active,16
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,2,spatt,800,warm,8,2358.30,2355.55,active,16
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,2,spatt,1000,warm,8,3443.25,3438.60,active,16
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,2,spatt,1200,warm,8,4880.60,4861.20,active,16
+ORBIT lists,a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35,original schedule,AF3_FL_SP_LIST,0,2,spatt,1400,warm,8,6522.85,6507.70,active,16
 #1237,7129c0754552ddfaba9be045f64661184b6d739e,separate projections,AF3_GT_TIN16,0,1,dense,1000,warm,8,4007.15,3998.35,active,16
 #1237,7129c0754552ddfaba9be045f64661184b6d739e,separate projections,AF3_GT_TIN16,0,1,dense,1400,warm,8,8145.10,8120.40,active,16
 ORBIT,df35b7ae2f45709f4676ba53515c1e938e86af8c,serial streams,AF3_RC8_OVERLAP,0,1,dense,400,warm,12,596.15,594.25,active,8
