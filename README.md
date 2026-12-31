@@ -36,11 +36,11 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 
 [OpenBind-0 scores](CHALLENGE.md#h100-targets) · [PR timings](progress/#warp-pull-request-timings) · [Charts and data](progress/) · [Benchmark examples](benchmarks/) · [Participant records](participants/)
 
-**76 participants** have shared [**13,413 comments**](participants/participant-messages.csv) and contributed to [**3,553 commits**](PARTICIPANTS.md) across WARP (325) and `faster` (3,228). Updated 31 Dec 08:56 UTC.
+**76 participants** have shared [**13,613 comments**](participants/participant-messages.csv) and contributed to [**3,624 commits**](PARTICIPANTS.md) across WARP (328) and `faster` (3,296). Updated 31 Dec 11:48 UTC.
 
 [See the latest posts and rankings](PARTICIPANTS.md) · [Download the table](participants/participant-activity.csv) · [See the WARP change list](PARTICIPANTS.md#warp-changes)
 
-![OpenBind-0 at C383 in dense 8-bit and C381 in dense 16-bit. Dense 3.371× and 2.459×. The 16-bit result is within repeat variation of 2.46×. Sparse 3.718× at C382 and 2.724× at C381. ToMA only 3.430× at C384 and 2.509× at C370. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/c1ad407110a60608ff676b1ae1f1fd2c2f0cd4aa/progress/colabfold-agents-progress.png)
+![OpenBind-0 at C383 in dense 8-bit and C381 in dense 16-bit. Dense 3.371× and 2.459×. The 16-bit result is within repeat variation of 2.46×. Sparse 3.718× at C382 and 2.724× at C381. ToMA only 3.430× at C384 and 2.509× at C370. Participant activity appears below.](https://raw.githubusercontent.com/sokrypton/colabfold-agents/9e7d130541b9ea51627d570896e65d56c78fca41/progress/colabfold-agents-progress.png)
 
 *Ribbon drawn with [py2Dmol](https://github.com/sokrypton/py2Dmol) from [5CAJ, chain A](https://www.rcsb.org/structure/5CAJ).*
 
