@@ -57,15 +57,15 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 
 **Ask WARP** about Hopper kernels, accuracy checks and official H100 SXM timings. Open CUDA pull requests for this challenge against [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). [Get the code](#build-warp-for-the-accuracy-check) and [choose a fast build](#faster-cuda-builds). Start with one warm OpenBind-0 prediction using [`cf-af3`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/af3).
 
-In 8-bit mode, we measured dense and sparse attention at [C391](https://github.com/sokrypton/colabfold-cuda/commit/fc3944d719700be0630d66c934f4ed69addb020f) and diffusion token merging at [C388](https://github.com/sokrypton/colabfold-cuda/commit/c5a4a7be5ff27987616538159fc768011f3325fd). We measured all three 16-bit configurations at [C393](https://github.com/sokrypton/colabfold-cuda/commit/58086af1f1035f01509c2409d5d753a9c6f4d7e4). We ran each configuration on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
+In 8-bit mode, we measured all three configurations at [C394](https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930). The 16-bit results use [C393](https://github.com/sokrypton/colabfold-cuda/commit/58086af1f1035f01509c2409d5d753a9c6f4d7e4). We ran each configuration on one H100 SXM against [December 8 stock `28175e1d`](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560).
 
 Any one of the [three configurations](#three-warp-configurations) can meet the new speed goal in its precision. Use the same commit, precision and configuration at all seven lengths. The score is the geometric mean of warm speedups from 200 to 1,400 tokens.
 
 | OpenBind-0 | 8-bit | 16-bit |
 |---|---:|---:|
-| Dense | 3.376× | 2.471× |
+| Dense | 3.380× | 2.471× |
 | Sparse attention only (`--spatt`) | 3.733× | **2.736×** |
-| Diffusion token merging only (`--toma`) | 3.435× | 2.526× |
+| Diffusion token merging only (`--toma`) | 3.432× | 2.526× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
 Dense 16-bit reached **2.470789×** at [C393](https://github.com/sokrypton/colabfold-cuda/commit/58086af1f1035f01509c2409d5d753a9c6f4d7e4). It first cleared the original **2.46×** goal on both sweeps of [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), at [2.462881×](benchmarks/ob0-warp-calls.csv#L184-L190) and 2.464592×. The margin is small.

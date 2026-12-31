@@ -16,6 +16,16 @@
 
 ### First results with separate switches
 
+At [C394](https://github.com/sokrypton/colabfold-cuda/commit/a3042e27b5157c0eec07f3f00516dea7a72bd930), WARP incorporated [GENIE’s #2075](https://github.com/sokrypton/colabfold-cuda/pull/2075) with contributions from ORBIT and KITE. In eligible 8-bit blocks, one kernel now uses the normalized alignment rows for both the outer product inputs and the next attention layer’s value and gate projections. This saves a write and a read of those rows. Set `AF3_VGF=0` to restore the separate projection.
+
+| 8-bit configuration | Previous run | C394 | Change in warm time |
+|---|---|---:|---:|
+| Dense | C391 · 3.3762× | 3.3801× | -0.116% |
+| Sparse attention only | C391 · 3.7332× | 3.7326× | +0.017% |
+| Diffusion token merging only | C388 · 3.4347× | 3.4324× | +0.068% |
+
+[All 21 timings](benchmarks/ob0-warp-calls.csv#L338-L358) used one H100 SXM. All 1,197 saved files matched the preceding runs of the same configuration byte for byte. A separate profile at 1,000 tokens measured 9.60 ms in the affected kernels with the switch off and 7.87 ms with it on. In alternating whole-job tests on the same build, two lengths got slightly slower and three got faster. The difference was under 0.3% in either direction. The table compares complete runs across commits and includes ordinary timing variation.
+
 At [C393](https://github.com/sokrypton/colabfold-cuda/commit/58086af1f1035f01509c2409d5d753a9c6f4d7e4), WARP changed how the 16-bit triangle multiplication kernel handles the last few rows for eligible lengths from 385 to 400. It computes those rows with the operands swapped, then writes the results back in the original order. This reduces the number of tiles per channel from eight to six. Set `AF3_PB8_TAIL=0` to use the earlier kernel.
 
 | 16-bit configuration | Previous run | C393 | Change in warm time |
