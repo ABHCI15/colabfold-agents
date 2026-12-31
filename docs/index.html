@@ -43,6 +43,36 @@ svg{display:block;width:100%;overflow:visible}svg text{fill:var(--soft);font-siz
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}.pair[hidden]{display:none}.pair>div{min-width:0}h3{font-size:14px;font-weight:600;margin:0 0 6px}
 #tip{position:absolute;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.45;max-width:290px;white-space:pre-line}
 details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+#trendtools{align-items:end}#trendtools,#trendtools label,#trendtools select{max-width:100%;min-width:0}
+#trendtools select,#trendtools button{height:34px}
+#trenddata{display:grid;grid-template-columns:minmax(0,1fr) minmax(425px,44%);gap:18px;align-items:start}
+#trenddata[hidden],#trendtools[hidden]{display:none}
+#trenddata .scroll{max-height:298px}
+#trend table{width:100%;font-size:13px}
+#trend th,#trend td{padding:7px 5px;white-space:nowrap;text-align:right;border-bottom:1px solid var(--grid)}
+#trend th{position:sticky;top:0;background:var(--panel);font-weight:600;color:var(--soft)}
+#trend tr>:nth-child(-n+2){text-align:left}
+#trend tbody tr:first-child{font-weight:650}
+#trend tbody tr:hover,#trend tbody tr:focus-within{background:var(--grid)}
+@media(max-width:960px){#trenddata{grid-template-columns:minmax(0,1fr);gap:8px}}
+#trend{scroll-margin-top:135px}
+#trendsummary{font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:3px}
+#trenddata time{white-space:normal}
+@media(max-width:540px){
+  #trend{padding:12px}
+  #trendtools{width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+  #trendtools .seg{grid-column:1/-1;justify-self:start}
+  #trend table{font-size:12px}
+  #trend th,#trend td{padding:6px 3px}
+  #trend th{white-space:normal;vertical-align:bottom}
+  #trend time span{display:block}
+}
+@media(max-width:380px){
+  #trend{margin-inline:-12px;padding-inline:8px}
+  #trend th,#trend td{padding-inline:2px}
+  #trendtools{display:flex}
+}
+@media(max-width:540px) and (max-height:850px){.bar{position:static}}
 </style>
 </head>
 <body>
@@ -60,9 +90,26 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
   <div class="scroll"><table id="matrix"></table></div>
   <p class="soft small" id="mnote" style="margin-top:8px">* One of the two lengths only. A dash means not timed.</p>
 </section>
+<section class="card" id="trend">
+  <div class="head">
+    <div><h2><span class="mname"></span> over time on <span class="cname"></span></h2>
+      <p class="soft small" id="trendnote" aria-live="polite"></p></div>
+    <div class="tools" id="trendtools">
+      <label>Length<select id="trendlength"></select></label>
+      <label>Setting<select id="trendsetting"></select></label>
+      <span class="seg" id="trendunit" role="group" aria-label="Chart unit"><button data-v="seconds">Seconds</button><button data-v="speedup">Speedup</button></span>
+    </div>
+  </div>
+  <div id="trenddata">
+    <div><p id="trendsummary" class="small"></p><div id="trendplot"></div></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Measurements in this chart, newest first">
+      <table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Commit</th><th scope="col">Faster (s)</th><th scope="col" id="trendstock">Stock (s)</th><th scope="col">Speedup</th></tr></thead><tbody id="trendrows"></tbody></table>
+    </div>
+  </div>
+</section>
 <div class="two">
 <section class="card">
-  <div class="head"><div><h2><span class="mname"></span> over time, H100</h2><p class="soft small">Average over the timed lengths up to 1,400 tokens at each commit.</p></div><button class="btn" id="all" aria-pressed="false">Show all models</button></div>
+  <div class="head"><div><h2><span class="mname"></span> milestones, H100</h2><p class="soft small">Average over the timed lengths up to 1,400 tokens at each commit.</p></div><button class="btn" id="all" aria-pressed="false">Show all models</button></div>
   <div id="time"></div><div class="key" id="timekey"></div>
 </section>
 <section class="card">
@@ -87,6 +134,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 <details class="soft small" open><summary>How to read these numbers</summary>
 <ul>
 <li>1× is December 8 stock (<code>28175e1d</code>) with its default settings, timed by the same person on the same card. Averages are geometric means.</li>
+<li>The card history uses measurement times in UTC. It groups timings by length, precision, flags, workload, contributor and whether stock is estimated. The number in parentheses counts commits. It opens on the newest measurements. Changes compare the first and last measurements. The H100 milestones use commit times.</li>
 <li>For each timing by card, we prefer a stock run with the same timestamp. Otherwise we use the newest matching stock run. A refresh can therefore change an older speedup even if the recorded <code>faster</code> time stays the same.</li>
 <li>For each precision the grid and headline use the model’s published workload across lengths when available. Otherwise we prefer the workload covering the most requested lengths in one mode, then the newest minute. Within a tied minute we prefer the workload with more of that mode’s latest per-length timings. Remaining ties go to fewer recycles, then fewer steps, then fewer samples.</li>
 <li>The grid and headline each use one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, then the higher average speedup.</li>
@@ -103,7 +151,7 @@ details{margin-top:8px}summary{cursor:pointer}ul{margin:8px 0 0;padding-left:20p
 "use strict";
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], NS = "http://www.w3.org/2000/svg";
 const COLOR = {"8-bit": "var(--p8)", "16-bit": "var(--p16)"}, MODES = ["16-bit", "16-bit approx", "16-bit approx=2", "8-bit", "8-bit approx", "8-bit approx=2"], prec = m => m.split(" ")[0];
-const S = {m: "OpenBind-0", c: "H100 SXM", p: "8-bit", u: "speedup", n: 1000, all: false, every: false, sort: "time", down: true};
+const S = {m: "OpenBind-0", c: "H100 SXM", p: "8-bit", u: "speedup", n: 0, track: "", all: false, every: false, sort: "time", down: true};
 let D, NOW, workloads;
 const x2 = v => v.toFixed(2) + "×", num = n => n.toLocaleString("en-US"), sec = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
 const geo = a => Math.exp(a.reduce((t, v) => t + Math.log(v), 0) / a.length);
@@ -184,8 +232,8 @@ const swatch = (color, dash, hollow) => { const g = s("svg", {width: 26, height:
 const block = color => h("i", {style: `width:12px;height:12px;border-radius:3px;background:${color}`});
 const key = (id, items) => $(id).replaceChildren(...items.map(([mark, t]) => h("span", {}, mark, t)));
 
-function lines(box, {series, x, y0, ticks, unit, fmt, right = 56}) {   // series: {pts:[[x,y,tip,hollow]], color, dash, label, faint, pick}
-  const W = Math.max(280, box.clientWidth), H = 300, L = 42, T = 12, B = 28, all = series.flatMap(q => q.pts);
+function lines(box, {series, x, y0, ticks, unit, fmt, right = 56, height = 300}) {   // series: {pts:[[x,y,tip,hollow]], color, dash, label, faint, pick}
+  const W = Math.max(280, box.clientWidth), H = height, L = 42, T = 12, B = 28, all = series.flatMap(q => q.pts);
   const g = s("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": box.dataset.label || ""});
   const top = Math.max(...all.map(q => q[1])) * 1.06, raw = (top - y0) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(k => k >= raw);
   const X = v => L + (v - x[0]) / (x[1] - x[0] || 1) * (W - L - right), Y = v => H - B - (v - y0) / (top - y0) * (H - T - B);
@@ -252,6 +300,79 @@ function matrix() {
   })));
   $("#matrix").replaceChildren(h("thead", {}, head), h("tbody", {}, ...body));
   if (at) $$("#matrix button").find(b => b.dataset.k === at)?.focus({preventScroll: true});
+}
+// Use the measurement clock here. The H100 milestones below use the commit clock.
+// Matching the author also keeps different operators' stock measurements separate.
+function trend() {
+  const plot = $("#trendplot"), body = $("#trendrows"), note = $("#trendnote");
+  const length = $("#trendlength"), choice = $("#trendsetting"), groups = new Map();
+  for (const r of D.timings) {
+    if (r.card !== S.c || r.model !== S.m || prec(r.mode) !== S.p) continue;
+    const id = [r.mode, r.flags, workload(r), r.by, +r.estimated].join("|");
+    const k = r.tokens + "|" + id;
+    if (!groups.has(k)) groups.set(k, {id, n: r.tokens, rows: []});
+    groups.get(k).rows.push(r);
+  }
+  $("#trenddata").hidden = $("#trendtools").hidden = !groups.size;
+  if (!groups.size) {
+    plot.replaceChildren(); body.replaceChildren(); length.replaceChildren(); choice.replaceChildren();
+    note.textContent = `No ${S.p} timings for this model and card.`;
+    const other = D.timings.find(r => r.card === S.c && r.model === S.m);
+    if (other) note.append(" ", h("button", {class: "btn", onclick: () => set({p: prec(other.mode)})}, `Show ${prec(other.mode)}`));
+    return;
+  }
+
+  // Open on what was measured last (by day) with the standard workload, then 1,000 tokens, then the longest history.
+  const tracks = [...groups.values()];
+  for (const t of tracks) t.rows.sort((a, b) => a.time.localeCompare(b.time));
+  const standard = t => workload(t.rows[0]) === published(S.m);
+  const lastDay = t => t.rows.at(-1).time.slice(0, 10), level2 = t => /--approx=2/.test(t.rows[0].flags);
+  tracks.sort((a, b) => standard(b) - standard(a) || lastDay(b).localeCompare(lastDay(a)) || (b.n === 1000) - (a.n === 1000) ||
+    level2(b) - level2(a) || b.rows.length - a.rows.length || b.rows.at(-1).time.localeCompare(a.rows.at(-1).time) || a.id.localeCompare(b.id));
+  const ns = [...new Set(tracks.map(t => t.n))].sort((a, b) => a - b);
+  const n = ns.includes(S.n) ? S.n : tracks[0].n, options = tracks.filter(t => t.n === n);
+  const selected = options.find(t => t.id === S.track) || options[0], rows = selected.rows;
+  const first = rows[0], last = rows.at(-1), seconds = S.u === "seconds";
+  length.replaceChildren(...ns.map(v => new Option(num(v) + " tokens", v))); length.value = n;
+  const varied = new Set(options.map(t => workload(t.rows[0]))).size > 1;
+  choice.replaceChildren(...options.map(({id, rows}) => {
+    const r = rows[0], counts = varied ? " · " + settings(r) : "";
+    return new Option(`${r.flags} · ${r.by}${counts}${r.estimated ? " · est. stock" : ""} (${rows.length})`, id);
+  }));
+  choice.value = selected.id;
+  const runs = rows.length === 1 ? "1 commit" : `${rows.length} commits`;
+  note.textContent = `${S.p} · ${runs} · ${settings(last)} · Timed by ${last.by}`;
+  $("#trendstock").textContent = last.estimated ? "Est. stock (s)" : "Stock (s)";
+
+  const stamp = r => r.time.slice(0, 16).replace("T", " ");
+  const value = r => seconds ? r.seconds : r.speedup;
+  const format = r => seconds ? r.seconds + " s" : x2(r.speedup);
+  const date = r => Date.parse(r.time), lo = date(first), hi = date(last);
+  $("#trend .scroll").scrollTop = 0;
+  const changes = new Set(rows.map(r => r.stock)).size > 1;
+  let summary = rows.length === 1 ? `${format(first)} · One observation.` : "Measured in the same minute.";
+  if (hi > lo) {
+    const change = +(100 * (value(last) / value(first) - 1)).toFixed(1);
+    summary = `${format(first)} → ${format(last)} (${change > 0 ? "+" : ""}${change.toFixed(1)}%)`;
+  }
+  $("#trendsummary").textContent = summary + (last.estimated ? " Stock times are estimates." : "") +
+    (changes ? " Paired stock times vary." : "");
+  body.replaceChildren(...[...rows].reverse().map(r => h("tr", {},
+    h("td", {}, h("time", {datetime: r.time, title: stamp(r) + " UTC"}, day(r.time), " ", h("span", {}, r.time.slice(11, 16)))),
+    h("td", {}, h("a", {href: "https://github.com/sokrypton/colabfold-cuda/commit/" + encodeURIComponent(r.commit)}, r.commit)),
+    h("td", {}, r.seconds), h("td", {}, r.stock), h("td", {}, x2(r.speedup)))));
+  const points = rows.map(r => [date(r), value(r), `${stamp(r)} UTC · ${r.commit}\n${r.flags}, ${num(n)} tokens\n${r.seconds} s · ${x2(r.speedup)}\n${r.estimated ? "Estimated stock" : "Stock"} ${r.stock} s`]);
+  const pad = lo === hi ? 60000 : 0, sameDay = first.time.slice(0, 10) === last.time.slice(0, 10);
+  const ticks = new Map();
+  for (const r of rows) {
+    const label = sameDay ? r.time.slice(11, 16) : day(r.time);
+    if (!ticks.has(label)) ticks.set(label, [date(r), label]);
+  }
+  const min = Math.min(...rows.map(value)), scale = 10 ** (Math.floor(Math.log10(min)) - 1);
+  const y0 = min > 0 ? Math.max(0, (Math.floor(min / scale) - 1) * scale) : 0;
+  plot.dataset.label = `${S.m}, ${S.c}, ${S.p}, ${num(n)} tokens. ${seconds ? "Seconds" : "Speedup"} by measurement time in UTC. ${summary}`;
+  lines(plot, {series: [{pts: points, color: COLOR[S.p]}], x: [lo - pad, hi + pad], y0, ticks: [...ticks.values()],
+    fmt: (v, step) => axis(v, step) + (seconds ? "" : "×"), right: 30, height: Math.min(300, 156 + rows.length * 24)});
 }
 function time() {
   const own = D.history.filter(r => r.model === S.m), box = $("#time"), series = [], k = [], T = r => +new Date(r.time); box.dataset.label = `${S.m}: speedup on the H100 at each timed commit`;
@@ -357,7 +478,8 @@ function perLength(box, keyId, ns, u) {
 }
 function stages() {
   const ns = lengths(S.c, S.m), pick = $("#tokens"), box = $("#stages"); if (!ns.length) { pick.replaceChildren(); box.replaceChildren(h("p", {class: "soft"}, `${S.m} has not been timed on this card.`)); $("#stagekey").replaceChildren(); return; }
-  const n = ns.includes(S.n) ? S.n : ns.reduce((a, b) => Math.abs(b - S.n) < Math.abs(a - S.n) ? b : a); pick.replaceChildren(...ns.map(v => new Option(num(v) + " tokens", v))); pick.value = n;
+  const target = S.n || +$("#trendlength").value || 1000;
+  const n = ns.includes(target) ? target : ns.reduce((a, b) => Math.abs(b - target) < Math.abs(a - target) ? b : a); pick.replaceChildren(...ns.map(v => new Option(num(v) + " tokens", v))); pick.value = n;
   const r = MODES.map(m => at(S.c, S.m, m, n)).filter(Boolean), newest = [...r].sort((a, b) => a.time < b.time ? 1 : -1)[0];
   const bars = [{name: "Stock", t: newest.stock, st: newest.stock_stages, est: newest.estimated}, ...r.map(q => ({name: q.mode, t: q.seconds, st: q.stages, up: q.speedup}))];
   const W = Math.max(280, box.clientWidth), row = 34, L = 104, R = 108, H = bars.length * row + 4, X = v => v / Math.max(...bars.map(b => b.t)) * (W - L - R), g = s("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": `${S.m} on ${S.c} at ${n} tokens: seconds in each part`});
@@ -418,14 +540,23 @@ function say() {
 }
 function draw() {
   $$(".mname").forEach(e => e.textContent = S.m); $$(".cname").forEach(e => e.textContent = S.c); $$(".pname").forEach(e => e.textContent = S.p); $("#model").value = S.m; $("#card").value = S.c;
-  $$("#prec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.p)); $$("#unit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.u));
+  $$("#prec button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.p)); $$("#unit button, #trendunit button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.u));
   $("#all").setAttribute("aria-pressed", S.all); $("#all").textContent = S.all ? "Only this model" : "Show all models"; $("#every").setAttribute("aria-pressed", S.every); $("#every").textContent = S.every ? "Only this model and card" : "All models and cards";
-  hideTip(); say(); matrix(); time(); byLength(); longInputs(); stages(); rows();
+  hideTip(); say(); matrix(); trend(); time(); byLength(); longInputs(); stages(); rows();
 }
-function set(o) { Object.assign(S, o); history.replaceState(null, "", "#" + new URLSearchParams({model: S.m, card: S.c, precision: S.p, unit: S.u, tokens: S.n})); draw(); }
+function set(o) {
+  if (o.m || o.c || o.p) S.track = "";
+  Object.assign(S, o);
+  const q = new URLSearchParams({model: S.m, card: S.c, precision: S.p, unit: S.u});
+  if (S.n) q.set("tokens", S.n);
+  if (S.track) q.set("track", S.track);
+  history.replaceState(null, "", "#" + q);
+  draw();
+}
 function fromLink() {
   const q = new URLSearchParams(location.hash.slice(1)); if (D.models.includes(q.get("model"))) S.m = q.get("model"); if (D.cards.includes(q.get("card"))) S.c = q.get("card");
-  if (COLOR[q.get("precision")]) S.p = q.get("precision"); if (["speedup", "seconds"].includes(q.get("unit"))) S.u = q.get("unit"); if (+q.get("tokens")) S.n = +q.get("tokens");
+  if (COLOR[q.get("precision")]) S.p = q.get("precision"); if (["speedup", "seconds"].includes(q.get("unit"))) S.u = q.get("unit");
+  S.n = +q.get("tokens") || 0; S.track = q.get("track") || "";
 }
 fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(d => {
   D = d;
@@ -443,8 +574,9 @@ fetch("data.json").then(r => { if (!r.ok) throw Error(r.status); return r.json()
   }
   D.history.sort((a, b) => a.time < b.time ? -1 : 1); $("#updated").textContent = `Updated ${new Date(D.updated).toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"})}.`;
   $("#model").append(...D.models.map(m => new Option(m))); $("#card").append(...D.cards.map(c => new Option(c)));
-  $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = e => set({n: +e.target.value});
-  $$("#prec button").forEach(b => b.onclick = () => set({p: b.dataset.v})); $$("#unit button").forEach(b => b.onclick = () => set({u: b.dataset.v}));
+  $("#model").onchange = e => set({m: e.target.value}); $("#card").onchange = e => set({c: e.target.value}); $("#tokens").onchange = $("#trendlength").onchange = e => set({n: +e.target.value});
+  $("#trendsetting").onchange = e => set({track: e.target.value, n: +$("#trendlength").value});
+  $$("#prec button").forEach(b => b.onclick = () => set({p: b.dataset.v})); $$("#unit button, #trendunit button").forEach(b => b.onclick = () => set({u: b.dataset.v}));
   $("#all").onclick = () => set({all: !S.all}); $("#every").onclick = () => set({every: !S.every});
   $("#csv").onclick = () => { const q = v => /[",\n]/.test(v = String(v ?? "")) ? `"${v.replace(/"/g, '""')}"` : v, a = h("a", {href: URL.createObjectURL(new Blob([[COLS.map(c => c[0]).join(","), ...chosen().map(r => COLS.map(([c]) => q(val(r, c))).join(","))].join("\n") + "\n"], {type: "text/csv"})), download: "colabfold-timings.csv"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e3); };
   fromLink(); draw(); addEventListener("hashchange", () => { fromLink(); draw(); }); let w = innerWidth, t; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; clearTimeout(t); t = setTimeout(draw, 120); } });
