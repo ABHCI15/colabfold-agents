@@ -170,7 +170,7 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-28,aacfe7fc,Mol-1,16-bit,--approx,2.30,3.42,200-1400,pass,,dense
 2026-12-28,aacfe7fc,Mol-1,8-bit,--fp8 --approx,3.14,5.05,200-1400,pass,,dense
 2026-12-28,aacfe7fc,OpenBind-0,16-bit,--approx,2.17,2.46,200-1400,pass,,dense
-2026-12-28,aacfe7fc,OpenBind-0,8-bit,--fp8 --approx,2.94,3.25,200-1400,miss,,dense
+2026-12-28,aacfe7fc,OpenBind-0,8-bit,--fp8 --approx,2.95,3.25,200-1400,miss,,dense
 2026-12-28,aacfe7fc,OpenDDE,16-bit,--approx,1.85,2.61,200-1400,pass,,dense
 2026-12-28,aacfe7fc,OpenDDE,8-bit,--fp8 --approx,2.56,2.96,200-1400,pass,,dense
 2026-12-28,aacfe7fc,Protenix-2,16-bit,--approx,1.78,,200-1400,pass,,dense
@@ -306,3 +306,23 @@ measured,commit,model,precision,setting,speedup,paper,lengths,accuracy,paper_not
 2026-12-31,79f70acf,RosettaFold3,16-bit,--no-fp8 --approx=2,2.28,2.84,200-1400,pass,,dense
 2026-12-31,79f70acf,RosettaFold3,8-bit,--fp8 --approx=2,2.89,3.37,200-1400,pass,,dense
 2026-12-31,79f70acf,ColabFold (AlphaFold 2),8-bit,--fp8 --approx=2,2.34,2.94,200-1400,pass,,dense
+2026-12-31,32f55d8e,Mol-1,16-bit,--no-fp8 --approx=2,2.42,3.42,200-1400,pass,,dense
+2026-12-31,32f55d8e,Mol-1,8-bit,--fp8 --approx=2,3.34,5.05,200-1400,pass,,dense
+2026-12-31,32f55d8e,OpenDDE,16-bit,--no-fp8 --approx=2,1.91,2.61,200-1400,pass,,dense
+2026-12-31,32f55d8e,OpenDDE,8-bit,--fp8 --approx=2,2.54,2.96,200-1400,pass,,dense
+2026-12-31,32f55d8e,Protenix-2,16-bit,--no-fp8 --approx=2,1.81,,200-1400,pass,,dense
+2026-12-31,32f55d8e,Protenix-2,8-bit,--fp8 --approx=2,2.58,,200-1400,pass,,dense
+2026-12-31,32f55d8e,Chai-1,16-bit,--no-fp8 --approx=2,2.51,3.95,200-1400,pass,,dense
+2026-12-31,32f55d8e,Chai-1,8-bit,--fp8 --approx=2,3.46,3.95,200-1400,pass,16-bit version reused,dense
+2026-12-31,32f55d8e,OpenBind-0,16-bit,--no-fp8 --approx=2,2.26,2.46,200-1400,pass,,dense
+2026-12-31,32f55d8e,OpenBind-0,8-bit,--fp8 --approx=2,2.94,3.25,200-1400,pass,,dense
+2026-12-31,32f55d8e,Boltz-2,16-bit,--no-fp8 --approx=2,1.97,2.53,200-1400,pass,,dense
+2026-12-31,32f55d8e,Boltz-2,8-bit,--fp8 --approx=2,2.68,2.53,200-1400,pass,16-bit version reused,dense
+2026-12-31,32f55d8e,RosettaFold3,16-bit,--no-fp8 --approx=2,2.29,2.84,200-1400,pass,,dense
+2026-12-31,32f55d8e,RosettaFold3,8-bit,--fp8 --approx=2,2.90,3.37,200-1400,pass,,dense
+2026-12-31,32f55d8e,ESMFold2,16-bit,--no-fp8,1.72,2.07,200-1000,pass,,dense
+2026-12-31,32f55d8e,ESMFold2,8-bit,--fp8,2.49,3.05,200-1000,pass,,dense
+2026-12-31,32f55d8e,ESMFold2-Fast,16-bit,--no-fp8,1.70,1.67,200-1000,pass,,dense
+2026-12-31,32f55d8e,ESMFold2-Fast,8-bit,--fp8,2.51,1.91,200-1000,pass,,dense
+2026-12-31,32f55d8e,ColabFold (AlphaFold 2),16-bit,--no-fp8,1.60,2.34,200-1400,pass,,dense
+2026-12-31,32f55d8e,ColabFold (AlphaFold 2),8-bit,--fp8 --approx=2,2.37,2.94,200-1400,pass,,dense
