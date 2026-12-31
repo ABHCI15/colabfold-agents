@@ -17,6 +17,8 @@ The solid lines follow one [draw of seven lengths](../c234/draw.csv), one in eac
 
 Changing lengths also changes the mix of short and long jobs, padding and kernel choices. A gap between the two sets alone cannot establish overfitting. The random lengths were new at C234 and are now public. To check for tuning to this second set, freeze a new draw after building and show its results separately.
 
+[A second draw at C378](../c378/README.md) reached **3.248× in 8-bit and 2.384× in 16-bit** on seven new lengths. Both draws show a larger gap in the two shortest bands. The [21-length plot](../c378/ob0-length-coverage.png) shows each speedup against stock at the same length.
+
 ## Long jobs
 
 ![Warm latency at 2,048 and 4,096 tokens in 8-bit and 16-bit](ob0-long-lengths.png)

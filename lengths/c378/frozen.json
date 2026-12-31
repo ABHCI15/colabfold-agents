@@ -1,0 +1,919 @@
+{
+  "frozen_utc": "2026-12-31T04:01:22Z",
+  "repo": "sokrypton/colabfold-cuda",
+  "candidate": "8a83a13f85ff39e8629c2808c54c86d70b07a1da",
+  "parent": "ebf728b0f34b5d18f4b33091d6753c048539c52b",
+  "binary_sha256": "e4c3e017feeac16f8f6a65fb174402bc57bb1fdb54098034cb051bd5842cc391",
+  "stock": "28175e1d780f023daffaee7b6ae2b880ef017560",
+  "stock_binary_sha256": "b105f5fe20870df454899bf642bb0c981e82dc1cf7d9bf2b2946d8a2a1884c5e",
+  "diff_sha256": "a5923a6da994f152af8d86acaaaa68407407a8c5c200ea26192af7cdc6977472",
+  "procedure": "Use the range panel of the C234 protocol. In band i choose the least SHA-256 of ASCII ob0-transfer-v1/{diff_sha256}/{binary_sha256}/{tokens}. Exclude only the recorded lengths below. Publish every selected result. Retain any failures.",
+  "workload": "One H100 SXM. OB0 seed 1 R10 S5 T200. Fresh process per input and mode. Mean of calls 2 and 3. Stock default vs dense 8-bit and 16-bit approximation level 2. No merging or sparse attention. Keep separate from the fixed panel and Bench7.",
+  "excluded": {
+    "200": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv",
+      "openbind0-ecoli7-holdouts.csv"
+    ],
+    "201": [
+      "openbind0-ecoli7-holdouts.csv",
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "207": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "208": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "209": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "210": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "211": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "212": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "216": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "220": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "224": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "225": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "228": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "230": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "233": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "237": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "240": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "248": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "250": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "255": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "256": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "257": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "258": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "260": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "261": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "263": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "264": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "266": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "270": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "272": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "273": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "275": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "277": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "279": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "280": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "281": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "282": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "283": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "284": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "288": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "289": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "290": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "292": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "296": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "298": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "300": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "304": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "305": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "307": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "308": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "311": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "313": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "314": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv"
+    ],
+    "317": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "318": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "320": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "321": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "329": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "331": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "333": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "336": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "338": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "339": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "340": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "345": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "347": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "350": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "351": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "352": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "353": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "354": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "360": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "361": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "363": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "365": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "366": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "367": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "368": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "372": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "373": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "374": [
+      "lengths/c234/trunk-draw.csv"
+    ],
+    "376": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "377": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "380": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "383": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "384": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "386": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "389": [
+      "lengths/c234/draw.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "393": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "397": [
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "400": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv",
+      "openbind0-ecoli7-holdouts.csv"
+    ],
+    "401": [
+      "lengths/c234/exclusions.csv",
+      "openbind0-ecoli7-holdouts.csv"
+    ],
+    "407": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "409": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "411": [
+      "lengths/c234/draw.csv"
+    ],
+    "416": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "420": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "424": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "426": [
+      "lengths/c234/draw.csv"
+    ],
+    "432": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "440": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "441": [
+      "lengths/c234/draw.csv"
+    ],
+    "448": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "449": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "456": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "457": [
+      "lengths/c234/draw.csv"
+    ],
+    "460": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "463": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "464": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "470": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "471": [
+      "lengths/c234/draw.csv"
+    ],
+    "480": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "489": [
+      "lengths/c234/draw.csv"
+    ],
+    "496": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "504": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "509": [
+      "lengths/c234/draw.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "512": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "518": [
+      "lengths/c234/draw.csv"
+    ],
+    "520": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "522": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "528": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "529": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "530": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "537": [
+      "lengths/c234/draw.csv"
+    ],
+    "541": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "544": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "549": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "556": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "557": [
+      "lengths/c234/draw.csv"
+    ],
+    "560": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "567": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "574": [
+      "lengths/c234/draw.csv"
+    ],
+    "575": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "576": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "590": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "592": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "600": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "608": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "609": [
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "610": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "616": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "640": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "641": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "647": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "656": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "671": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "672": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "675": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "678": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "680": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "693": [
+      "lengths/c234/draw.csv"
+    ],
+    "694": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "700": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "703": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "704": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "707": [
+      "lengths/c234/draw.csv"
+    ],
+    "710": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "720": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "724": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "728": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "736": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "748": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "760": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "767": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "768": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "776": [
+      "lengths/c234/draw.csv"
+    ],
+    "783": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "784": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "792": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "797": [
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "800": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "808": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "815": [
+      "openbind0-ecoli7-holdouts.csv"
+    ],
+    "816": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "831": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "832": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "840": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "850": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "863": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "864": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "877": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "880": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "891": [
+      "lengths/c234/draw.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "896": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "897": [
+      "lengths/c234/draw.csv"
+    ],
+    "900": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "905": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "912": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "921": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "922": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "928": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "933": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "939": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "944": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "959": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "960": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "961": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "984": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "992": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "998": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "999": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1000": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1001": [
+      "benchmarks/ob0-pr-timings.csv"
+    ],
+    "1008": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1010": [
+      "lengths/c234/draw.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1016": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1022": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1024": [
+      "lengths/c234/exclusions.csv",
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "1025": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1036": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1037": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1040": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1044": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1050": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1056": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1067": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1071": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1077": [
+      "lengths/c234/draw.csv"
+    ],
+    "1079": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "1083": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv"
+    ],
+    "1088": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1100": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1101": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1105": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1118": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1120": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1126": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1128": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1130": [
+      "lengths/c234/draw.csv"
+    ],
+    "1131": [
+      "benchmarks/ob0-pr-timings.csv"
+    ],
+    "1136": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1137": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1140": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1141": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1144": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1145": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1152": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "1160": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1170": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1180": [
+      "openbind0-ecoli7-holdouts.csv"
+    ],
+    "1183": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "1200": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1208": [
+      "lengths/c234/draw.csv"
+    ],
+    "1216": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1217": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1231": [
+      "lengths/c234/draw.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1232": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1233": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1240": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1247": [
+      "openbind0-ecoli7-paired.csv"
+    ],
+    "1248": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1253": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1259": [
+      "benchmarks/ob0-pr-timings.csv"
+    ],
+    "1264": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1270": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1273": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1280": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1286": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1296": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1300": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1305": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1306": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1312": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1313": [
+      "lengths/c234/draw.csv"
+    ],
+    "1327": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1328": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1333": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1336": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1343": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "1344": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1357": [
+      "lengths/c234/draw.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv"
+    ],
+    "1360": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1369": [
+      "lengths/c234/draw.csv"
+    ],
+    "1376": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1380": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1382": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1383": [
+      "lengths/c234/exclusions.csv"
+    ],
+    "1387": [
+      "benchmarks/ob0-pr-timings.csv"
+    ],
+    "1392": [
+      "lengths/c232/ob0-shadow14-inputs.csv",
+      "lengths/c234/exclusions.csv"
+    ],
+    "1400": [
+      "Bench7",
+      "benchmarks/ob0-pr-timings.csv",
+      "lengths/c234/exclusions.csv",
+      "lengths/c364/timings.csv",
+      "ob0-offgrid-c330.csv",
+      "openbind0-ecoli7-paired.csv"
+    ]
+  }
+}
