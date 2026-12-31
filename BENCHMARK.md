@@ -14,6 +14,10 @@
 
 ### First results with separate switches
 
+At [C386](https://github.com/sokrypton/colabfold-cuda/commit/cf70cc84e486d0db8ed7e80ad873a4594ca7987b), OpenBind-0 reached **2.465× dense** and **2.729× with `--spatt`** in 16-bit. The fused writer now fills the unused part of the last key tile once, after it writes the column keys and values. This takes a boundary check out of the inner loops. The [seven-length sweeps](benchmarks/ob0-warp-calls.csv#L198-L211) measured 2.465152× and 2.728558×. At 1,200 tokens the dense job took 18.05 ms less than at C385. At 1,400 it took 0.90 ms more.
+
+All 798 saved output files from these runs matched C385 byte for byte. Separate checks covered 803 and 1,024 tokens and a process that reused buffers across different lengths. The 8-bit and diffusion merging curves keep their last measured points.
+
 At [C385](https://github.com/sokrypton/colabfold-cuda/commit/b7ccbf72db789b996d6ceaef319164d62196837d), OpenBind-0 reached **2.463× dense** and **2.726× with `--spatt`** in 16-bit. The fused row and column writer now assigns neighboring rows to the three warpgroups in a block and spreads the final partial batch across blocks. In [paired timing trials](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8254594472) at 800–1,400 tokens, total time fell by 0.45–13.10 ms per job.
 
 The chart uses the [complete timing logs](benchmarks/ob0-warp-calls.csv#L184-L197), which give 2.462881× dense and 2.725752× sparse. An earlier sweep of the same binary gave 2.464592× and 2.725850×. We verified [all 28 prepared input files](benchmarks/bench7-inputs.sha256). The measurement start time for each C385 row is the start of its seven-length sweep. All 798 saved files, including the five samples, scores and rankings from each call, matched [C381](https://github.com/sokrypton/colabfold-cuda/commit/a7809543e2e4e3ed8d58ef1dd7df0d934ee66e35) byte for byte. No run retried. The 8-bit and token merging results are unchanged.
