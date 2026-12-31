@@ -8,6 +8,7 @@ Put independent timing archives directly in `benchmarks/` with a `log_sha256` co
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
+| H100 SXM, paired PR trials | [Before and after](ob0-pr-timings.csv) | [Test conditions and chart](../progress/#warp-pull-request-timings) |
 | H100 SXM, independent settings from C371 | [All calls](ob0-warp-calls.csv) | [Protocol and results](../BENCHMARK.md#first-results-with-separate-switches) |
 | H100 SXM, dense vs sparse attention | [Geometric means](../progress/ob0-attention.csv) · [Per length](ob0-attention-timings.csv) · [Dense calls](ob0-dense-calls.csv) · [Protocol](../BENCHMARK.md#dense-and-sparse-attention) |
 | H100 SXM, C372 dense CUPTI profiles at 8 and 16 bits | [Warm stage times and speed goals](ob0-c372-cupti/README.md) · [By length](ob0-c372-cupti/profiles.csv) | [First and warm calls](ob0-c372-cupti/kernels.csv) · [By family](ob0-c372-cupti/families.csv) |
