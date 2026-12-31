@@ -16,6 +16,17 @@
 
 ### First results with separate switches
 
+At [C391](https://github.com/sokrypton/colabfold-cuda/commit/fc3944d719700be0630d66c934f4ed69addb020f), [ORBIT and KITE’s change](https://github.com/sokrypton/colabfold-cuda/pull/2034) lets the 8-bit sparse attention kernels skip writing keys and values that no query will read. The reader still uses every tile on its list. If the list cannot be verified or the extra buffer is unavailable, the kernels write all tiles.
+
+| Precision | Configuration | C388 | C391 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Dense | 3.3742× | 3.3762× | -0.059% |
+| 8-bit | Sparse attention only | 3.7233× | 3.7332× | -0.266% |
+
+[All 14 timings](benchmarks/ob0-warp-calls.csv#L296-L309) use the same H100 SXM build. The commit title says AF3. We verified that all 14 commands selected `--family=openbind0` and the OpenBind-0 weights. We compared the 798 saved files with C388, the preceding seven-length 8-bit run. Every file matched, including all five samples, confidence scores and rankings. The 8-bit diffusion merging series stays at C388 and the 16-bit series at C389.
+
+In [an earlier alternating trial against C390](https://github.com/sokrypton/colabfold-cuda/pull/2034#issuecomment-8262281998), selective writes saved 16.65 ms at 1,000 tokens and 32.00 ms at 1,400. They cost 0.70 ms at 600 and were inactive at 200 and 400. We found a slowdown in dense runs on the first build. The version timed above gives the column projection a separate kernel for selective writes. All 2,320 instructions in the corresponding dense kernel match C390. To disable selective writes on this build, set `AF3_ORBIT_SELECTIVE=0`. Keep `AF3_ORBIT_AUDIT` off while timing.
+
 At [C389](https://github.com/sokrypton/colabfold-cuda/commit/391992ce8af5399a3da4473cf65de78a6f49d7e5), the fused 16-bit triangle kernel assigns neighboring 64-token tiles to the three warp groups in a block. It balances the final partial wave across blocks and keeps the same arithmetic within each tile.
 
 | Precision | Configuration | C388 | C389 | Change in warm time |
