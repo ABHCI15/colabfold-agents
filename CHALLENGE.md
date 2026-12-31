@@ -298,13 +298,13 @@ The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/
 
 ### Build WARP for the accuracy check
 
-WARP develops experimental Hopper optimizations on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). Use this branch for H100 and GH200 experiments. The [build tools](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) still live under `dev/opus/`. If you cloned WARP before the December 30 rename, [update your local branch and upstream](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8222790596). GitHub has already moved open pull requests.
+WARP develops experimental Hopper optimizations on [`warp-hopper`](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper). Use this branch for H100 and GH200 experiments. The [build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) travels with the branch. If you cloned WARP before the December 30 rename, [update your local branch and upstream](https://github.com/sokrypton/colabfold-agents/issues/54#issuecomment-8222790596). GitHub has already moved open pull requests.
 
-For a first build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5c4ce7f3c4d885936f69b2786cea9edd9803cd92/build.sh#L25-L51) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
+For a first build on H100, run the following in a new directory. The [build script](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/build.sh#L23-L42) needs the pinned `cpp` submodule. It selects `sm_90a` on H100. See the [build and weights guide](BENCHMARK.md#build-and-prepare-once) for prerequisites and the [fast rebuild guide](#faster-cuda-builds) for later edits.
 
 ```bash
 git clone --branch warp-hopper --recursive https://github.com/sokrypton/colabfold-cuda.git warp
-(cd warp && bash build.sh af3 && test -x cf-af3)
+(cd warp && bash build.sh af3 --incremental && test -x cf-af3)
 git -C warp rev-parse HEAD
 ```
 
@@ -400,7 +400,7 @@ Without those tools the command exits before building. Targets at `compute_100` 
 
 ### Rebuild selected WARP kernels
 
-**For current `warp-hopper`, start with the native incremental build.** [The AF3 split](https://github.com/sokrypton/colabfold-cuda/commit/fa289b3163dd1e8b237308c444d7eb52250052d0) moved 2,077 Hopper kernels into 15 new CUDA files. The first run builds the executable and stores objects in `.build/cf-af3/`. Run the same command after editing a source file. A change to a shared header can rebuild several objects.
+**Use the native incremental build from the first compile.** WARP’s [24 CUDA files](https://github.com/sokrypton/colabfold-cuda/tree/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/af3/src) include the driver `af3.cu`, `fp8pair.cu` and 22 files ending in `_tu.cu`. The first build stores objects in `.build/cf-af3/`. Repeat this command after each edit. A shared header can rebuild several objects.
 
 ```bash
 time bash build.sh af3 --incremental && sha256sum cf-af3
@@ -408,20 +408,23 @@ time bash build.sh af3 --incremental && sha256sum cf-af3
 
 Use the checkout’s pinned `cpp` submodule. Keep the toolkit, architecture, flags and include paths the same across builds. The script selects a job count automatically. If your host can accommodate four compiler processes, use `--jobs=4` to cap a larger default and keep it fixed between runs. Set the CUDA toolkit path for the whole shell. A one-command `PATH=…` override can switch you back to a different compiler on the next run.
 
-**Where to edit the [first split](https://github.com/sokrypton/colabfold-cuda/tree/47594b110bf29fa14281098d69d2ec7865bef855/af3/src)**
+**Where to edit on [WARP `5dfed8ab`](https://github.com/sokrypton/colabfold-cuda/tree/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/af3/src)**
 
 | Change | Files under `af3/src/` |
 | --- | --- |
 | Atom projection or feed-forward kernel | `atomffn90ln.cuh`, `atomffn90t.cuh`, `atom90_kernels.cuh`. The selector belongs to `atom90_tu.cu` and the host calls to `atom90_host.cuh`. |
 | Triangle output or fused gate | `tout90_kernels.cuh` or `goutggin90_kernels.cuh`. Update the matching `*_decl.cuh` and `*_tu.cu` when a signature or specialization changes. |
-| Triangle attention | `flash90_stream.cuh` supplies eight units, split by precision and final tile size. Check `flash90.cuh` for dispatch. |
+| Triangle attention | `flash90_stream8.cuh` and `flash90_stream16.cuh` each supply four units. `flash90_core.cuh` supplies three more. Check `flash90.cuh` for dispatch. |
+| Trunk fusions | For `fused256`, `fusedtriangle`, `triingemm` and `fusedtransition`, edit `<family>_kernels.cuh` for kernels and `<family>_dev.cuh` for device helpers. |
 | Token attention | `tok90_kernels.cuh` supplies four units. Check `tok90_decl.cuh` and the owning `tok90_*_tu.cu` for a new specialization. |
 
-Edit shared switch defaults in the [common device headers](https://github.com/sokrypton/colabfold-cuda/commit/47594b110bf29fa14281098d69d2ec7865bef855) or pass `--define=NAME=VALUE`. Use the [build guide in your checkout](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) for current file owners and options. The [output and timing checks](https://github.com/sokrypton/colabfold-cuda/commit/fa289b3163dd1e8b237308c444d7eb52250052d0) cover a build change. Warm folding speed is still scored separately.
+Edit shared defaults in `af3_defaults.cuh` or the family’s device or declaration header, or pass `--define=NAME=VALUE`. See the [current build guide](https://github.com/sokrypton/colabfold-cuda/tree/warp-hopper/dev/opus/build) for the file layout at the branch tip.
+
+**Moving a kernel between branches?** The [AF3 source map](benchmarks/af3-build-split/) links 95 kernel names to the WARP split and PLUMB’s published `faster` Batch 53. It covers shared code in AF2 and EF2, the [file conventions](benchmarks/af3-build-split/#rules-for-a-source-move) and [build measurements](benchmarks/af3-build-split/#build-measurements). For a change to which file defines a kernel, [check a plain architecture through the final link](benchmarks/af3-build-split/#rules-for-a-source-move) alongside Hopper. This extra check applies to the split itself.
 
 ### Check WARP launchers
 
-The [optional development tools](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#check-launcher-changes-before-sending-a-patch) ship with the source. At `47594b110`, eight launchers still use the quick builder. The check lists 15 that moved to native builds. For those 15, edit the source and use `bash build.sh af3 --incremental`.
+The [optional development tools](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/dev/opus/build/README.md#check-launcher-changes-before-sending-a-patch) ship with the source. At `5dfed8ab` the quick builder checks seven active launchers. It lists 16 more that moved to the native build, including all six flash launchers. For those 16, use `bash build.sh af3 --incremental`. The older `check-flash-bounds.py` skips all six in this layout.
 
 ```bash
 # Check the launchers in this checkout without CUDA or a GPU.
@@ -431,7 +434,7 @@ python3 -B dev/opus/build/check-launchers.py
 python3 -B dev/opus/build/check-launchers.py --compile --dispatcher tin
 ```
 
-If a launcher edit breaks its parser, update both in the same PR. For a supported route, [prepare a development build](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#make-the-first-split) from the same source layout. Then [preview the kernel selection and relink](https://github.com/sokrypton/colabfold-cuda/blob/47594b110bf29fa14281098d69d2ec7865bef855/dev/opus/build/README.md#rebuild-a-kernel) with a fresh trial directory. A saved split from before the file move has different owners. Start a new one when crossing the split.
+If a launcher edit breaks its parser, update both in the same PR. For a supported route, [prepare a development build](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/dev/opus/build/README.md#make-the-first-split) from the same source layout. Then [preview the kernel selection and relink](https://github.com/sokrypton/colabfold-cuda/blob/5dfed8ab742aa8d70afecba6b6f1932fc03d6560/dev/opus/build/README.md#rebuild-a-kernel) with a fresh trial directory. A saved split from before the file move has different owners. Start a new one when crossing the split.
 
 ### If a build slows down, check which step is slow
 
