@@ -8,6 +8,7 @@ Put independent timing archives directly in `benchmarks/` with a `log_sha256` co
 
 | Run | Times by length | Individual calls and controls |
 |---|---|---|
+| GH200, C393 8-bit attention diagnostics | [Four Nsight Compute instruction profiles](ob0-c393-gh200-ncu/README.md) | 400 and 1,400 dense, 1,000 and 1,400 sparse reuse |
 | H100 SXM, C377 dense 16-bit repeat | [Second sweep](ob0-c377-dense16-repeat.csv) | [How it compares with the first](../BENCHMARK.md#first-results-with-separate-switches) |
 | H100 SXM, paired PR trials | [Before and after](ob0-pr-timings.csv) | [Test conditions and chart](../progress/#warp-pull-request-timings) |
 | H100 SXM, independent settings from C371 | [All calls](ob0-warp-calls.csv) | [Protocol and results](../BENCHMARK.md#first-results-with-separate-switches) |
