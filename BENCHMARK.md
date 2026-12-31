@@ -14,6 +14,19 @@
 
 ### First results with separate switches
 
+At [C388](https://github.com/sokrypton/colabfold-cuda/commit/c5a4a7be5ff27987616538159fc768011f3325fd), a new weight layout lets adjacent threads read adjacent values. The fused 16-bit kernel also signals the next group of threads earlier. A trial applied the same scheduling change to a separate kernel and slowed it down, so we restored its previous schedule.
+
+| Precision | Dense | Sparse attention only | Diffusion token merging only |
+|---|---:|---:|---:|
+| 8-bit | 3.374× | 3.723× | 3.435× |
+| 16-bit | 2.465× | 2.727× | 2.526× |
+
+The 8-bit dense mean moved from 3.378× to 3.374×. The 1,400-token run saved 18.30 ms, while 200 tokens took 2.20 ms longer. The two lengths have equal weight in the geometric mean. Dense 16-bit changed by just +0.013%. At 400 tokens alone the two warm 8-bit dense calls differed by 14.1 ms, so treat small changes cautiously. Sparse 8-bit ran faster at all seven lengths in this sweep.
+
+All [six seven-length runs](benchmarks/ob0-warp-calls.csv#L233-L274) used one build. The timestamps mark the start of each run. The diffusion runs used the [pinned settings](#diffusion-token-merging). For 8-bit and for dense and sparse 16-bit, **all 1,995 files matched** the preceding measurements (C387 in 8-bit and C386 in 16-bit). We checked the five samples, confidence outputs and ranking for all three calls at every length.
+
+The prior 16-bit diffusion merging measurement was [C370](https://github.com/sokrypton/colabfold-cuda/commit/b1eccfd01a3f225a24c55ffc9b7abd18128e7d26). Outputs differed at 200, 400, 1,000, 1,200 and 1,400 tokens. We reran those five inputs at C387 with the same settings. All 95 files from that check matched C388, so the differences predate this change. These checks cover repeatability on timing inputs. They do not measure accuracy against experimental structures.
+
 At [C387](https://github.com/sokrypton/colabfold-cuda/commit/981c965c31353c4e10dc209a1e6fe783a022f698), OpenBind-0 measured **3.378× dense**, **3.717× with `--spatt`** and **3.435× with diffusion token merging** in 8-bit. We timed the same build before committing it. The [three seven-length runs](benchmarks/ob0-warp-calls.csv#L212-L232) use the start of each run’s log directory as the measurement timestamp. The diffusion series uses the [pinned settings](#diffusion-token-merging). A separate run with the program defaults also merged atoms and is excluded.
 
 The [paired trials](progress/#warp-pull-request-timings) showed improvements at 200 and 400 tokens. The complete sparse sweep moved from 3.718× to 3.717×. Small changes at lengths outside the patch outweighed the short-input gain. All 1,026 saved outputs at 400–1,400 tokens matched the previous measurements for their respective settings. At 200 tokens the new conversion changes rounding in all three configurations.
