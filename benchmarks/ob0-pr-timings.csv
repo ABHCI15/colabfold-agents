@@ -1,4 +1,6 @@
 change,commit,baseline,switch,before,after,recipe,tokens,calls,count_per_arm,before_ms,after_ms,status,precision_bits
+#1237,7129c0754552ddfaba9be045f64661184b6d739e,separate projections,AF3_GT_TIN16,0,1,dense,1000,warm,8,4007.15,3998.35,active,16
+#1237,7129c0754552ddfaba9be045f64661184b6d739e,separate projections,AF3_GT_TIN16,0,1,dense,1400,warm,8,8145.10,8120.40,active,16
 ORBIT,df35b7ae2f45709f4676ba53515c1e938e86af8c,serial streams,AF3_RC8_OVERLAP,0,1,dense,400,warm,12,596.15,594.25,active,8
 ORBIT,df35b7ae2f45709f4676ba53515c1e938e86af8c,serial streams,AF3_RC8_OVERLAP,0,1,dense,600,warm,12,1105.50,1104.45,active,8
 ORBIT,df35b7ae2f45709f4676ba53515c1e938e86af8c,serial streams,AF3_RC8_OVERLAP,0,1,dense,800,warm,12,1880.40,1876.40,active,8
