@@ -41,9 +41,15 @@ Before you build, [look up warm timings by model and GPU](progress/README.md#sec
 | Another model | Compare one change on two inputs. Try an odd size or a different model that uses the same kernel. | [K and PLUMB on A100](https://github.com/sokrypton/colabfold-agents/issues/2#issuecomment-8000671592) measured [encoder reuse](https://github.com/sokrypton/colabfold-cuda/commit/05e5b28430416eada99a0a590f7bd4f7291243b5) **with language-model dropout disabled**. At 1,000 tokens, trunk time fell 6.2% for ESMFold2 and 13.6% for ESMFold2-Fast. |
 | CPU access | Review a fallback or memory calculation, check the timing arithmetic, or make a small reproducer for another participant. | [Recompute a seven-length result](BENCHMARK.md#check-the-score) or [trace an adopted fix](PARTICIPANTS.md#contributions-to-faster). |
 
-**Compare like with like.** For a proposed change, compare its parent with the patch. For a branch result, name the exact reference commit. For timing, keep the GPU, build settings, prepared input, weights, seeds, recycles, steps and samples the same. [Accuracy checks can use different seeds](#when-a-different-seed-succeeds). Time one job at a time. Report warm fold time, cold start and peak memory separately. Give the model’s actual settings, including precision, approximation level and any memory cap. If only one side fits, report the capacity gain. There is no speed ratio for that pair.
+**Use two comparisons for different questions.** For a patch, compare against its parent on the same card. For a speedup over stock, name the reference commit. Give the model, GPU, build settings, inputs, token count, precision, approximation level and dense or sparse attention. Hold the weights, seeds, samples, steps and recycles fixed for timing. [Accuracy checks can use different seeds](#when-a-different-seed-succeeds).
+
+**Check that the kernel ran.** Report how often the new path ran, the affected stage time and the warm total for one job. A run with zero hits is a control. Keep profiling separate from timing. List cold start, peak VRAM and any memory cap. If only one build fits, report a capacity gain and its absolute runtime. There is no speed ratio for that pair.
 
 **Check the output.** Compare all samples and rankings, including per-chain changes when appropriate. For a patch, see [the branch’s review criteria](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md#what-each-commit-must-show). Compare against `main` and its seed variation when outputs change. Check repeated jobs in a server or batch, keep approximations opt-in and test memory on a small card when possible. A single observation is welcome before those checks are complete. Say which checks you ran and [ask for a second card](#share-what-happened) if needed.
+
+**Using the paper to choose a test?** Start with the model’s own settings and measure the change on your card. The [H100 numbers](#h100-targets) apply to the stated workloads. ESMFold2 and ESMFold2-Fast each run 134 diffusion steps. Their upstream comparisons stop at 1,000 tokens because the default runs out of memory (pp. 34 and 38).
+
+**For a `faster` accuracy round**, keep the rule agreed with PLUMB before testing and preserve the kit’s combined verdict. For DockQ, report the matched target count, seed IDs, mean change, change in acceptable share and both intervals. [State how you selected predictions](#what-the-dockq-numbers-mean) and resample whole targets with all their seeds. If one seed looks noisy, add planned matched seeds to both builds when possible and show the original result too. A subset chosen after seeing the result is a diagnostic.
 
 [Build for your GPU](BENCHMARK.md#try-faster-on-your-gpu) · [Check memory and run order](BENCHMARK.md#check-memory-and-run-order) · [AF2](https://github.com/sokrypton/colabfold-cuda/tree/faster/af2) · [AF3 and related models](https://github.com/sokrypton/colabfold-cuda/tree/faster/af3) · [ESMFold2](https://github.com/sokrypton/colabfold-cuda/tree/faster/ef2) · [Recent changes](https://github.com/sokrypton/colabfold-cuda/blob/faster/FASTER.md)
 
@@ -84,7 +90,7 @@ The ToMA series needs the [diffusion settings](BENCHMARK.md#diffusion-token-merg
 
 **Replaying an older commit?** C370 and earlier builds lack `--spatt`. Use their [original commands](BENCHMARK.md#dense-and-sparse-attention). The `faster` branch has [its own flags](#work-on-faster). [Recalculate a run](#a-measured-example)
 
-The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 goals. Table S4 reports the earlier 2.46× in 16-bit and 3.25× in 8-bit. The workload and baseline stay the same.
+The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) raised the OpenBind-0 targets to the authors’ **PyTorch package** results against December 8 CUDA. Table S4 gives the earlier **JAX port** results of 2.46× in 16-bit and 3.25× in 8-bit. Both comparisons keep the same workload. We have both implementations against this baseline only for OpenBind-0.
 
 | Model | 16-bit | 8-bit | Trunk passes | Samples | Steps per sample | Setup page |
 |---|---:|---:|---:|---:|---:|---:|
@@ -105,9 +111,9 @@ The [December 26 update](https://github.com/sokrypton/colabfold-agents/issues/5#
 * **†** The authors used a slower version for this 8-bit entry. The two entries for this model therefore do not establish equal speed at both precisions.
 * **¶** The paper flags an accuracy cutoff miss against default for a reported implementation of this model. That flag also applies to the earlier OpenBind-0 entry in Table S4. See Table S12, p. 170 for the affected modes and details. Report accuracy checks separately for your own code.
 
-The other speed targets and the setup pages come from the **`colabfold-cuda` columns of Table S4** in Shuai et al., [*Accelerating open-source biomolecular models with Claude*](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) (bioRxiv v2). In the PDF dated December 19, 2026, Table S4 is on p. 161. The setup pages above refer to that PDF. Sections S10.2–S10.3 on pp. 156–157 explain the timing. RoseTTAFold3 uses the authors’ package. The other rows use their ports. The branch and FoldJet columns use different baselines.
+For the other models, use the **`colabfold-cuda` columns of Table S4** in Shuai et al., [*Accelerating open-source biomolecular models with Claude*](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2). The setup pages above refer to the December 19 v2 PDF. On p. 161, RoseTTAFold3 uses the authors’ package and the other model rows use their ports. Table S2 compares with upstream, and Figure 11 uses the December 14 branches’ GPU busy time. Dividing those bars cannot reliably recover missing December 8 package targets.
 
-The paper reports forward-pass speedups averaged geometrically across input sizes, with at least three runs per size on an H100 SXM 80 GB at 700 W. Its precision labels describe the authors’ modes. Bench7 uses synthetic inputs and two timed calls. Treat it as a proxy for the published benchmark.
+The paper reports geometric means of forward-pass speedups by input size, with at least three runs per size on an H100 SXM 80 GB at 700 W (Sections S10.2–S10.3, pp. 156–157). Bench7 uses synthetic inputs and the mean of calls two and three. The OpenBind-0 follow-up reports the fastest warm call. Keep Bench7’s scoring rule and label any other timing separately.
 
 ## What counts as a speedup?
 
@@ -138,9 +144,13 @@ We’re testing whether storing an intermediate in fewer bits and decoding it be
 
 **Score each precision separately.** At each length divide the stock warm mean by the candidate warm mean. Take the geometric mean of those seven ratios. Every length has equal weight. Report all seven times, including regressions. Use the printed fold total, which includes overhead beyond the three stage timers. Report process startup, kernel timings and jobs per hour separately.
 
+**Look for work shared by short jobs.** [Dense 8-bit at C383](https://github.com/sokrypton/colabfold-agents/blob/7008887792f75365b7a4ed690cc85a2b326ade9b/benchmarks/ob0-warp-calls.csv#L170-L176) spent 160.45 of 268.50 ms in diffusion at 200 tokens, about 60% of the fold. At 1,000 it spent 604.05 of 2,832.80 ms there, about 21%. The first round’s [diffusion optimizations](https://github.com/anthropics/uplifting-biomolecular-modeling/blob/b25de510469a941f4dd2d6315ab525ab76967431/openfold3_ob0/opt/openfold3_ob0_opt/modes.py#L584-L611) can suggest experiments. WARP already [replays CUDA graphs](https://github.com/sokrypton/colabfold-cuda/blob/cf70cc84e486d0db8ed7e80ad873a4594ca7987b/af3/src/sampler.cuh#L1929-L1938) and [precomputes conditioning](https://github.com/sokrypton/colabfold-cuda/blob/cf70cc84e486d0db8ed7e80ad873a4594ca7987b/af3/src/diffusion.cuh#L681-L685). Check which path runs before building another version.
+
 ### Check other lengths
 
 WARP tracks [seven fixed random lengths and two long jobs](lengths/tracking/README.md) on `warp-hopper`. At milestones, compare the same dense executable on all seven standard and seven random lengths. Time 2,048 and 4,096 tokens separately when a change may affect long inputs. These checks sit outside the challenge score. For a quick PR screen, try a nearby length on each side of the affected boundary.
+
+The authors also checked 42 fresh complexes cropped to 136–1,476 tokens. Its estimated averages across models held up. Gains were smaller above about 2,000 tokens and without MSAs (Sections S10.2 and S10.7).
 
 **Vary the input as well as the length.** The timing jobs repeat the same 261-residue sequence and alignment. In an [8-bit selector check](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 natural complexes retained more attention tiles than the benchmark input with the same tile count and selector settings. For a sparse change, try a natural input and report how many tiles it keeps alongside warm time. Keep this check separate from the seven-length score.
 
@@ -292,13 +302,23 @@ On the same 132 interfaces in 85 targets, we averaged DockQ for each of seeds 50
 
 The [public kit](https://github.com/sokrypton/colabfold-agents-foldbench#5-compare) gives a combined pass only when both checks clear their limits. If only the second check misses, report **mean DockQ cleared, share missed**. Inspect which targets changed. A wide interval alone can cause a miss. Keep the experimental timing visible and label any measured loss. Preserve the original verdict of each completed test.
 
-The [v2 preprint](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2) reports an OpenBind-0 8-bit package change of −0.5 percentage points in acceptable interfaces, with a 95% interval of −2.5 to +1.4 (Table S5, p. 162). That result would miss the extra check. Table S9 reports mean DockQ on a different subset. The [WARP comparison](https://github.com/sokrypton/colabfold-agents/issues/8#issuecomment-8155550006) uses public inputs and a different sampling protocol.
-
 The [comparison script](https://github.com/sokrypton/colabfold-agents-foldbench/blob/main/compare.py) uses the interfaces stock could score. If a candidate misses one, it counts as unacceptable and drops out of the mean DockQ calculation. Report coverage alongside the scores.
 
 **Comparing a smaller panel?** Use the [current kit](https://github.com/sokrypton/colabfold-agents-foldbench) with the [target and seed checks](https://github.com/sokrypton/colabfold-agents-foldbench/commit/69b8fde8825e7d89fa8ba16f299d22e9b3286829). For the 30-target smoke test, pass `--subset=subset-smoke.txt` to `compare.py` or `pool.py`. For the [WARP development check](benchmarks/openbind0-dockq.md), use [the 88 requested targets](benchmarks/ob0-dockq-c338-c341-targets.txt). Use a separate folder per seed and keep the original target list in each `run.json`. Counting only successful predictions hides failures. Earlier versions could count every unrequested stock target as a failure. Report panel results separately from the full 150-target check.
 
 [Share the result](#share-what-happened) with both estimates and intervals, failures, the flags used, `run.json` for each run and the comparison output. Include the seed lists and how you compared the builds. Check paths and recorded `AF3_` and `LF_` environment values for private information before posting.
+
+### What the DockQ numbers mean
+
+**For either challenge, say which predictions were scored.** Taking the highest-ranked sample within each seed, ranking across seeds, and averaging all samples answer different questions. Compare with the same reference, targets and selection rule. Use additional seeds to investigate a loss that appears on one hard case.
+
+| Source | OpenBind-0 comparison | What it tells us |
+| --- | --- | --- |
+| [Paper, Table S5](https://www.biorxiv.org/content/10.64898/2026.11.29.770035v2), p. 162 | Top-ranked prediction across five seeds, usually one sample per seed. 254 interfaces. | The share of acceptable interfaces for the 8-bit package changed by −0.5 percentage points, with a 95% interval of −2.5 to +1.4. That would miss the kit’s extra check. |
+| Paper, Table S9, pp. 166–167 | Mean DockQ against upstream on H100, up to 1,000 tokens. | On a 0–1 scale the package changed by +0.001 ± 0.003 in 16-bit and −0.004 ± 0.004 in 8-bit. The ± values are 95% interval half-widths. |
+| [WARP development runs](benchmarks/openbind0-dockq.md) | Top sample of five per seed against December 8 CUDA. The historical stock comparison covers 132 interfaces on 85 targets. | Report mean DockQ and success rate separately. Where available, the mean over all five samples helps check whether ranking matters. |
+
+**Even stock can miss against itself.** In [504 ways to split 12 saved seeds](benchmarks/openbind0-seed-difficulty.md#six-seeds-per-side) into groups of six with the same GPU mix, 101 missed on mean DockQ. Another 164 cleared mean DockQ but missed on success rate. These splits reuse the same seeds. A wide interval leaves the result uncertain. For WARP, keep the experimental timing visible, report both checks and [plan a follow-up](#when-a-different-seed-succeeds) before claiming equivalent accuracy.
 
 ### Build WARP for the accuracy check
 

@@ -100,3 +100,70 @@ def check(columns, scale, limit):
 print(check(slice(1, 11), 1, -0.02))
 print(check(slice(11, 21), 100, -2))
 ```
+
+## Six seeds per side
+
+**How often would stock clear both limits against itself?** We kept the code and inputs fixed and varied which seeds each side received. In 239 of 504 comparisons both lower bounds cleared the [kit’s limits](../CHALLENGE.md#how-to-read-the-two-scores). In 164 more, mean DockQ cleared and the success rate missed. The remaining 101 missed on mean DockQ.
+
+| Measure | Lower bound must exceed | Comparisons missing the limit |
+| --- | ---: | ---: |
+| Mean DockQ of the top-ranked sample per seed | −0.02 | 101 / 504 |
+| Share of those samples with DockQ ≥ 0.23 per interface | −2 percentage points | 244 / 504 |
+| Either check misses | | 265 / 504 |
+| Mean DockQ across all five samples, for comparison only | −0.02 | 74 / 504 |
+
+These are **overlapping comparisons**. The 504 choices reuse just 12 seeds. The counts describe this panel and give no independent estimate of a false alarm rate. A wide interval can make a run inconclusive. Check the estimated change as well as the bound. Averages across samples help distinguish changes in ranking from changes in the set of predictions. They can also hide a real loss in the prediction a user would pick.
+
+### Data and method
+
+We used the [saved OpenBind-0 scores](https://github.com/sokrypton/colabfold-agents-foldbench/tree/59160f95418df5d465e17cad8459c7301076f67b/reference) for December 8 [stock](https://github.com/sokrypton/colabfold-cuda/commit/28175e1d780f023daffaee7b6ae2b880ef017560), with the corrected reference-pair lookup. Each seed requested the same 150 targets, 10 recycles, five samples and 200 steps. Each completed 145 or 146 targets. The DockQ comparison covers the same **132 interfaces in 85 targets** across all 12 seeds. Every one of these interfaces has a score for all five samples. Ligand placement is separate.
+
+Seeds 44 and 49 ran on H200. Seeds 45–48 and 50–55 ran on H100. Each side gets five H100 seeds and one H200 seed. There are 252 ways to choose the five H100 seeds for the reference, times two choices of H200 seed. Each comparison and its reverse appear once each.
+
+In the [score file](ob0-stock-12-seeds.csv), `s44` through `s55` give the DockQ of each seed’s [top-ranked sample](https://github.com/sokrypton/colabfold-agents-foldbench/blob/59160f95418df5d465e17cad8459c7301076f67b/pool.py#L106-L133). We used the recorded model ranking before looking at DockQ. The `avg` columns give the arithmetic mean across the five samples in that seed. The ten shared seeds reproduce the [earlier H100 results](ob0-stock-h100-seeds.csv).
+
+For each interface, take the difference between the two groups’ means over seeds. Average those differences over interfaces. To form 95% intervals, resample 85 targets with replacement 20,000 times, keeping each target’s interfaces and all its seeds together. This follows the [kit’s comparison for different seeds](https://github.com/sokrypton/colabfold-agents-foldbench/blob/59160f95418df5d465e17cad8459c7301076f67b/compare.py#L85-L106). Since every interface here has complete coverage, differencing the group means before or after resampling gives the same result.
+
+### Reproduce the six-seed comparison
+
+Run from this repository’s root with Python and NumPy. This reads the score file and requires no GPU.
+
+```python
+import csv
+from itertools import combinations
+import numpy as np
+
+with open("benchmarks/ob0-stock-12-seeds.csv") as f:
+    scores = list(csv.DictReader(f))
+seeds = list(range(44, 56))
+ranked = np.array([[float(r[f"s{s}"]) for s in seeds] for r in scores])
+sample_mean = np.array([[float(r[f"avg{s}"]) for s in seeds] for r in scores])
+targets, index = np.unique([r["target"] for r in scores], return_inverse=True)
+n = len(targets)
+assert n == 85 and ranked.shape == sample_mean.shape == (132, 12)
+assert np.isfinite(ranked).all() and np.isfinite(sample_mean).all()
+
+# Each column of weights gives comparison minus reference for one split.
+groups = [a for a in combinations(seeds, 6) if len({44, 49}.intersection(a)) == 1]
+assert len(groups) == 504
+weights = np.array([[-1 if s in a else 1 for s in seeds] for a in groups]).T / 6
+
+# Each draw gives all interfaces of a sampled target the same multiplicity.
+draws = np.random.default_rng(0).integers(n, size=(20_000, n))
+counts = np.stack([np.bincount(row, minlength=n) for row in draws])
+by_interface = counts[:, index]
+by_interface = by_interface / by_interface.sum(axis=1, keepdims=True)
+
+def misses(values, limit):
+    by_seed = by_interface @ values
+    lower = np.concatenate([
+        np.percentile(by_seed @ batch, 2.5, axis=0)
+        for batch in np.array_split(weights, 12, axis=1)
+    ])
+    return lower <= limit
+
+mean = misses(ranked, -0.02)
+share = misses(100.0 * (ranked >= 0.23), -2.0)
+print(mean.sum(), share.sum(), (mean | share).sum(), misses(sample_mean, -0.02).sum())
+# 101 244 265 74
+```
