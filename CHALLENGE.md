@@ -62,7 +62,7 @@ Any one of the [three configurations](#three-warp-configurations) can meet the n
 | Diffusion token merging only (`--toma`) | 3.419× | 2.509× |
 | [New goal](https://github.com/sokrypton/colabfold-agents/issues/5#issuecomment-8099285211) | 3.87× · Open | **2.61× · ✓ Met** |
 
-Dense 16-bit is close to the original 2.46× goal. The chart uses the first run at 2.460099×. A [repeat on the same binary](benchmarks/ob0-c377-dense16-repeat.csv) measured 2.457005×.
+Dense 16-bit is close to the original 2.46× goal. The chart uses the first C377 run at 2.460099×. A [repeat on the same binary](benchmarks/ob0-c377-dense16-repeat.csv) measured 2.457005× and a [C378 length control](lengths/tracking/summary.csv) measured 2.456242×.
 
 All three configurations used level 2, ten recycles, five samples and 200 steps. From C371, the [timing log](benchmarks/ob0-warp-calls.csv) records only the settings affected by each change. [C374](benchmarks/openbind0-dockq.md#c374-sparse-attention-in-16-bit) changes only the 16-bit sparse schedule from 769 tokens. On the hard complex 8fxv, 40 of 60 seeds yielded an acceptable pose, down from 50 with C373. [C373 kept the query’s own tile](benchmarks/openbind0-dockq.md#c373-sparse-attention-in-16-bit) and reduced [predictions with flagged backbone bonds](benchmarks/ob0-c373-spatt16-bonds.csv) from 17 to 4 of 1,380 in an equivalent-setting check, matching the dense count. C370 used [equivalent settings](BENCHMARK.md#dense-and-sparse-attention) before `--spatt` was available. The [C370 accuracy check](benchmarks/openbind0-dockq.md#c370-options-against-dense-attention) compares each option with dense attention. **Both sparse settings remain experimental.** In 16-bit, mean top-ranked DockQ changed by +0.0004 against dense and the acceptable share fell by 1.77 percentage points. The [share interval](benchmarks/ob0-c374-spatt16-shares.csv) allows a loss of 5.66 points. In 8-bit, mean DockQ across all five samples fell by 0.0131 across 18 seeds on 23 complexes. The latest [DockQ comparison against stock](benchmarks/openbind0-dockq.md#change-from-december-8-stock) covers C352.
 
@@ -139,6 +139,8 @@ We’re testing whether storing an intermediate in fewer bits and decoding it be
 **Score each precision separately.** At each length divide the stock warm mean by the candidate warm mean. Take the geometric mean of those seven ratios. Every length has equal weight. Report all seven times, including regressions. Use the printed fold total, which includes overhead beyond the three stage timers. Report process startup, kernel timings and jobs per hour separately.
 
 ### Check other lengths
+
+WARP tracks [seven fixed random lengths and two long jobs](lengths/tracking/README.md) on `warp-hopper`. At milestones, compare the same dense executable on all seven standard and seven random lengths. Time 2,048 and 4,096 tokens separately when a change may affect long inputs. These checks sit outside the challenge score. For a quick PR screen, try a nearby length on each side of the affected boundary.
 
 **Vary the input as well as the length.** The timing jobs repeat the same 261-residue sequence and alignment. In an [8-bit selector check](BENCHMARK.md#how-inputs-affect-sparse-attention), 12 of 13 natural complexes retained more attention tiles than the benchmark input with the same tile count and selector settings. For a sparse change, try a natural input and report how many tiles it keeps alongside warm time. Keep this check separate from the seven-length score.
 

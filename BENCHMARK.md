@@ -2,6 +2,8 @@
 
 [Challenge rules](CHALLENGE.md) · [Check the score](#check-the-score) · [RTX 5090](#rtx-5090-example) · [L40S](#l40s-example) · [L40](#l40-example) · [Try `faster`](#try-faster-on-your-gpu) · [Try one length](#try-one-length) · [Share a result](CHALLENGE.md#share-what-happened)
 
+[Follow performance at other lengths](lengths/tracking/README.md) on one H100 SXM. Compare random and standard lengths or inspect 2,048 and 4,096 tokens in seconds.
+
 [How well do the seven lengths represent other sizes?](lengths/c232/README.md) Compare C232 on 7 benchmark and 14 extra inputs, inspect the per-call timings, or reproduce the draw and scores on CPU.
 
 [Check C364 across 14 lengths](lengths/c364/README.md) with the same H100 executable, including per-stage times, comparisons with C234, and a separate GH200 check on both sides of 2,048 tokens.
@@ -12,7 +14,7 @@
 
 ### First results with separate switches
 
-At [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da), 8-bit OpenBind-0 measured **3.362× dense**, **3.679× with `--spatt`** and **3.419× with `--toma`**. The [three sweeps](benchmarks/ob0-warp-calls.csv) used one H100 SXM binary. All 1,197 output files matched C377 byte for byte, including the individual samples, confidence files and rankings. The differences in speed were below 0.1% in each configuration. The [paired measurements](progress/#warp-pull-request-timings) isolate the atom attention change. It affects only 8-bit runs, so the 16-bit scores keep their previous measurements.
+At [C378](https://github.com/sokrypton/colabfold-cuda/commit/8a83a13f85ff39e8629c2808c54c86d70b07a1da), 8-bit OpenBind-0 measured **3.362× dense**, **3.679× with `--spatt`** and **3.419× with `--toma`**. The [three sweeps](benchmarks/ob0-warp-calls.csv) used one H100 SXM binary. All 1,197 output files matched C377 byte for byte, including the individual samples, confidence files and rankings. The differences in speed were below 0.1% in each configuration. The [paired measurements](progress/#warp-pull-request-timings) isolate the atom attention change. It affects only 8-bit runs. The main chart keeps the earlier 16-bit measurements. A [separate C378 control](lengths/tracking/summary.csv) for the length comparison measured 2.456242× in dense 16-bit. All 399 files matched C377.
 
 At [C377](https://github.com/sokrypton/colabfold-cuda/commit/ebf728b0f34b5d18f4b33091d6753c048539c52b), **dense OpenBind-0 measured 3.361× in 8-bit and 2.460× in 16-bit**. The 8-bit sparse attention and diffusion token merging runs measured 3.677× and 3.417× separately. The [four sweeps](benchmarks/ob0-warp-calls.csv) used the same H100 SXM binary. Compared with the previous sweep of each configuration, dense and sparse outputs changed at 200 tokens only. With `--toma`, outputs changed at 200 and 400. In the 400-token job, [the first merging tier](https://github.com/sokrypton/colabfold-agents/issues/106#issuecomment-8242103958) had 186 tokens on even steps and 198 on odd steps. That put the odd steps inside the 193–208 range. Setting `AF3_TOK_R4_B8=0` restored the C376 output. All three calls within each test gave identical files.
 
@@ -280,6 +282,8 @@ Each checkout needs its own pinned `cpp` submodule. The stock pin starts with `0
 
 The input fixture comes from the first 1,024 records of [the 5CAJ A alignment](https://github.com/sokrypton/colabfold-cuda/blob/74da188c4662d94b357a30f6742bbbc5c00c9bc2/fixtures/5caj-a.a3m). The recipe strips lowercase insertions, repeats and crops the aligned rows, and uses the first row as the query. These are synthetic timing inputs. Use independent data to evaluate accuracy.
 
+For the [supplementary length checks](lengths/tracking/README.md), replace `range(200, 1401, 200)` with the token counts in [inputs.csv](lengths/tracking/inputs.csv). The repeat count below also covers the two longer inputs. Verify the job hashes before timing.
+
 ```bash
 jobs="$root/jobs"
 mkdir "$jobs"
@@ -297,7 +301,7 @@ assert len(lines) == 2048 and all(h.startswith(">") for h in lines[::2])
 rows = [re.sub("[a-z]", "", s) for s in lines[1::2]]
 assert all(len(row) == 261 for row in rows)
 for n in range(200, 1401, 200):
-    tiled = [(row * 6)[:n] for row in rows]
+    tiled = [(row * ((n + 260) // 261))[:n] for row in rows]
     msa = "".join(f"{h}\n{row}\n" for h, row in zip(lines[::2], tiled))
     chain = dict(id="A", sequence=tiled[0], unpairedMsa=msa, pairedMsa="", templates=[])
     job = dict(name=f"bench7_{n}", modelSeeds=[1], sequences=[{"protein": chain}],

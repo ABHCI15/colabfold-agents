@@ -93,7 +93,7 @@ Bars compare each card with December 8 stock on the same card. They show speed o
 
 ### Do the gains hold at other lengths?
 
-[C364 on 14 lengths](lengths/c364/README.md) used the same executable on seven benchmark lengths and seven additional lengths. On seven lengths drawn after the build was frozen, WARP C234 reached [**2.95× in 8-bit and 2.12× in 16-bit**](lengths/c234/README.md) on H100 SXM. That is 5.6% and 4.4% below its benchmark result. An [earlier test of 14 other lengths](lengths/c232/README.md) found a similar gap, largest for short inputs.
+[Seven random lengths](lengths/tracking/README.md#seven-fixed-random-lengths) were about 4.5% below the standard speedup at C378. All seven improved in both precisions since C234. [The 2K and 4K chart](lengths/tracking/README.md#long-jobs) tracks warm time for longer jobs.
 
 ### From AF3 to OpenBind-0
 
