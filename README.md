@@ -47,7 +47,7 @@ Thank you to [Modal](https://modal.com) for sponsoring this speedup work with cl
 <details>
 <summary>What the accuracy and geometry checks cover</summary>
 
-**The latest comparison against stock covers C352.** In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 at 8-bit and −0.00519 at 16-bit. The 8-bit result cleared both historical checks. The 16-bit interval extends to −0.02470, below the −0.02 limit.
+**The latest comparison against stock covers C352.** In the [six-seed estimate](benchmarks/openbind0-dockq.md), mean DockQ changed by −0.00198 at 8-bit and −0.00519 at 16-bit. The 8-bit result cleared both historical checks. The 16-bit interval extends to −0.02470, below the −0.02 limit. A [separate chart](benchmarks/openbind0-dockq.md#ranked-dockq-against-dense-attention) compares sparse attention and token merging with dense attention on 23 complexes.
 
 **C370 keeps all diffusion keys by default.** In a [23-complex check](BENCHMARK.md#interchain-overlaps-in-8-bit-diffusion), the C369 sparse setting produced close contacts between chains in 139 of 690 samples. Keeping all diffusion keys reduced that to 52. The light line still uses sparse triangle attention.
 
