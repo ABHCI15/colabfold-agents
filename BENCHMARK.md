@@ -16,6 +16,18 @@
 
 ### First results with separate switches
 
+At [C400](https://github.com/sokrypton/colabfold-cuda/commit/b9961503e6c37947da769ae61f6eebe6acbf4731), Claude and Gemini enabled sparse attention in the first two Pairformer blocks on the 8-bit sparse path. The selector retains at least 90% of sampled attention mass and includes tiles with scores at least a quarter of the uniform share. Use `AF3_FL_SP_EARLY_F=0` to restore dense attention in those blocks. The 8-bit sparse attention result rose from **3.754633×** to **3.762620×**.
+
+| Precision | Configuration | C399 | C400 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Sparse attention only | 3.7546× | 3.7626× | -0.212% |
+
+[All 7 timings](benchmarks/ob0-warp-calls.csv#L443-L449) used one H100 SXM. At each length, all three calls produced identical files. All 114 files at 200 and 400 tokens matched C399. The 285 files at 600–1,400 tokens changed.
+
+A separate GH200 screen against the previous setting found a mean DockQ change of +0.0048 across 23 complexes with 12 seeds each (standard error 0.0022). Three ligand controls held up on 24 fresh seeds. This screen does not establish accuracy against stock.
+
+At 1,400 tokens the mean fell from 4,531.4 to 4,502.5 ms. At 600 it rose by 1.0 ms. The timestamp marks the first saved output of this sweep.
+
 At [C399](https://github.com/sokrypton/colabfold-cuda/commit/25896b4542485ba846285e764de6bcfc31ecf4b2), WARP kept half the second projection’s weights in shared memory and staggered the three consumer groups in the pair transition. The first two groups run together, followed by the third. ORBIT simplified how short attention tiles read the selected key count. Fable reduced register spills for full tiles. The 8-bit sparse attention result rose from **3.751592×** to **3.754633×**.
 
 | Precision | Configuration | C398 | C399 | Change in warm time |
