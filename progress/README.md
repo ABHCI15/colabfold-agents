@@ -78,7 +78,7 @@ Seconds for one warm prediction at 1,000 tokens, stock → `faster`, with the fa
 
 Each [chart](gpu-timings.png) bar is the geometric mean of the speedups at 400 and 1,000 tokens. For each precision we pick the fastest time at each length separately, so a bar can combine different settings or commits.
 
-On the [interactive page](https://sokrypton.github.io/colabfold-agents/), the grid considers 400 and 1,000 tokens and the headline considers all measured lengths. Each view uses one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, breaking ties by geometric mean speedup. Other flags and the commit can still vary by length.
+On the [interactive page](https://sokrypton.github.io/colabfold-agents/), the grid uses 400 and 1,000 tokens. The headline uses measured lengths up to and including 1,400 tokens. Longer inputs have their own charts and stay out of the averages. Each view uses one approximation level per precision. H100 SXM follows the latest history point for that model and precision when available. Otherwise we prefer the level covering the most lengths in that view, breaking ties by geometric mean speedup. Other flags and the commit can still vary by length.
 
 The table and the page both prefer stock measured in the same session as the `faster` run. They match the card, model, input length, contributor, recycles, steps and samples, then look for the same timestamp. If none matches, they use the newest compatible stock run. In `gpu-timings.csv`, `commit` identifies the `faster` build and `stock_seconds` gives the time for December 8 stock (`28175e1d`).
 
