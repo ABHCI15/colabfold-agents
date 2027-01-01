@@ -16,6 +16,14 @@
 
 ### First results with separate switches
 
+At [C399](https://github.com/sokrypton/colabfold-cuda/commit/25896b4542485ba846285e764de6bcfc31ecf4b2), WARP kept half the second projection’s weights in shared memory and staggered the three consumer groups in the pair transition. The first two groups run together, followed by the third. ORBIT simplified how short attention tiles read the selected key count. Fable reduced register spills for full tiles. The 8-bit sparse attention result rose from **3.751592×** to **3.754633×**.
+
+| Precision | Configuration | C398 | C399 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Sparse attention only | 3.7516× | 3.7546× | -0.081% |
+
+[All 7 timings](benchmarks/ob0-warp-calls.csv#L436-L442) used one H100 SXM. All 399 files from the three calls matched C398 byte for byte. Warm runs saved 1.85–4.50 ms at five lengths. They took 0.60 ms longer at 200 and 8.45 ms longer at 1,000. The 0.08% change in the geometric mean is small enough to include timing noise. For C399 the timestamp marks the first saved output of the sweep.
+
 At [C398](https://github.com/sokrypton/colabfold-cuda/commit/2c78e03459e9d34e7e72225cf4b4d33d8580fba9), Fable simplified the output stores in the 8-bit attention reader. Its first matrix product now writes the result directly, so the kernel can skip clearing the accumulators. Gemini kept the first compiler fence to avoid an extra wait on the 1,400-token path. The 8-bit sparse attention result rose from **3.746287×** to **3.751592×**.
 
 | Precision | Configuration | C397 | C398 | Change in warm time |
