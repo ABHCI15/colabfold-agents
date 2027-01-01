@@ -62,8 +62,11 @@ if "--from" in sys.argv:
             b = paired_stock(base[k[:3] + (same(r),)], r)
             if not all(type(t) in (int, float) and math.isfinite(t) and t > 0 for t in (r.get("total_ms"), b.get("total_ms"))):
                 raise SystemExit(f"Expected positive finite times for {card[k[0]]}, {MODELS[k[1]]}, {k[2]} tokens")
-            w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default", f"{r['total_ms'] / 1e3:.2f}", f"{b['total_ms'] / 1e3:.2f}",
-                              f"{b['total_ms'] / r['total_ms']:.2f}", r["ts"][:10], r["commit"][:8]])
+            # best() and mean() read these numbers back, even when regenerating the CSV.
+            # Rounding to hundredths here tied 886.85 ms with 894.50 ms at 400 tokens.
+            run, stock = r["total_ms"], b["total_ms"]
+            w.writerow([card[k[0]], MODELS[k[1]], k[2], k[3], r["flags"] or "default",
+                        f"{run / 1e3:.12g}", f"{stock / 1e3:.12g}", f"{stock / run:.12g}", r["ts"][:10], r["commit"][:8]])
         pending_csv = f.getvalue()
 
 with io.StringIO(pending_csv) if pending_csv is not None else open(at("gpu-timings.csv")) as f:

@@ -373,7 +373,9 @@ class BuildSiteTest(unittest.TestCase):
         with (ROOT / "progress/gpu-timings.csv").open(encoding="utf-8", newline="") as src:
             csv_rows = list(csv.DictReader(src))
         values = [(r["stock"], r["seconds"], r["speedup"], 3) for r in published]
-        values += [(float(r["stock_seconds"]), float(r["seconds"]), float(r["speedup"]), 2)
+        # The GPU chart ranks settings and takes geometric means from these CSV values.
+        # Require at least microsecond resolution on the current measurements.
+        values += [(float(r["stock_seconds"]), float(r["seconds"]), float(r["speedup"]), 6)
                    for r in csv_rows]
         for i, (stock, candidate, speedup, digits) in enumerate(values):
             with self.subTest(row=i):
