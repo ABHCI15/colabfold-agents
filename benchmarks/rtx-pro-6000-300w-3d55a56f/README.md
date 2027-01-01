@@ -100,10 +100,10 @@ pinned GPU 7.
 | Mol-1 | 1,000 | 119,957.0 | 67,872.3 (1.767×) | 60,021.4 (1.999×) | 51,997.3 (2.307×) | 47,672.4 (2.516×) | 47,669.6 (2.516×) | 28,011 → 15,535 |
 | AF2 (`model_1_ptm`) | 400 | 7,520.4 | 8,985.8 (0.837×)* | 8,971.5 (0.838×)* | **6,425.7 (1.170×)** | — | 6,472.4 (1.162×) | 4,119 → 4,103 |
 | AF2 (`model_1_ptm`) | 1,000 | 37,265.5 | 43,773.9 (0.851×)* | 43,689.1 (0.853×)* | **32,521.8 (1.146×)** | — | 32,788.3 (1.137×) | 8,763 → 8,395 |
-| ESMFold2 (`ef2`) | 400 | 3,125.2 (1s; est 5s: 4,166.9) | 4,274.1 (0.975×)* | — | **3,150.8 (1.322×)** | — | 3,153.5 (1.321×) | 10,961 → 16,039 |
-| ESMFold2 (`ef2`) | 1,000 | 19,580.7 (1s; est 5s: 22,120.0) | 25,938.5 (0.853×)* | — | **18,976.2 (1.166×)** | — | 19,012.9 (1.163×) | 15,893 → 20,491 |
-| ESMFold2-Fast | 400 | 1,811.4 (1s; est 5s: 2,858.5) | 2,664.8 (1.073×)* | — | **1,957.0 (1.461×)** | — | 1,970.8 (1.450×) | 9,379 → 15,281 |
-| ESMFold2-Fast | 1,000 | 10,787.5 (1s; est 5s: 13,320.8) | 14,957.0 (0.891×)* | — | 10,810.8 (1.232×) | — | **10,792.2 (1.234×)** | 13,989 → 20,083 |
+| ESMFold2 (`ef2`) | 400 | 3,125.2 (1 sample; est 5 samples: 4,166.9) | 4,274.1 (0.975×)* | — | **3,150.8 (1.322×)** | — | 3,153.5 (1.321×) | 10,961 → 16,039 |
+| ESMFold2 (`ef2`) | 1,000 | 19,580.7 (1 sample; est 5 samples: 22,120.0) | 25,938.5 (0.853×)* | — | **18,976.2 (1.166×)** | — | 19,012.9 (1.163×) | 15,893 → 20,491 |
+| ESMFold2-Fast | 400 | 1,811.4 (1 sample; est 5 samples: 2,858.5) | 2,664.8 (1.073×)* | — | **1,957.0 (1.461×)** | — | 1,970.8 (1.450×) | 9,379 → 15,281 |
+| ESMFold2-Fast | 1,000 | 10,787.5 (1 sample; est 5 samples: 13,320.8) | 14,957.0 (0.891×)* | — | 10,810.8 (1.232×) | — | **10,792.2 (1.234×)** | 13,989 → 20,083 |
 
 *\*On `sm_120a`, Dec 8 stock `cf-af2` and `cf-ef2` default to FP8 enabled; `--no-fp8` rows therefore compare 16-bit `faster` against 8-bit stock defaults.*
 *†Only two rows in `runs.jsonl` exhibit >5% warm-call spread due to a single-call host/I/O write stall outside GPU stage times: `rosettafold3 400t --fp8 --approx=2` (`warm_calls_ms = [1309.6, 1261.4, 1645.6, 1239.3]`, GPU stage sum `1,224.8 ms` vs `1,221.1 ms` for `--fp8 --approx`) and `rosettafold3 1000t --no-fp8` (`warm_calls_ms = [13479.1, 12732.2, 12763.7, 12779.4]`). Raw unedited warm means are preserved in the table and `runs.jsonl`.*
@@ -111,7 +111,7 @@ pinned GPU 7.
 ### Key Observations Under the 300 W Power Cap
 
 - **`--fp8` outperforms `--fp8 --approx=2` on several 188-SM workloads:** At `1,000` tokens, plain `--fp8` is consistently faster than `--fp8 --approx=2` across all four warm calls on **OpenBind-0** (`10,106.8` vs `10,200.8 ms`, `+0.93%`), **Boltz-2** (`12,875.7` vs `12,936.2 ms`, `+0.47%`), and **AF2** (`32,521.8` vs `32,788.3 ms`, `+0.82%`).
-- **Large VRAM reductions on memory-heavy models:** At `1,000` tokens, `--fp8` cuts peak whole-device VRAM by **−12.5 GiB** on Mol-1 (`28,011 → 15,535 MiB`), **−5.5 GiB** on Chai-1 (`15,707 → 10,257 MiB`), **−3.3 GiB** on Protenix-2 (`13,823 → 10,513 MiB`), **−2.6 GiB** on Boltz-2 (`10,713 → 8,101 MiB`), and **−2.3 GiB** on OpenBind-0 (`8,815 → 6,489 MiB`). Peak VRAM was sampled every `50 ms` via `nvidia-smi`.
+- **Large VRAM reductions on memory-heavy models:** At `1,000` tokens, `--fp8` cuts peak whole-device VRAM by **−12.2 GiB** on Mol-1 (`28,011 → 15,535 MiB`), **−5.3 GiB** on Chai-1 (`15,707 → 10,257 MiB`), **−3.2 GiB** on Protenix-2 (`13,823 → 10,513 MiB`), **−2.6 GiB** on Boltz-2 (`10,713 → 8,101 MiB`), and **−2.3 GiB** on OpenBind-0 (`8,815 → 6,489 MiB`). Peak VRAM was sampled every `50 ms` via `nvidia-smi`.
 
 ## OpenBind-0 FoldBench `subset-smoke.txt` Check (Seeds 50 & 51)
 
