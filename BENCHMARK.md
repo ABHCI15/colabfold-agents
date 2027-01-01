@@ -16,6 +16,16 @@
 
 ### First results with separate switches
 
+At [C401](https://github.com/sokrypton/colabfold-cuda/commit/eceac36b5a8d1d2a116514204d031353602fcb8f), the 8-bit `--spatt` path now selects attention tiles on the first two eligible trunk passes and reuses the second selection on later passes. Previously it refreshed the selection on the fifth pass. All 11 passes still recompute their activations. Set `AF3_FL_SP_SEL=0x13` to restore the earlier schedule. The 8-bit sparse attention result rose from **3.762620×** to **3.785140×**.
+
+| Precision | Configuration | C400 | C401 | Change in warm time |
+|---|---|---:|---:|---:|
+| 8-bit | Sparse attention only | 3.7626× | 3.7851× | -0.595% |
+
+[All 7 timings](benchmarks/ob0-warp-calls.csv#L450-L456) used one H100 SXM. At each length, all three calls produced identical files. All 114 files at 200 and 400 matched C400. The 285 files at 600–1,400 changed.
+
+Claude tested the schedule on GH200 before the C400 change to the opening blocks. Across 23 complexes with 12 seeds each, mean DockQ changed by −0.0030 (bootstrap interval −0.0089 to +0.0017). Four sensitive complexes averaged −0.022 in that screen and +0.0045 on 12 fresh seeds each. With the C400 opening blocks, mean symmetry-aware ligand lDDT changed by −0.0003 across eight jobs and 12 seeds each. Each comparison used the earlier selection schedule as its reference. These checks do not establish parity with stock. The largest absolute reduction in this sweep was 30.55 ms at 1,200 tokens. The run timestamp marks the first saved output.
+
 At [C400](https://github.com/sokrypton/colabfold-cuda/commit/b9961503e6c37947da769ae61f6eebe6acbf4731), Claude and Gemini enabled sparse attention in the first two Pairformer blocks on the 8-bit sparse path. The selector retains at least 90% of sampled attention mass and includes tiles with scores at least a quarter of the uniform share. Use `AF3_FL_SP_EARLY_F=0` to restore dense attention in those blocks. The 8-bit sparse attention result rose from **3.754633×** to **3.762620×**.
 
 | Precision | Configuration | C399 | C400 | Change in warm time |
